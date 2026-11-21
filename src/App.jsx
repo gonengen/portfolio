@@ -22,7 +22,7 @@ function ScrollToHash() {
 
   useEffect(() => {
     if (hash === '#footer') {
-      document.getElementById('footer')?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById('footer')?.scrollIntoView()
     }
   }, [hash])
 

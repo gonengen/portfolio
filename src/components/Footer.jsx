@@ -8,13 +8,12 @@ import dribbbleIcon from '@assets/Icons/Property 1=dribbble.svg'
 import callMadeIcon from '@assets/Icons/Property 1=call_made.svg'
 import Button from './Button'
 import Icon from './Icon'
-
-const EMAIL = 'gonengen@gmail.com'
+import { EMAIL, LINKEDIN } from '../data/contact'
 
 const socialLinks = [
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/gonen-maatuk-5b2ab8380/',
+    href: LINKEDIN,
     icon: linkedinIcon,
   },
   {
