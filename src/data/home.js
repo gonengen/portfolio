@@ -19,7 +19,6 @@ export const projects = [
     name: 'Robonote',
     category: 'Product Design · B2B SaaS',
     headline: 'Millions of conversations. Three very different ways to make sense of them.',
-    description: 'A new entry point for executives and managers who needed to know where to focus.',
     to: '/case-study/robonote',
     media: robonoteMedia,
   },
@@ -28,7 +27,6 @@ export const projects = [
     name: 'Easy',
     category: 'Product Design · Consumer App',
     headline: 'Making good offers easier to find, understand, and trust.',
-    description: 'Rethinking the experience of discovering and using local deals.',
     to: '/case-study/easy',
     media: easyMedia,
   },
@@ -37,7 +35,6 @@ export const projects = [
     name: 'Secure Stay',
     category: 'Product Design · AI Governance',
     headline: 'Helping security teams get from an alert to an answer.',
-    description: 'A clearer way to investigate incidents and move toward resolution.',
     to: '/case-study/secure-stay',
     media: secureStayMedia,
   },
@@ -46,7 +43,6 @@ export const projects = [
     name: 'Design System',
     category: 'AI · Design Systems · Code',
     headline: 'A design system that lives where the product is built.',
-    description: 'Building the foundations for consistent experiences directly in code, with AI as part of the workflow.',
     media: systemMedia,
   },
   {
@@ -54,7 +50,6 @@ export const projects = [
     name: 'Branding',
     category: 'Brand Identity · Digital · Motion',
     headline: 'A collection of identities, websites, and things that move.',
-    description: 'Selected visual work from different brands and projects.',
     media: brodMedia,
   },
 ]
@@ -70,13 +65,11 @@ export const capabilities = [
   {
     id: 'product',
     title: 'Product Design',
-    description: "From figuring out what people need to designing the details they'll use every day.",
     media: easyMedia,
   },
   {
     id: 'brand',
     title: 'Brand Identity',
-    description: 'Finding the right personality for a business and making it recognizable wherever it shows up.',
     media: {
       src: brodCampaign,
       alt: 'BRØD campaign artwork with the line “Made today.”',
@@ -86,25 +79,21 @@ export const capabilities = [
   {
     id: 'websites',
     title: 'Websites',
-    description: 'Starting from scratch or giving an existing site a much-needed rethink.',
     media: { label: 'Website preview pending', tone: 'paper' },
   },
   {
     id: 'motion',
     title: 'Motion & Illustration',
-    description: 'Explaining ideas, adding personality, and making digital experiences feel alive.',
     media: illustrationMedia,
   },
   {
     id: 'ai',
     title: 'AI & Building',
-    description: 'Using AI, code, and custom tools to get working ideas in front of people sooner.',
     media: aiMedia,
   },
   {
     id: 'systems',
     title: 'Design Systems',
-    description: 'Creating reusable foundations that help products grow without losing consistency.',
     media: systemMedia,
   },
 ]

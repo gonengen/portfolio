@@ -80,7 +80,6 @@ function ProjectCopy({ project }) {
       <div className="v4-project-summary">
         <p className="v4-category">{project.category}</p>
         <p className="v4-project-headline">{project.headline}</p>
-        <p className="v4-project-description">{project.description}</p>
       </div>
     </>
   )
@@ -135,16 +134,13 @@ function SelectedWork() {
 
 function Capabilities() {
   return (
-    <section className="v4-section" aria-labelledby="capabilities-title">
+    <section className="v4-section v4-capabilities-section" aria-labelledby="capabilities-title">
       <h2 id="capabilities-title">Things I&apos;m good at.</h2>
       <div className="v4-capabilities">
-        {capabilities.map(({ id, title, description, media }) => (
+        {capabilities.map(({ id, title, media }) => (
           <article key={id} className={`v4-capability v4-capability--${id}`}>
             <HomeMedia media={media} />
-            <div className="v4-capability-copy">
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
+            <h3>{title}</h3>
           </article>
         ))}
       </div>
@@ -157,9 +153,8 @@ function AboutPreview() {
     <section className="v4-section v4-about" aria-labelledby="about-title">
       <div className="v4-about-copy">
         <h2 id="about-title">A little about me.</h2>
-        <p>I&apos;m Gonen, a designer who likes getting involved early, asking questions, and staying around until the thing actually works.</p>
-        <p>I&apos;ve spent years designing digital products, brands, interfaces, and animations. These days, I also build with AI and code — which means I can take an idea much further before it needs a larger team.</p>
-        <p>I care about how things work, how they look, and the people who have to use them.</p>
+        <p>I&apos;m Gonen. I design products, build things, and occasionally make them move.</p>
+        <p>These days, I spend a lot of time figuring out how far I can take an idea with AI and code.</p>
         <Link to="/about" className="v4-text-link">More about me</Link>
       </div>
       <AssetFrame src={portrait} alt="Gonen playing guitar outdoors" variant="intrinsic" className="v4-portrait" />
