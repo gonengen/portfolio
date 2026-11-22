@@ -101,13 +101,8 @@
     top: 6%;
     left: calc(50% - var(--fan-width) / 2);
     width: var(--fan-width);
-    z-index: var(--fan-order, 0);
     opacity: var(--fan-opacity, 0);
     transform: rotate(var(--fan-angle, 0deg));
     transform-origin: 50% 180%;
-  }
-
-  .v4-fan-card:first-child {
-    opacity: var(--fan-opacity, 1);
   }
 }

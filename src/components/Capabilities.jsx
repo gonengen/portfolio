@@ -19,9 +19,11 @@ const services = [
 
 const fanQuery = '(min-width: 62rem) and (min-height: 33.75rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 const lastCard = services.length - 1
-const start = 0.08
-const end = 0.92
+// The middle 56% of each card's scroll interval is a stationary hold.
+const transitionPortion = 0.22
+const arcAngle = 9
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+const smoothstep = (value) => value * value * (3 - 2 * value)
 
 export default function Capabilities() {
   const trackRef = useRef(null)
@@ -35,32 +37,38 @@ export default function Capabilities() {
     const cards = Array.from(list.children)
     const media = window.matchMedia(fanQuery)
     let frame = 0
+    let visibleIndex = -1
 
     function getPosition() {
       const distance = Math.max(1, track.offsetHeight - panel.offsetHeight)
       const top = track.getBoundingClientRect().top
-      const progress = clamp((-top / distance - start) / (end - start), 0, 1)
-      return { distance, top, position: progress * lastCard }
+      const position = clamp(-top / distance, 0, 1) * cards.length
+      return { distance, top, position }
     }
 
-    function renderFan() {
+    function renderReveal() {
       const { position } = getPosition()
-      cards.forEach((card, index) => {
-        // Wrap only outside the visible arc. Upcoming cards enter from the left.
-        const half = services.length / 2
-        const offset = (index - position + services.length + half) % services.length - half
-        const depth = Math.abs(offset)
-        card.style.setProperty('--fan-angle', `${-offset * 25}deg`)
-        card.style.setProperty('--fan-order', String(1000 - Math.round(depth * 100)))
-        card.style.setProperty('--fan-opacity', String(clamp((2 - depth) / 0.45, 0, 1)))
-      })
+      const index = Math.min(Math.floor(position), lastCard)
+      const phase = position - index
+      const entrance = smoothstep(clamp(phase / transitionPortion, 0, 1))
+      const exit = smoothstep(clamp((phase - (1 - transitionPortion)) / transitionPortion, 0, 1))
+
+      // Both cards are transparent at the boundary, including when scrolling backward.
+      if (visibleIndex !== -1 && visibleIndex !== index) {
+        cards[visibleIndex].style.setProperty('--fan-opacity', '0')
+      }
+
+      const card = cards[index]
+      card.style.setProperty('--fan-angle', `${(1 - entrance - exit) * arcAngle}deg`)
+      card.style.setProperty('--fan-opacity', String(entrance - exit))
+      visibleIndex = index
     }
 
     function requestRender() {
       if (frame || !media.matches) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        renderFan()
+        renderReveal()
       })
     }
 
@@ -68,7 +76,7 @@ export default function Capabilities() {
       if (media.matches) {
         list.tabIndex = 0
         list.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End')
-        renderFan()
+        renderReveal()
       } else {
         list.removeAttribute('tabindex')
         list.removeAttribute('aria-keyshortcuts')
@@ -78,7 +86,7 @@ export default function Capabilities() {
     function handleKeyDown(event) {
       if (!media.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       const { distance, top, position } = getPosition()
-      const current = Math.round(position)
+      const current = Math.min(Math.floor(position), lastCard)
       let next
       switch (event.key) {
         case 'ArrowLeft': next = current + 1; break
@@ -88,7 +96,7 @@ export default function Capabilities() {
         default: return
       }
       event.preventDefault()
-      const progress = start + (end - start) * clamp(next, 0, lastCard) / lastCard
+      const progress = (clamp(next, 0, lastCard) + 0.5) / cards.length
       window.scrollTo({ top: window.scrollY + top + progress * distance, behavior: 'instant' })
     }
 
