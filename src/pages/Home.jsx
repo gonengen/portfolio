@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import AssetFrame from '../components/AssetFrame'
+import Capabilities from '../components/Capabilities'
 import Icon from '../components/Icon'
 import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
-import { capabilities, gallery, projects } from '../data/home'
+import { gallery, projects } from '../data/home'
 import darkModeIcon from '@assets/Icons/Property 1=partly_cloudy_night.svg'
 import brightModeIcon from '@assets/Icons/Property 1=clear_day.svg'
-import portrait from '@assets/home-v4/portrait.webp'
 import './Home.css'
 
 const workLinks = [
@@ -132,32 +131,37 @@ function SelectedWork() {
   )
 }
 
-function Capabilities() {
-  return (
-    <section className="v4-section v4-capabilities-section" aria-labelledby="capabilities-title">
-      <h2 id="capabilities-title">Things I&apos;m good at.</h2>
-      <div className="v4-capabilities">
-        {capabilities.map(({ id, title, media }) => (
-          <article key={id} className={`v4-capability v4-capability--${id}`}>
-            <HomeMedia media={media} />
-            <h3>{title}</h3>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
+const workSteps = [
+  {
+    caption: '01 / DISCOVERY',
+    sentence: 'I use user research and product insights to understand where people struggle and why.',
+  },
+  {
+    caption: '02 / DESIGN',
+    sentence: 'I explore ideas through UX flows, visual design, and interactive prototypes.',
+  },
+  {
+    caption: '03 / BUILD & ITERATE',
+    sentence: "I work with developers or build with AI and code to test ideas and improve what doesn't work.",
+  },
+  {
+    caption: '04 / DELIVERY',
+    sentence: 'I work through the final details with the team, refining interactions and preparing the experience for launch.',
+  },
+]
 
-function AboutPreview() {
+function HowIWork() {
   return (
-    <section className="v4-section v4-about" aria-labelledby="about-title">
-      <div className="v4-about-copy">
-        <h2 id="about-title">A little about me.</h2>
-        <p>I&apos;m Gonen. I design products, build things, and occasionally make them move.</p>
-        <p>These days, I spend a lot of time figuring out how far I can take an idea with AI and code.</p>
-        <Link to="/about" className="v4-text-link">More about me</Link>
-      </div>
-      <AssetFrame src={portrait} alt="Gonen playing guitar outdoors" variant="intrinsic" className="v4-portrait" />
+    <section className="v4-section v4-how-i-work" aria-labelledby="how-i-work-title">
+      <h2 id="how-i-work-title">How I Work</h2>
+      <ol className="v4-work-steps" role="list">
+        {workSteps.map(({ caption, sentence }) => (
+          <li key={caption}>
+            <p className="v4-work-step-caption">{caption}</p>
+            <p>{sentence}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -195,7 +199,7 @@ export default function Home() {
           <HomeHero />
           <SelectedWork />
           <Capabilities />
-          <AboutPreview />
+          <HowIWork />
         </main>
         <HomeFooter />
       </div>

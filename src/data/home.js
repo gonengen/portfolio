@@ -2,7 +2,6 @@ import robonote from '@assets/home-v4/robonote.webp'
 import easy from '@assets/home-v4/easy.webp'
 import secureStay from '@assets/home-v4/secure-stay.webp'
 import brod from '@assets/home-v4/brod.webp'
-import brodCampaign from '@assets/home-v4/brod-campaign.webp'
 import illustration from '@assets/home-v4/illustration.webp'
 
 const robonoteMedia = { src: robonote, alt: 'Robonote conversation intelligence dashboard', tone: 'mint' }
@@ -59,41 +58,4 @@ export const gallery = [
   { id: 'brand', media: brodMedia, to: '/brod' },
   { id: 'illustration', media: illustrationMedia },
   { id: 'ai', media: aiMedia },
-]
-
-export const capabilities = [
-  {
-    id: 'product',
-    title: 'Product Design',
-    media: easyMedia,
-  },
-  {
-    id: 'brand',
-    title: 'Brand Identity',
-    media: {
-      src: brodCampaign,
-      alt: 'BRØD campaign artwork with the line “Made today.”',
-      tone: 'peach',
-    },
-  },
-  {
-    id: 'websites',
-    title: 'Websites',
-    media: { label: 'Website preview pending', tone: 'paper' },
-  },
-  {
-    id: 'motion',
-    title: 'Motion & Illustration',
-    media: illustrationMedia,
-  },
-  {
-    id: 'ai',
-    title: 'AI & Building',
-    media: aiMedia,
-  },
-  {
-    id: 'systems',
-    title: 'Design Systems',
-    media: systemMedia,
-  },
 ]

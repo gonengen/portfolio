@@ -1,0 +1,113 @@
+.v4-section.v4-capabilities-section {
+  padding-top: clamp(52px, 6.5vw, 96px);
+}
+
+.v4-section.v4-capabilities-section h2 {
+  margin-bottom: clamp(18px, 2vw, 28px);
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
+}
+
+.v4-fan-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.v4-fan-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 3.5em 1fr;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  padding: 1.25rem .55rem .75rem;
+  border: 1px solid var(--v4-rule);
+  border-radius: 6px;
+  background: var(--theme-container);
+  text-align: center;
+}
+
+.v4-fan-card h3 {
+  align-self: center;
+  max-width: 17ch;
+  justify-self: center;
+  margin-top: .5rem;
+  font-size: clamp(.875rem, 1.6vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.v4-fan-number {
+  position: absolute;
+  top: .55rem;
+  right: .65rem;
+  color: var(--v4-muted);
+  font-size: .625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.v4-fan-icon {
+  width: clamp(28px, 25%, 48px);
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+}
+
+@media (min-width: 40rem) {
+  .v4-fan-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 590px;
+  }
+}
+
+@media (min-width: 62rem) and (min-height: 33.75rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v4-fan-track {
+    height: calc(100svh + clamp(650px, 125svh, 1100px));
+  }
+
+  .v4-fan-panel {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100svh;
+    padding-top: clamp(26px, 5svh, 56px);
+  }
+
+  .v4-fan-stage {
+    display: grid;
+    place-items: center;
+    overflow: clip;
+  }
+
+  .v4-fan-cards {
+    --fan-width: clamp(154px, min(18vw, 25svh), 210px);
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 780px;
+    height: min(100%, 510px);
+  }
+
+  .v4-fan-cards:focus-visible {
+    outline: 2px solid var(--v4-ink);
+    outline-offset: -3px;
+    border-radius: 6px;
+  }
+
+  .v4-fan-card {
+    position: absolute;
+    top: 6%;
+    left: calc(50% - var(--fan-width) / 2);
+    width: var(--fan-width);
+    z-index: var(--fan-order, 0);
+    opacity: var(--fan-opacity, 0);
+    transform: rotate(var(--fan-angle, 0deg));
+    transform-origin: 50% 180%;
+  }
+
+  .v4-fan-card:first-child {
+    opacity: var(--fan-opacity, 1);
+  }
+}
