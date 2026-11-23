@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Capabilities from '../components/Capabilities'
+import DesignProcess from '../components/DesignProcess'
 import Icon from '../components/Icon'
 import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
@@ -200,6 +201,7 @@ export default function Home() {
           <SelectedWork />
           <Capabilities />
           <HowIWork />
+          <DesignProcess />
         </main>
         <HomeFooter />
       </div>

@@ -21,8 +21,8 @@ function ScrollToHash() {
   const { hash } = useLocation()
 
   useEffect(() => {
-    if (hash === '#footer') {
-      document.getElementById('footer')?.scrollIntoView()
+    if (hash === '#footer' || hash === '#design-process') {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
     }
   }, [hash])
 
