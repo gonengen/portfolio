@@ -1,5 +1,6 @@
 import Navbar from '../Navbar'
 import Footer from '../Footer'
+import EditorialCaseStudy from './EditorialCaseStudy'
 import HeroSection from './HeroSection'
 import TextSection from './TextSection'
 import MediaSection from './MediaSection'
@@ -65,20 +66,28 @@ function renderSection(section, index, caseStudyId) {
 }
 
 export default function CaseStudyPage({ data, caseStudyId }) {
+  const editorial = data.layout === 'editorial'
+
   return (
-    <div className="min-h-screen w-full bg-surface">
-      <Navbar />
+    <div className={`min-h-screen w-full bg-surface${editorial ? ' case-study-light' : ''}`}>
+      <Navbar showThemeToggle={!editorial} />
       <article className="page-shell mx-auto flex w-full max-w-[1440px] flex-col gap-[var(--spacing-section)] px-[var(--spacing-page-x)] py-[var(--spacing-page-y)] max-lg:px-6 max-lg:py-6">
-        <HeroSection
-          title={data.title}
-          context={data.context}
-          heroImage={data.heroImage}
-          heroImageAlt={data.heroImageAlt}
-        />
-        <div className="flex flex-col gap-[var(--spacing-section)]">
-          {data.sections.map((section, index) => renderSection(section, index, caseStudyId))}
-          {caseStudyId && <CaseStudyNavigation currentId={caseStudyId} />}
-        </div>
+        {editorial ? (
+          <EditorialCaseStudy data={data} />
+        ) : (
+          <>
+            <HeroSection
+              title={data.title}
+              context={data.context}
+              heroImage={data.heroImage}
+              heroImageAlt={data.heroImageAlt}
+            />
+            <div className="flex flex-col gap-[var(--spacing-section)]">
+              {data.sections.map((section, index) => renderSection(section, index, caseStudyId))}
+              {caseStudyId && <CaseStudyNavigation currentId={caseStudyId} />}
+            </div>
+          </>
+        )}
         <Footer />
       </article>
     </div>

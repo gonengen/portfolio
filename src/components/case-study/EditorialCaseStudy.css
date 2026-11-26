@@ -1,0 +1,30 @@
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('@assets/fonts/noto-serif/noto-serif-latin-300.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+.case-study-light {
+  color: var(--theme-content-main);
+}
+
+.page-transition:has(.case-study-light) {
+  animation: none;
+}
+
+.editorial-divider {
+  border-top: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
+}
+
+.editorial-placeholder {
+  background: var(--theme-container-hover);
+}
+
+.editorial-prose {
+  display: grid;
+  gap: var(--spacing-tight-x);
+  max-width: 60ch;
+  font: 300 1.0625rem / 1.65 'Noto Serif', Georgia, serif;
+}

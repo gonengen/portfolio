@@ -23,7 +23,7 @@ const navFrameClass = (isScrolled) =>
     isScrolled ? 'bg-container/60 backdrop-blur-md' : 'bg-container'
   }`
 
-export default function Navbar() {
+export default function Navbar({ showThemeToggle = true } = {}) {
   const location = useLocation()
   const navigate = useNavigate()
   const { isDark, toggleTheme } = useTheme()
@@ -76,7 +76,7 @@ export default function Navbar() {
             <Button fill={!isScrolled} onClick={handleContactClick}>
               Contact
             </Button>
-            <HexThemeToggle filled={!isScrolled} />
+            {showThemeToggle && <HexThemeToggle filled={!isScrolled} />}
           </div>
 
           <div className="flex items-center gap-[var(--spacing-inner)] p-2 md:hidden">
@@ -100,13 +100,15 @@ export default function Navbar() {
               ariaLabel="Contact"
               leftIcon={<Icon src={contactIcon} />}
             />
-            <Button
-              type="button"
-              iconOnly
-              onClick={toggleTheme}
-              ariaLabel={themeToggleAriaLabel}
-              leftIcon={<Icon src={themeToggleIcon} />}
-            />
+            {showThemeToggle && (
+              <Button
+                type="button"
+                iconOnly
+                onClick={toggleTheme}
+                ariaLabel={themeToggleAriaLabel}
+                leftIcon={<Icon src={themeToggleIcon} />}
+              />
+            )}
           </div>
         </nav>
       </div>
