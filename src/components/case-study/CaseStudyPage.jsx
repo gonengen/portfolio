@@ -73,7 +73,10 @@ export default function CaseStudyPage({ data, caseStudyId }) {
       <Navbar showThemeToggle={!editorial} />
       <article className="page-shell mx-auto flex w-full max-w-[1440px] flex-col gap-[var(--spacing-section)] px-[var(--spacing-page-x)] py-[var(--spacing-page-y)] max-lg:px-6 max-lg:py-6">
         {editorial ? (
-          <EditorialCaseStudy data={data} />
+          <>
+            <EditorialCaseStudy data={data} />
+            {caseStudyId && <CaseStudyNavigation currentId={caseStudyId} />}
+          </>
         ) : (
           <>
             <HeroSection

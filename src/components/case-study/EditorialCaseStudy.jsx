@@ -1,41 +1,47 @@
+import { useState } from 'react'
+import EditorialMotion from './EditorialMotion'
 import './EditorialCaseStudy.css'
 
 function EditorialMedia({ asset, wide = false }) {
-  const ratio = wide ? 'aspect-video' : 'aspect-square'
+  const [failed, setFailed] = useState(false)
+  const ratio = asset?.aspectRatio ?? (wide ? '16 / 9' : '1 / 1')
+  const CustomMedia = asset?.component
 
   if (!asset) {
-    return <div className={`editorial-placeholder ${ratio}`} aria-hidden="true" />
+    return <div className="editorial-placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />
   }
 
   return (
-    <figure>
-      {asset.type === 'video' ? (
-        <video
-          className={`block w-full bg-container object-contain ${ratio}`}
+    <figure data-media-id={asset.id}>
+      {asset.type === 'lottie' || asset.type === 'video' ? (
+        <EditorialMotion asset={asset} />
+      ) : CustomMedia ? (
+        <div style={{ aspectRatio: ratio }}><CustomMedia asset={asset} /></div>
+      ) : asset.src && !failed ? (
+        <img
+          className="block w-full bg-container object-contain"
+          style={{ aspectRatio: ratio }}
           src={asset.src}
-          poster={asset.poster}
-          aria-label={asset.alt}
-          controls
-          playsInline
-          preload="metadata"
-        >
-          {asset.tracks?.map((track) => <track key={track.src} {...track} />)}
-        </video>
+          alt={asset.alt}
+          loading={wide ? 'eager' : 'lazy'}
+          fetchPriority={wide ? 'high' : undefined}
+          onError={() => setFailed(true)}
+        />
       ) : (
-        <img className={`block w-full bg-container object-contain ${ratio}`} src={asset.src} alt={asset.alt} loading={wide ? 'eager' : 'lazy'} />
+        <div className="editorial-placeholder" style={{ aspectRatio: ratio }} role="img" aria-label={asset.alt} />
       )}
       {asset.caption && <figcaption className="mt-2 text-sm text-primary">{asset.caption}</figcaption>}
     </figure>
   )
 }
 
-function EditorialSection({ heading, body, media, index }) {
+function EditorialSection({ id, heading, body, media, index }) {
   return (
     <section className="flex flex-col gap-[var(--spacing-element-y)]">
       <div className="editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
         <h2 className="font-sans text-base font-medium">
-          <span className="tabular-nums">{String(index).padStart(2, '0')}</span>
-          {' | '}{heading}
+          <span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>
+          {' / '}{heading}
         </h2>
         <div className="editorial-prose md:col-span-2">
           {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -43,7 +49,7 @@ function EditorialSection({ heading, body, media, index }) {
       </div>
       {media?.length > 0 && (
         <div className="grid gap-[var(--spacing-tight-x)] sm:grid-cols-2">
-          {media.map((asset, slot) => <EditorialMedia key={slot} asset={asset} />)}
+          {media.map((asset, slot) => <EditorialMedia key={asset?.id ?? slot} asset={asset} />)}
         </div>
       )}
     </section>

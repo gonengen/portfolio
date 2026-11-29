@@ -28,3 +28,11 @@
   max-width: 60ch;
   font: 300 1.0625rem / 1.65 'Noto Serif', Georgia, serif;
 }
+
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('@assets/fonts/funnel-display/funnel-display-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
