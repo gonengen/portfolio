@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
 import './EditorialCaseStudy.css'
 
@@ -35,7 +36,12 @@ function EditorialMedia({ asset, wide = false }) {
   )
 }
 
-function EditorialSection({ id, heading, body, media, index }) {
+function renderMedia(asset) {
+  return <EditorialMedia asset={asset} />
+}
+
+function EditorialSection({ id, heading, body, media, galleries, index }) {
+  const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section className="flex flex-col gap-[var(--spacing-element-y)]">
       <div className="editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
@@ -47,11 +53,15 @@ function EditorialSection({ id, heading, body, media, index }) {
           {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>
-      {media?.length > 0 && (
-        <div className="grid gap-[var(--spacing-tight-x)] sm:grid-cols-2">
-          {media.map((asset, slot) => <EditorialMedia key={asset?.id ?? slot} asset={asset} />)}
-        </div>
-      )}
+      {groups.map(({ mode, assets }, group) => (
+        <EditorialGallery
+          key={group}
+          mode={mode}
+          assets={assets}
+          renderMedia={renderMedia}
+          label={`${heading} artwork ${group + 1}`}
+        />
+      ))}
     </section>
   )
 }

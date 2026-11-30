@@ -4,7 +4,7 @@ export const antelopeData = {
   layout: 'editorial',
   title: 'Turning a CRM brand into a distinctive visual identity',
   category: 'Brand Identity',
-  name: 'Antelope Systems',
+  name: 'Antelope',
   hero: antelopeMedia['00'][0],
   sections: [
     {
@@ -30,7 +30,11 @@ export const antelopeData = {
       body: [
         'Expressive photography, oversized graphics and playful branded objects bring personality into the workplace. The identity extends beyond the screen, turning everyday objects into recognizable expressions of the brand.',
       ],
-      media: antelopeMedia['02'],
+      galleries: [
+        { mode: 'scroll', assets: antelopeMedia['02'].slice(0, 4) },
+        { mode: 'carousel', assets: antelopeMedia['02'].slice(4, 10) },
+        { mode: 'grid', assets: antelopeMedia['02'].slice(10) },
+      ],
     },
     {
       id: '05',
