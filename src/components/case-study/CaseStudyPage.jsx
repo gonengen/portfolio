@@ -7,7 +7,6 @@ import MediaSection from './MediaSection'
 import ImpactSection from './ImpactSection'
 import MetadataSection from './MetadataSection'
 import InteractiveGallery from './InteractiveGallery'
-import DesignPrinciplesSection from './DesignPrinciplesSection'
 import CaseStudyNavigation from './CaseStudyNavigation'
 
 function renderSection(section, index, caseStudyId) {
@@ -47,15 +46,6 @@ function renderSection(section, index, caseStudyId) {
           tabs={section.tabs}
           caption={section.caption}
           hideTabs={section.hideTabs}
-        />
-      )
-    case 'principles':
-      return (
-        <DesignPrinciplesSection
-          key={index}
-          intro={section.intro}
-          principles={section.principles}
-          hideIntro={section.hideIntro}
         />
       )
     case 'metadata':

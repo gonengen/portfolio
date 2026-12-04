@@ -41,3 +41,115 @@
   font-weight: 300 800;
   font-display: swap;
 }
+
+.editorial-narrative {
+  display: grid;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  min-width: 0;
+}
+
+.editorial-narrative-prose {
+  width: 100%;
+  margin-inline: auto;
+  font-size: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
+  line-height: 1.72;
+}
+
+.editorial-narrative-prose h2 {
+  margin: 0 0 0.35rem;
+  font: 400 clamp(1.625rem, 1.34rem + 1.1vw, 2.25rem) / 1.2 var(--font-sans);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.editorial-narrative-media {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.editorial-narrative-media figure {
+  min-width: 0;
+}
+
+.editorial-narrative-media--inset {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+.editorial-narrative-media--feature > figure + figure {
+  width: min(100%, 41rem);
+  margin-inline: auto;
+}
+
+.editorial-narrative-media + .editorial-narrative-media {
+  margin-top: calc(-1 * clamp(1rem, 2vw, 1.75rem));
+}
+
+.editorial-placeholder--labeled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  border: 1px dashed color-mix(in srgb, var(--theme-content-main) 30%, transparent);
+  text-align: center;
+}
+
+.editorial-placeholder--labeled::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 16rem;
+  aspect-ratio: var(--editorial-placeholder-ratio);
+}
+
+.editorial-placeholder-copy {
+  display: grid;
+  grid-area: 1 / 1;
+  padding: clamp(1.125rem, 4vw, 2rem);
+  min-width: 0;
+  max-width: min(100%, 43ch);
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.editorial-placeholder-title {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.editorial-placeholder-kicker,
+.editorial-placeholder-framing {
+  color: color-mix(in srgb, var(--theme-content-main) 80%, transparent);
+  font-size: 0.8125rem;
+}
+
+.editorial-placeholder-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editorial-narrative-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  padding-top: var(--spacing-element-y);
+  font-size: 0.875rem;
+}
+
+.editorial-narrative-metadata dt {
+  font-weight: 600;
+}
+
+.editorial-narrative-metadata dd {
+  margin: 0.2rem 0 0;
+}
+
+@media (min-width: 48rem) {
+  .editorial-narrative-media--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

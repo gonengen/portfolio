@@ -6,10 +6,6 @@ import gallerySummaryImage from '@assets/secure_stay/securestay-gallery01.png'
 import galleryLogicImage from '@assets/secure_stay/securestay-gallery02.png'
 import galleryPredictiveImage from '@assets/secure_stay/securestay-gallery03.png'
 import galleryForensicsImage from '@assets/secure_stay/securestay-gallery04.png'
-import reasoningFirstIcon from '@assets/secure_stay/Reasoning first.svg'
-import effortlessOverrideIcon from '@assets/secure_stay/Effortless override.svg'
-import governanceVisibleIcon from '@assets/secure_stay/Governance visible.svg'
-import languageThatHoldsIcon from '@assets/secure_stay/Language that holds.svg'
 
 function splitParagraphs(text) {
   return text.split('\n\n').flatMap((part, index, all) => (index < all.length - 1 ? [part, ''] : [part]))
@@ -67,17 +63,6 @@ export const secureStayData = {
       images: [{ src: governanceMapImage, alt: 'Global governance map' }],
       caption:
         'A single view of agent health across 400+ properties, layered by autonomy level, trust gap, and constitutional load — built around AI trust rather than attack density.',
-    },
-    {
-      type: 'principles',
-      intro:
-        'Design Principles. Every decision followed four principles that shaped how security teams understand, supervise, and trust autonomous AI.',
-      principles: [
-        { title: 'Reasoning first', icon: reasoningFirstIcon },
-        { title: 'Effortless override', icon: effortlessOverrideIcon },
-        { title: 'Governance visible', icon: governanceVisibleIcon },
-        { title: 'Language that holds', icon: languageThatHoldsIcon },
-      ],
     },
     {
       type: 'text',

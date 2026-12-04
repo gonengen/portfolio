@@ -18,6 +18,15 @@ function EditorialMedia({ asset, wide = false }) {
         <EditorialMotion asset={asset} />
       ) : CustomMedia ? (
         <div style={{ aspectRatio: ratio }}><CustomMedia asset={asset} /></div>
+      ) : asset.placeholder ? (
+        <div className="editorial-placeholder editorial-placeholder--labeled" style={{ '--editorial-placeholder-ratio': ratio }}>
+          <div className="editorial-placeholder-copy">
+            <p className="editorial-placeholder-kicker">Image to add</p>
+            <p className="editorial-placeholder-title">{asset.placeholder.title}</p>
+            <p>{asset.placeholder.purpose}</p>
+            <p className="editorial-placeholder-framing">{asset.placeholder.framing}</p>
+          </div>
+        </div>
       ) : asset.src && !failed ? (
         <img
           className="block w-full bg-container object-contain"
@@ -69,6 +78,39 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
   )
 }
 
+function EditorialNarrative({ blocks, metadata }) {
+  return (
+    <>
+      <div className="editorial-narrative">
+        {blocks.map((block) => {
+          if (block.type === 'prose') {
+            return (
+              <div key={block.id} className="editorial-prose editorial-narrative-prose">
+                {block.heading && <h2>{block.heading}</h2>}
+                {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            )
+          }
+          if (block.type !== 'media') return null
+
+          return (
+            <div key={block.id} className={`editorial-narrative-media editorial-narrative-media--${block.width ?? 'full'}`}>
+              {block.assets.map((asset) => <EditorialMedia key={asset.id} asset={asset} />)}
+            </div>
+          )
+        })}
+      </div>
+      {!!metadata?.length && (
+        <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
+          {metadata.map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      )}
+    </>
+  )
+}
+
 export default function EditorialCaseStudy({ data }) {
   const mediaCornerStyle = data.mediaCornerRadius == null
     ? undefined
@@ -92,7 +134,11 @@ export default function EditorialCaseStudy({ data }) {
           <EditorialMedia asset={data.hero} wide />
         </div>
       </header>
-      {data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)}
+      {data.narrative ? (
+        <EditorialNarrative blocks={data.narrative} metadata={data.metadata} />
+      ) : (
+        data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
+      )}
     </div>
   )
 }

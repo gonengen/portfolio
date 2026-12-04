@@ -9,10 +9,6 @@ import popularImage from '@assets/easy_coupons /easy-Coupons-Popular-square.png'
 import supportImage from '@assets/easy_coupons /easy-Coupons-support-square.png'
 import offerAltImage from '@assets/easy_coupons /easy-Coupons-Offerד-square.png'
 import overviewImage from '@assets/easy_coupons /easy-Coupons-overview-wide.png'
-import trustFirstIcon from '@assets/easy_coupons /Trust first.svg'
-import reduceUncertaintyIcon from '@assets/easy_coupons /Reduce uncertainty.svg'
-import clearValueIcon from '@assets/easy_coupons /Clear value.svg'
-import confidentDecisionsIcon from '@assets/easy_coupons /Confident decisions.svg'
 
 function splitParagraphs(text) {
   return text.split('\n\n').flatMap((part, index, all) => (index < all.length - 1 ? [part, ''] : [part]))
@@ -87,16 +83,6 @@ export const easyData = {
       type: 'text',
       highlight:
         'Principles. The insight gave us four principles for the redesign: establish trust first, remove uncertainty, make the value explicit, and help users make confident decisions.',
-    },
-    {
-      type: 'principles',
-      hideIntro: true,
-      principles: [
-        { title: 'Trust first', icon: trustFirstIcon },
-        { title: 'Reduce uncertainty', icon: reduceUncertaintyIcon },
-        { title: 'Clear value', icon: clearValueIcon },
-        { title: 'Confident decisions', icon: confidentDecisionsIcon },
-      ],
     },
     {
       type: 'text',
