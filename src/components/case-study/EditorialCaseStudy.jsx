@@ -78,6 +78,7 @@ export default function EditorialCaseStudy({ data }) {
     <div
       className="flex flex-col gap-[var(--spacing-stack)]"
       data-rounded-media={mediaCornerStyle ? '' : undefined}
+      data-hide-gallery-scroll-indicators={data.hideGalleryScrollIndicators ? '' : undefined}
       style={mediaCornerStyle}
     >
       <header>

@@ -129,3 +129,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-tight-x);
 }
+
+[data-hide-gallery-scroll-indicators] .editorial-gallery-viewport {
+  scrollbar-width: none;
+}
+
+[data-hide-gallery-scroll-indicators] .editorial-gallery-viewport::-webkit-scrollbar,
+[data-hide-gallery-scroll-indicators] .editorial-gallery-progress {
+  display: none;
+}

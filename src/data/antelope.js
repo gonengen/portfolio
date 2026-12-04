@@ -20,6 +20,7 @@ export const antelopeData = {
   category: 'Brand Identity',
   name: 'Antelope',
   mediaCornerRadius: 16,
+  hideGalleryScrollIndicators: true,
   hero: antelopeMedia[1],
   sections: [
     section('02', 'Brand Identity', 'Identity', 'grid', 2, 3, [
