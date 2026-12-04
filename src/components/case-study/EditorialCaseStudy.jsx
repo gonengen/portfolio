@@ -71,8 +71,15 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
 }
 
 export default function EditorialCaseStudy({ data }) {
+  const mediaCornerStyle = data.mediaCornerRadius == null
+    ? undefined
+    : { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` }
   return (
-    <div className="flex flex-col gap-[var(--spacing-stack)]">
+    <div
+      className="flex flex-col gap-[var(--spacing-stack)]"
+      data-rounded-media={mediaCornerStyle ? '' : undefined}
+      style={mediaCornerStyle}
+    >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
           <p className="max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl">{data.title}</p>

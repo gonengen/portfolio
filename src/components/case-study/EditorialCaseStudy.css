@@ -22,6 +22,11 @@
   background: var(--theme-container-hover);
 }
 
+[data-rounded-media] [data-media-id] > :first-child {
+  border-radius: var(--editorial-media-corner-radius);
+  overflow: hidden;
+}
+
 .editorial-prose {
   display: grid;
   gap: var(--spacing-tight-x);

@@ -19,6 +19,7 @@ export const antelopeData = {
   title: 'Turning a CRM brand into a distinctive visual identity',
   category: 'Brand Identity',
   name: 'Antelope',
+  mediaCornerRadius: 16,
   hero: antelopeMedia[1],
   sections: [
     section('02', 'Brand Identity', 'Identity', 'grid', 2, 3, [
