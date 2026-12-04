@@ -1,4 +1,4 @@
-import { useLayoutEffect, useId, useRef, useState } from 'react'
+import { useLayoutEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import previousIcon from '@assets/Icons/Property 1=arrow_left_alt.svg'
 import nextIcon from '@assets/Icons/Property 1=arrow_right_alt.svg'
 import Icon from '../Icon'
@@ -6,15 +6,35 @@ import './EditorialGallery.css'
 
 const pinnedQuery = '(min-width: 64rem) and (min-height: 36rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 
-function GalleryTrack({ assets, renderMedia, trackRef }) {
+function subscribeToPinnedPreference(onChange) {
+  const preference = matchMedia(pinnedQuery)
+  preference.addEventListener('change', onChange)
+  return () => preference.removeEventListener('change', onChange)
+}
+
+function canPin() {
+  return matchMedia(pinnedQuery).matches
+}
+
+function GalleryTrack({ assets, renderMedia, trackRef, groupSize = 1 }) {
+  const groups = Array.from({ length: Math.ceil(assets.length / groupSize) }, (_, index) =>
+    assets.slice(index * groupSize, (index + 1) * groupSize))
   return (
-    <ul className="editorial-gallery-track" ref={trackRef} role="list">
-      {assets.map((asset, slot) => <li key={asset?.id ?? slot}>{renderMedia(asset)}</li>)}
+    <ul className={`editorial-gallery-track${groupSize > 1 ? ' editorial-gallery-track-grouped' : ''}`} ref={trackRef} role="list">
+      {groups.map((group, slot) => (
+        <li key={group[0]?.id ?? slot}>
+          {groupSize === 1 ? renderMedia(group[0]) : (
+            <div className="editorial-gallery-pair">
+              {group.map((asset) => <div key={asset.id}>{renderMedia(asset)}</div>)}
+            </div>
+          )}
+        </li>
+      ))}
     </ul>
   )
 }
 
-function ControlledGallery({ assets, renderMedia, label }) {
+function ControlledGallery({ assets, renderMedia, label, groupSize }) {
   const viewport = useRef(null)
   const track = useRef(null)
   const viewportId = useId()
@@ -59,7 +79,7 @@ function ControlledGallery({ assets, renderMedia, label }) {
   return (
     <div className="editorial-gallery">
       <div id={viewportId} className="editorial-gallery-viewport" ref={viewport} tabIndex={0} role="region" aria-label={label}>
-        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} />
+        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} groupSize={groupSize} />
       </div>
       {stops.length > 1 && (
         <div className="editorial-gallery-controls">
@@ -146,12 +166,15 @@ function ScrollGallery({ assets, renderMedia, label }) {
   )
 }
 
-export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label }) {
-  if (mode === 'carousel') return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} />
-  if (mode === 'scroll') return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} />
+export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, groupSize }) {
+  const pinned = useSyncExternalStore(subscribeToPinnedPreference, canPin, () => false)
+  if (mode === 'scroll' && pinned) return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} />
+  if (mode === 'carousel' || mode === 'scroll') {
+    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} groupSize={groupSize} />
+  }
 
   return (
-    <div className="grid gap-[var(--spacing-tight-x)] sm:grid-cols-2">
+    <div className={`grid gap-[var(--spacing-tight-x)] ${mode === 'stack' ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
       {assets.map((asset, slot) => <div className="min-w-0" key={asset?.id ?? slot}>{renderMedia(asset)}</div>)}
     </div>
   )

@@ -83,7 +83,10 @@ export default function EditorialMotion({ asset }) {
           }),
         ])
         if (animationData.fonts?.list.some((font) => font.fFamily === 'Funnel Display')) {
-          await document.fonts.load('400 1rem "Funnel Display"')
+          const weights = { Light: 300, Regular: 400, Medium: 500, SemiBold: 600 }
+          const families = animationData.fonts.list.filter((font) => font.fFamily === 'Funnel Display')
+          await Promise.all([...new Set(families.map((font) => weights[font.fStyle] ?? 400))]
+            .map((weight) => document.fonts.load(`${weight} 1rem "Funnel Display"`)))
         }
         if (request.signal.aborted) return
         player = lottie.loadAnimation({

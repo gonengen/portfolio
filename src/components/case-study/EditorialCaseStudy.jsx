@@ -40,7 +40,7 @@ function renderMedia(asset) {
   return <EditorialMedia asset={asset} />
 }
 
-function EditorialSection({ id, heading, body, media, galleries, index }) {
+function EditorialSection({ id, heading, caption, body = [], media, galleries, index }) {
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section className="flex flex-col gap-[var(--spacing-element-y)]">
@@ -49,15 +49,19 @@ function EditorialSection({ id, heading, body, media, galleries, index }) {
           <span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>
           {' / '}{heading}
         </h2>
-        <div className="editorial-prose md:col-span-2">
-          {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
+        {caption && <p className="text-sm md:col-span-2 md:text-right">{caption}</p>}
+        {!!body.length && (
+          <div className={caption ? 'editorial-prose md:col-span-3' : 'editorial-prose md:col-span-2'}>
+            {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        )}
       </div>
-      {groups.map(({ mode, assets }, group) => (
+      {groups.map(({ mode, assets, groupSize }, group) => (
         <EditorialGallery
           key={group}
           mode={mode}
           assets={assets}
+          groupSize={groupSize}
           renderMedia={renderMedia}
           label={`${heading} artwork ${group + 1}`}
         />
