@@ -56,12 +56,11 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
           </div>
         )}
       </div>
-      {groups.map(({ mode, assets, groupSize }, group) => (
+      {groups.map(({ mode, assets }, group) => (
         <EditorialGallery
           key={group}
           mode={mode}
           assets={assets}
-          groupSize={groupSize}
           renderMedia={renderMedia}
           label={`${heading} artwork ${group + 1}`}
         />

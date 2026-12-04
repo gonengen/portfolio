@@ -51,13 +51,19 @@
 .editorial-gallery-pagination button::after {
   content: '';
   width: 6px;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  height: 6px;
+  border-radius: 999px;
   background: var(--theme-content-secondary);
+  transition: width 180ms ease, background-color 180ms ease;
 }
 
 .editorial-gallery-pagination [aria-current]::after {
+  width: 15px;
   background: var(--theme-content-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-gallery-pagination button::after { transition: none; }
 }
 
 .editorial-gallery-arrow {
@@ -120,14 +126,39 @@
   .editorial-gallery-progress::-moz-progress-bar { background: currentColor; }
 }
 
-.editorial-gallery-track.editorial-gallery-track-grouped {
-  grid-auto-columns: 90%;
+/* A single artwork step, with only a peek plus its gap beyond the last full card. */
+.editorial-gallery-viewport--controlled {
+  container: editorial-carousel / inline-size;
+  scrollbar-width: none;
 }
 
-.editorial-gallery-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-tight-x);
+.editorial-gallery-viewport--controlled::-webkit-scrollbar {
+  display: none;
+}
+
+.editorial-gallery-viewport--controlled[data-programmatic-scroll] {
+  scroll-snap-type: none;
+}
+
+.editorial-gallery-track--controlled {
+  --gallery-gap: var(--spacing-tight-x);
+  --gallery-card: calc((100cqi - var(--gallery-gap)) / 1.18);
+  width: max-content;
+  grid-template-columns: repeat(var(--gallery-count), var(--gallery-card)) calc(var(--gallery-card) * .18);
+}
+
+.editorial-gallery-track--controlled::after {
+  content: '';
+}
+
+.editorial-gallery-track--controlled > li {
+  scroll-snap-stop: always;
+}
+
+@container editorial-carousel (min-width: 48rem) {
+  .editorial-gallery-track--controlled {
+    --gallery-card: calc((100cqi - 2 * var(--gallery-gap)) / 2.18);
+  }
 }
 
 [data-hide-gallery-scroll-indicators] .editorial-gallery-viewport {

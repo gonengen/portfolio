@@ -25,7 +25,6 @@ import artwork22 from '@assets/antelope/final/22-lime-accent-09-16.png'
 import artwork23 from '@assets/antelope/final/23-social-post-stack.json?url'
 import artwork24 from '@assets/antelope/final/24-social-story-four-shapes.json?url'
 import artwork25 from '@assets/antelope/final/25-social-story-conversation-pattern.json?url'
-import artwork26 from '@assets/antelope/final/26-social-story-shape-morph.json?url'
 import artwork27 from '@assets/antelope/final/27-sticker-collection.png'
 import artwork28 from '@assets/antelope/final/28-sticker-collection-symbols.png'
 import artwork29 from '@assets/antelope/final/29-sticker-collection-messages.png'
@@ -53,6 +52,24 @@ import artwork49 from '@assets/antelope/final/49-logo-size-study.png'
 const square = '1 / 1'
 const wide = '1792 / 1120'
 
+// Prefer the corrected GIF when supplied, without changing the other animations.
+const shapeMorphSources = import.meta.glob(
+  '../../assets/antelope/final/26-social-story-shape-morph.{gif,json,png,mp4,webm}',
+  { eager: true, query: '?url', import: 'default' },
+)
+const formatTypes = { gif: 'image', json: 'lottie', png: 'image', mp4: 'video', webm: 'video' }
+const shapeMorphFile = ['gif', 'json', 'png', 'mp4', 'webm']
+  .map((format) => `26-social-story-shape-morph.${format}`)
+  .find((filename) => shapeMorphSources[`../../assets/antelope/final/${filename}`])
+const shapeMorph = {
+  id: '26-social-story-shape-morph',
+  canonical: shapeMorphFile,
+  src: shapeMorphSources[`../../assets/antelope/final/${shapeMorphFile}`],
+  type: formatTypes[shapeMorphFile?.split('.').at(-1)],
+  aspectRatio: square,
+  alt: 'Animated Antelope social story with morphing brand shapes',
+}
+
 export const antelopeMedia = {
   1: { id: '01-hero', canonical: '01-hero.png', src: artwork01, type: 'image', aspectRatio: wide, alt: "Antelope hero artwork placeholder", placeholder: true },
   2: { id: '02-favicon-colorways', canonical: '02-favicon-colorways.png', src: artwork02, type: 'image', aspectRatio: square, alt: "Antelope favicon shown in different brand color combinations" },
@@ -79,7 +96,7 @@ export const antelopeMedia = {
   23: { id: '23-social-post-stack', canonical: '23-social-post-stack.json', src: artwork23, type: 'lottie', aspectRatio: square, alt: "Stack of animated Antelope social posts" },
   24: { id: '24-social-story-four-shapes', canonical: '24-social-story-four-shapes.json', src: artwork24, type: 'lottie', aspectRatio: square, alt: "Animated social story with four Antelope shapes" },
   25: { id: '25-social-story-conversation-pattern', canonical: '25-social-story-conversation-pattern.json', src: artwork25, type: 'lottie', aspectRatio: square, alt: "Animated social story with a conversation-inspired pattern" },
-  26: { id: '26-social-story-shape-morph', canonical: '26-social-story-shape-morph.json', src: artwork26, type: 'lottie', aspectRatio: square, alt: "Animated Antelope social story with morphing brand shapes" },
+  26: shapeMorph,
   27: { id: '27-sticker-collection', canonical: '27-sticker-collection.png', src: artwork27, type: 'image', aspectRatio: square, alt: "Antelope sticker collection in use" },
   28: { id: '28-sticker-collection-symbols', canonical: '28-sticker-collection-symbols.png', src: artwork28, type: 'image', aspectRatio: square, alt: "Antelope sticker collection featuring brand symbols" },
   29: { id: '29-sticker-collection-messages', canonical: '29-sticker-collection-messages.png', src: artwork29, type: 'image', aspectRatio: square, alt: "Antelope sticker collection featuring messages" },

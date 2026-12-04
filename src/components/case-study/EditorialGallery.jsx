@@ -16,83 +16,168 @@ function canPin() {
   return matchMedia(pinnedQuery).matches
 }
 
-function GalleryTrack({ assets, renderMedia, trackRef, groupSize = 1 }) {
-  const groups = Array.from({ length: Math.ceil(assets.length / groupSize) }, (_, index) =>
-    assets.slice(index * groupSize, (index + 1) * groupSize))
+const transitionDuration = 500
+const pinnedScrollRatio = 1.65
+
+// Invert the time axis of cubic-bezier(.22, 1, .36, 1) to sample the easing.
+function easeOut(time) {
+  let low = 0
+  let high = 1
+  for (let i = 0; i < 12; i++) {
+    const t = (low + high) / 2
+    const x = 3 * (1 - t) ** 2 * t * 0.22 + 3 * (1 - t) * t ** 2 * 0.36 + t ** 3
+    if (x < time) low = t
+    else high = t
+  }
+  return 1 - (1 - (low + high) / 2) ** 3
+}
+
+function nearestStop(stops, position) {
+  return stops.reduce((closest, stop, index) =>
+    Math.abs(stop - position) < Math.abs(stops[closest] - position) ? index : closest, 0)
+}
+
+function GalleryTrack({ assets, renderMedia, trackRef, controlled = false }) {
   return (
-    <ul className={`editorial-gallery-track${groupSize > 1 ? ' editorial-gallery-track-grouped' : ''}`} ref={trackRef} role="list">
-      {groups.map((group, slot) => (
-        <li key={group[0]?.id ?? slot}>
-          {groupSize === 1 ? renderMedia(group[0]) : (
-            <div className="editorial-gallery-pair">
-              {group.map((asset) => <div key={asset.id}>{renderMedia(asset)}</div>)}
-            </div>
-          )}
-        </li>
-      ))}
+    <ul
+      className={controlled ? 'editorial-gallery-track editorial-gallery-track--controlled' : 'editorial-gallery-track'}
+      style={controlled ? { '--gallery-count': assets.length } : undefined}
+      ref={trackRef}
+      role="list"
+    >
+      {assets.map((asset, slot) => <li key={asset?.id ?? slot}>{renderMedia(asset)}</li>)}
     </ul>
   )
 }
 
-function ControlledGallery({ assets, renderMedia, label, groupSize }) {
+function ControlledGallery({ assets, renderMedia, label }) {
   const viewport = useRef(null)
   const track = useRef(null)
+  const goTo = useRef(null)
   const viewportId = useId()
   const [navigation, setNavigation] = useState({ stops: [0], active: 0 })
 
   useLayoutEffect(() => {
     const scroller = viewport.current
+    const list = track.current
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let stops = [0]
+    let active = 0
+    let target = null
+    let frame = 0
 
     function updateActive() {
-      const position = scroller.scrollLeft
-      const active = stops.reduce((closest, stop, index) =>
-        Math.abs(stop - position) < Math.abs(stops[closest] - position) ? index : closest, 0)
-      setNavigation((current) => current.stops === stops && current.active === active ? current : { stops, active })
+      const next = nearestStop(stops, scroller.scrollLeft)
+      if (next === active) return
+      active = next
+      setNavigation({ stops, active })
+    }
+
+    function cancel() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      target = null
+      delete scroller.dataset.programmaticScroll
     }
 
     function measure() {
+      if (!scroller.clientWidth) return
+      const keep = target ?? active
+      cancel()
       const end = Math.max(0, scroller.scrollWidth - scroller.clientWidth)
-      stops = [...track.current.children].map((item) => Math.min(end, item.offsetLeft))
-        .filter((stop, index, all) => index === 0 || stop - all[index - 1] > 1)
+      const first = list.firstElementChild?.getBoundingClientRect().left ?? 0
+      stops = Array.from(list.children, (item) => item.getBoundingClientRect().left - first)
+        .filter((stop, index, all) => stop <= end + 1 && (!index || stop - all[index - 1] > 1))
+        .map((stop) => Math.max(0, Math.min(stop, end)))
       if (!stops.length) stops = [0]
-      if (end && end - stops.at(-1) > 1) stops.push(end)
-      updateActive()
+      active = Math.min(keep, stops.length - 1)
+      scroller.scrollLeft = stops[active]
+      setNavigation({ stops, active })
+    }
+
+    goTo.current = (index, relative = false) => {
+      const requested = relative ? (target ?? active) + index : index
+      const next = Math.max(0, Math.min(requested, stops.length - 1))
+      const left = scroller.scrollLeft
+      const destination = stops[next]
+      cancel()
+      if (motion.matches || Math.abs(destination - left) < 1) {
+        scroller.scrollLeft = destination
+        updateActive()
+        return
+      }
+
+      target = next
+      scroller.dataset.programmaticScroll = ''
+      const started = performance.now()
+      function animate(now) {
+        const time = (now - started) / transitionDuration
+        if (time >= 1) {
+          scroller.scrollLeft = destination
+          cancel()
+          updateActive()
+          return
+        }
+        scroller.scrollLeft = left + (destination - left) * easeOut(time)
+        updateActive()
+        frame = requestAnimationFrame(animate)
+      }
+      frame = requestAnimationFrame(animate)
+    }
+
+    function handleMotionChange() {
+      if (target !== null && motion.matches) goTo.current(target)
     }
 
     const observer = new ResizeObserver(measure)
     observer.observe(scroller)
+    observer.observe(list)
     scroller.addEventListener('scroll', updateActive, { passive: true })
+    scroller.addEventListener('pointerdown', cancel, { passive: true })
+    scroller.addEventListener('wheel', cancel, { passive: true })
+    motion.addEventListener('change', handleMotionChange)
     measure()
     return () => {
       observer.disconnect()
       scroller.removeEventListener('scroll', updateActive)
+      scroller.removeEventListener('pointerdown', cancel)
+      scroller.removeEventListener('wheel', cancel)
+      motion.removeEventListener('change', handleMotionChange)
+      cancel()
+      goTo.current = null
     }
   }, [assets])
 
-  function navigate(index) {
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    viewport.current.scrollTo({ left: navigation.stops[index], behavior })
+  function onKeyDown(event) {
+    const arrow = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+    if (arrow) {
+      event.preventDefault()
+      goTo.current?.(arrow, true)
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      goTo.current?.(event.key === 'Home' ? 0 : navigation.stops.length - 1)
+    }
   }
 
   const { stops, active } = navigation
   return (
     <div className="editorial-gallery">
-      <div id={viewportId} className="editorial-gallery-viewport" ref={viewport} tabIndex={0} role="region" aria-label={label}>
-        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} groupSize={groupSize} />
+      <div id={viewportId} className="editorial-gallery-viewport editorial-gallery-viewport--controlled"
+        ref={viewport} tabIndex={0} role="region" aria-label={label} onKeyDown={onKeyDown}>
+        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} controlled />
       </div>
       {stops.length > 1 && (
         <div className="editorial-gallery-controls">
           <div className="editorial-gallery-pagination" role="group" aria-label="Gallery pagination">
-            {stops.map((stop, index) => (
-              <button key={stop} type="button" aria-label={`Go to gallery position ${index + 1} of ${stops.length}`}
-                aria-current={active === index ? 'step' : undefined} aria-controls={viewportId} onClick={() => navigate(index)} />
+            {stops.map((_, index) => (
+              <button key={index} type="button" aria-label={`Go to gallery position ${index + 1} of ${stops.length}`}
+                aria-current={active === index ? 'step' : undefined} aria-controls={viewportId} onClick={() => goTo.current?.(index)} />
             ))}
           </div>
           <button type="button" className="editorial-gallery-arrow" aria-label="Previous artwork" aria-controls={viewportId}
-            disabled={active === 0} onClick={() => navigate(active - 1)}><Icon src={previousIcon} /></button>
+            disabled={active === 0} onClick={() => goTo.current?.(-1, true)}><Icon src={previousIcon} /></button>
           <button type="button" className="editorial-gallery-arrow" aria-label="Next artwork" aria-controls={viewportId}
-            disabled={active === stops.length - 1} onClick={() => navigate(active + 1)}><Icon src={nextIcon} /></button>
+            disabled={active === stops.length - 1} onClick={() => goTo.current?.(1, true)}><Icon src={nextIcon} /></button>
         </div>
       )}
     </div>
@@ -118,7 +203,7 @@ function ScrollGallery({ assets, renderMedia, label }) {
     function render() {
       frame = 0
       if (!travel) return
-      const position = Math.min(travel, Math.max(0, pinTop - section.getBoundingClientRect().top))
+      const position = Math.min(travel, Math.max(0, (pinTop - section.getBoundingClientRect().top) / pinnedScrollRatio))
       artwork.style.transform = `translate3d(${-position}px, 0, 0)`
       meter.value = position / travel
     }
@@ -129,7 +214,7 @@ function ScrollGallery({ assets, renderMedia, label }) {
 
     function measure() {
       travel = media.matches ? Math.max(0, artwork.scrollWidth - scroller.clientWidth) : 0
-      section.style.setProperty('--gallery-travel', `${travel}px`)
+      section.style.setProperty('--gallery-travel', `${travel * pinnedScrollRatio}px`)
       if (travel) {
         scroller.scrollLeft = 0
         pinTop = parseFloat(getComputedStyle(scroller.parentElement).top) || 0
@@ -166,11 +251,11 @@ function ScrollGallery({ assets, renderMedia, label }) {
   )
 }
 
-export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, groupSize }) {
+export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label }) {
   const pinned = useSyncExternalStore(subscribeToPinnedPreference, canPin, () => false)
   if (mode === 'scroll' && pinned) return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} />
   if (mode === 'carousel' || mode === 'scroll') {
-    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} groupSize={groupSize} />
+    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} />
   }
 
   return (
