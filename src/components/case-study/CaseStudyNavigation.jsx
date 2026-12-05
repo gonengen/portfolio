@@ -5,7 +5,7 @@ import Icon from '../Icon'
 const caseStudies = [
   { id: 'secure-stay', title: 'Secure Stay', subtitle: 'AI Governance · ↓75% MTTR' },
   { id: 'robonote', title: 'Robonote', subtitle: 'Conversation Intelligence · ↓8% Churn' },
-  { id: 'easy', title: 'Easy', subtitle: 'Consumer App · +6% Adoption' },
+  { id: 'easy', title: 'Easy', subtitle: 'Consumer App · In-app Commerce' },
 ]
 
 export default function CaseStudyNavigation({ currentId }) {

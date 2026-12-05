@@ -1,166 +1,125 @@
 import heroImage from '@assets/easy_coupons /Case Name=Easy, Location=case atudy page.png'
 import flowImage from '@assets/easy_coupons /easy-Coupons-flow-wide.png'
-import churnImage from '@assets/easy_coupons /easy-Coupons-churn-map-wide.png'
-import userFlowImage from '@assets/easy_coupons /easy-Coupons-user-flow-wide.png'
-import locationImage from '@assets/easy_coupons /easy-Coupons-location-wide.png'
-import wizardImage from '@assets/easy_coupons /easy-Coupons-wizard-wide.png'
+import overviewImage from '@assets/easy_coupons /easy-Coupons-overview-wide.png'
 import offerDetailsImage from '@assets/easy_coupons /easy-Coupons-Offer Details-square.png'
 import popularImage from '@assets/easy_coupons /easy-Coupons-Popular-square.png'
 import supportImage from '@assets/easy_coupons /easy-Coupons-support-square.png'
-import offerAltImage from '@assets/easy_coupons /easy-Coupons-Offerד-square.png'
-import overviewImage from '@assets/easy_coupons /easy-Coupons-overview-wide.png'
+import userFlowImage from '@assets/easy_coupons /easy-Coupons-user-flow-wide.png'
 
-function splitParagraphs(text) {
-  return text.split('\n\n').flatMap((part, index, all) => (index < all.length - 1 ? [part, ''] : [part]))
-}
-
-// Preserved for future editorial deep dives (accordions hidden on page)
-export const easyHiddenAccordions = {
-  marketResearch: {
-    title: 'What convinced me this problem was worth solving?',
-    paragraphs: splitParagraphs(
-      "The signal wasn't coming from one direction. Customer Success was hearing frustration from users who felt the platform wasn't delivering on its promise. Business owners were expressing the same thing from the other side — they were offering real value and watching it go unclaimed. Merchant roundtables confirmed it independently. Discounts were everywhere on the platform and creating value for almost no one. That convergence across three separate sources gave me confidence that this wasn't an edge case — it was a structural problem worth solving properly.",
-    ),
-  },
-  userResearch: {
-    title: 'Why were users walking away from valuable offers?',
-    paragraphs: splitParagraphs(
-      "Across interviews, surveys, behavioral analysis, and journey mapping, one pattern kept repeating at the moment of decision. Users weren't leaving because the offer wasn't good enough. They were hesitating right before claiming it — and that hesitation had a consistent source. They didn't know how redemption worked. They weren't sure what happened after purchase. They suspected hidden conditions might be waiting for them at the register.\n\nThe coupon's value was never in question. The confidence to use it was. Uncertainty, it turned out, had a far greater impact on behavior than price ever did.\n\nPersonas\n\nThe research produced two distinct behavioral profiles — not defined by demographics, but by their relationship with uncertainty and trust in the redemption process.\n\nThe Cautious Claimer. Engages with offers regularly but abandons at the point of commitment. Not price-sensitive — risk-sensitive. Needs to understand exactly what happens after they tap \"claim\" before they're willing to do it. One unexpected condition at the register is enough to erode trust entirely.\n\nThe Business Owner. Publishing offers with genuine intent but losing confidence in the platform when redemption stays low. Doesn't know if the problem is the offer itself, the placement, or something upstream in the user experience. Needs visibility into what's happening between publish and redemption.",
-    ),
-  },
-}
+const image = (id, src, alt, aspectRatio = '8 / 5') => ({ id, src, alt, aspectRatio })
+const missing = (id, aspectRatio, title, purpose, framing) => ({
+  id, aspectRatio, placeholder: { title, purpose, framing },
+})
+const prose = (id, paragraphs, heading) => ({ id, type: 'prose', heading, paragraphs })
+const media = (id, assets, width = 'full', label) => ({ id, type: 'media', assets, width, label })
+const highlight = (id, variant, text) => ({ id, type: 'highlight', variant, text })
+const strong = (text) => ({ emphasis: 'strong', text })
+const italic = (text) => ({ emphasis: 'italic', text })
 
 export const easyData = {
-  title: 'Easy App × From an Ignored Feature to a Key Driver, 6% User Adoption',
-  heroImage,
-  heroImageAlt: 'Easy coupon app overview',
-  sections: [
-    {
-      type: 'text',
-      highlight:
-        'Context. Easy offered discounts from local businesses, but almost nobody used them. Users were seeing the offers; the challenge was understanding what stopped an attractive discount from becoming something they were willing to claim.',
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: flowImage, alt: 'Complete coupon purchase flow' }],
-      caption:
-        'Claiming a coupon became a guided flow — selection, purchase, redemption — instead of one vague tap. Users were afraid of hidden conditions and surprise charges, so I broke the action into steps they could see coming, which turned a hesitant glance into a clear path to ownership.',
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: churnImage, alt: 'Churn analysis map' }],
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: userFlowImage, alt: 'User flow diagram' }],
-    },
-    {
-      type: 'text',
-      highlight:
-        'Hypothesis. We had several plausible explanations: perhaps the discounts were not valuable enough, the offers were not prominent enough, or users simply did not understand how claiming and redeeming them worked.',
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: locationImage, alt: 'Location-based offer carousel' }],
-      caption:
-        'Offers moved into a horizontal carousel above the fold instead of stacked cards, so people could scan more value before they even started scrolling — more offers seen at first glance meant more reasons to stop and look closer.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Research. Product analytics and user research challenged our initial assumptions. Users were already noticing the offers and understood the value of the discounts. What stopped them was uncertainty: they did not know who stood behind the offer, whether it was still valid, whether the business would honor it, or exactly what would happen when they tried to use it.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Insight. Every unanswered question became a reason to hesitate. Trust depended less on making the offer look more attractive and more on giving users enough information to feel confident acting on it.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Principles. The insight gave us four principles for the redesign: establish trust first, remove uncertainty, make the value explicit, and help users make confident decisions.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Decision. We chose transparency over persuasion. Instead of hiding details that might create friction, we surfaced them early — including the actual price of paid coupons. If users discovered a condition or cost only after deciding to claim an offer, we risked reinforcing the exact distrust we were trying to remove.',
-    },
-    {
-      type: 'text',
-      highlight: 'Trust came from answering questions before users had to ask them.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Solution. We treated every source of uncertainty as a product question to answer. Offers clearly showed who provided the discount, how long it remained valid, what conditions applied, what a paid coupon cost, and what users needed to do to claim and redeem it.',
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: wizardImage, alt: 'Coupon wizard experience' }],
-      caption:
-        'A vague “free” discount became a structured coupon card with a real price, real terms, and a claimed-by count. “Free” had felt risky without rules attached to it; giving the offer a shape people could hold onto turned a gamble into a purchase-ready decision.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Testing. Each round of usability testing exposed another moment of hesitation — an unclear condition, an unexpected commitment, or uncertainty about what happened next. We addressed those moments one by one until users could move through the experience without having to second-guess the offer.',
-    },
-    {
-      type: 'media',
-      variant: 'square',
-      images: [
-        { src: offerDetailsImage, alt: 'Offer details screen' },
-        { src: popularImage, alt: 'Popular offers screen' },
-      ],
-    },
-    {
-      type: 'media',
-      variant: 'square',
-      images: [
-        { src: supportImage, alt: 'Support screen' },
-        { src: offerAltImage, alt: 'Offer redemption screen' },
-      ],
-    },
-    {
-      type: 'text',
-      highlight:
-        'Impact. Within the first month, coupon usage grew from nearly 0% to 6% of active users. The redesign turned an almost-unused feature into something users were willing to act on by replacing uncertainty with clear, trustworthy information.',
-    },
-    {
-      type: 'impact',
-      metrics: [
-        { value: '↑ 6', suffix: '%', label: 'Feature Adoption' },
-        { value: '5.4', suffix: 'K', label: 'Quarterly Claims' },
-        { value: '850', suffix: '', label: 'Onboarded Businesses' },
-      ],
-    },
-    {
-      type: 'media',
-      variant: 'wide',
-      images: [{ src: overviewImage, alt: 'Easy coupon platform overview' }],
-    },
-    {
-      type: 'text',
-      highlight:
-        'Reflection. This project changed how I think about trust in product design. Trust is rarely created by asking users to believe us. It comes from removing the reasons they have to doubt. Since Easy, I look for unanswered questions whenever users hesitate — especially around payments, onboarding, and unfamiliar product experiences.',
-    },
-    {
-      type: 'text',
-      highlight:
-        'Collaboration. This experience took shape through close work with Product Managers, Customer Success, developers, and business owners. Customer Success surfaced the recurring user frustrations, business owners brought the reality of what redemption actually looked like on their end, and together we kept challenging our own assumptions until the experience felt both valuable and trustworthy.',
-    },
-    {
-      type: 'metadata',
-      items: [
-        { label: 'Role', value: 'Senior Product Designer | UX Researcher' },
-        { label: 'Timeline', value: 'Timeline: 6 Months (Q4 2023 – Q1 2024)' },
-        { label: 'Tools', value: 'Figma Make, Maze, Mixpanel' },
-      ],
-    },
+  layout: 'editorial',
+  name: 'Easy Coupons',
+  title: 'Bringing coupon purchases into Easy',
+  category: 'Consumer App',
+  hero: image('easy-hero', heroImage, 'Easy’s coupon experience: offer details, offers from a local café, and a purchased coupon ready to present', '2880 / 1280'),
+  mediaCornerRadius: 16,
+  narrative: [
+    prose('at-the-counter', [
+      'You’d walk into a restaurant, show a discount on your phone, and find out at the counter whether you could use it. That was essentially how coupons worked in Easy: you found the offer in the app, and the rest happened at the business.',
+      ['Business owners started telling Customer Success that people rarely used the coupons. ', strong('We heard that from businesses, not from a redemption report.'), ' Easy had no reliable way to measure what happened at the counter.'],
+    ]),
+    media('offline-origin', [
+      missing('easy-offline-coupon', '4 / 3', 'The original offline coupon',
+        'Show the coupon screen a customer presented to the business before in-app purchases existed.',
+        '4:3 · One phone screen, cropped to keep the offer and instructions visible.'),
+    ], 'inset'),
+    prose('commerce', [
+      [strong('I led product design for buying coupons in Easy.'), ' That meant going beyond the offer itself: customers needed to add a credit card, pay in the app, receive the coupon somewhere they could find it, and get help if anything went wrong.'],
+      'Easy already stored phone numbers and email addresses, but it hadn’t verified them. Once people were paying, we needed to know the coupon could reach the right person.',
+      'I worked with product managers and developers on the purchase and delivery flow. Customer Success brought us what they were hearing from businesses, and business owners helped us understand what would actually work at the counter.',
+    ], 'From finding a deal to buying one'),
+    prose('before-buying', [
+      'At first, we tried to make buying a coupon as quick as possible. In testing, people saw the price, but still hesitated. They wanted to know what they were actually paying for.',
+      ['I expanded the offer details to show ', strong('what was included, the amount due, and the conditions'), ' before people committed. FAQs made it easier to find answers, including whether they could cancel and which restrictions applied.'],
+      'The number of previous purchasers and how many coupons were left gave people a reason to act on an offer they already understood. Those details helped with timing; they couldn’t answer whether the offer was right for them.',
+    ], 'A faster checkout wasn’t enough'),
+    media('purchase-experience-comparison', [
+      missing('easy-short-purchase-flow', '16 / 9', 'The first, shorter purchase flow',
+        'Show the original sequence before fuller offer details were added.',
+        '16:9 · Two or three mobile screens, aligned at the same scale as the revised sequence.'),
+      image('easy-revised-flow', flowImage, 'Revised flow with the café’s offers, a detailed coupon and price, and the confirmation screen with the delivered coupon'),
+    ], 'comparison', 'Original shorter purchase flow compared with the revised sequence'),
+    media('offer-detail-spread', [
+      image('easy-offer-pricing', offerDetailsImage, 'Offer details for a café coupon, including the discounted price, amount due, and a purchase limit', '1 / 1'),
+      image('easy-offer-signals', popularImage, 'Examples of offer discovery indicators, including claim counts, popular offers, and limited remaining availability', '1 / 1'),
+      missing('easy-offer-terms', '16 / 9', 'FAQs and cancellation terms',
+        'Show the original copy for cancellation, restrictions, and frequently asked questions.',
+        '16:9 · Two tight crops, aligned so the terms can be read without enlarging the image.'),
+    ], 'detail-spread', 'Offer pricing, decision-making signals, and terms'),
+    prose('the-verification-decision', [
+      'The PM wanted people to see the coupon details before asking them to verify their contact information. That made sense: they could understand the offer before doing any extra work.',
+      'I argued for verifying earlier. It would help us deliver purchased coupons reliably and give Easy a way to reconnect with people who left checkout. I also knew that asking for a code so early could interrupt a purchase.',
+      ['We tested both sequences. ', strong('Verifying later converted about 8% to purchase; verifying earlier converted about 6%.'), ' We went with earlier verification, accepting a difference of two percentage points.'],
+    ], 'Where should verification happen?'),
+    highlight('verification-tradeoff', 'pull-quote', 'We accepted a lower purchase conversion rate so we could verify where to send the coupon.'),
+    media('variation-comparison', [
+      missing('easy-variant-a', '16 / 9', 'A · Verify later · ≈8% purchase conversion',
+        'Show the tested sequence with coupon details first and contact verification later.',
+        '16:9 · Place screens in order; keep the same scale as variant B.'),
+      missing('easy-variant-b', '16 / 9', 'B · Verify earlier · ≈6% purchase conversion',
+        'Show the selected sequence with verification earlier in the purchase flow.',
+        '16:9 · Match variant A so the change in sequence is obvious.'),
+    ], 'comparison', 'A/B test: later verification versus the selected earlier-verification flow'),
+    prose('verification-in-context', [
+      'The test measured purchase conversion. It didn’t tell us how much earlier verification would improve delivery or follow-up over time; those were reasons for choosing it, not outcomes we’d proven.',
+      'The decision created an awkward moment. Someone tapped a coupon and suddenly we were asking for a phone number, an email address, and verification codes. It could feel as if they’d been sent into an account setup flow.',
+      ['I kept ', strong('the business identity and a preview of the selected coupon'), ' visible while people verified their details. I also explained why we were asking for them: so we could send the coupon to the right place.'],
+    ], 'Keeping the offer in view'),
+    media('verification-and-payment', [
+      missing('easy-contextual-verification', '4 / 3', 'Verification with the coupon still visible',
+        'Show the business identity, selected offer, verification fields, and the copy about where the coupon will be sent.',
+        '4:3 · One complete screen and a tight crop of the offer preview and explanatory copy.'),
+      missing('easy-payment', '16 / 9', 'Adding a card and paying inside Easy',
+        'Show the original card connection screens and the step where the customer confirms payment.',
+        '16:9 · Use two or three consecutive phone screens at the same scale.'),
+    ], 'pair', 'Contextual verification and in-app payment'),
+    prose('discovery', [
+      'People still had to find the offers in the first place. On business pages, I moved them from a vertical stack into a carousel, so customers could see more than one offer without scrolling past the rest of the page.',
+    ]),
+    media('offer-discovery', [
+      image('easy-location-carousel', overviewImage, 'Business page comparison showing a single offer in the original layout and a horizontal carousel of offers in the revised layout'),
+    ], 'inset'),
+    prose('at-redemption', [
+      'After payment, the coupon still had to work in a real business. Owners helped us understand what their staff could use. We supported QR scanning where businesses had suitable equipment and manual code entry where they didn’t.',
+      'Entering the code by hand took longer, but it meant a customer could still use their coupon. I kept support accessible from the coupon itself as well as during purchasing. If something went wrong at the counter, that was where people needed help.',
+    ], 'Back at the counter'),
+    media('redemption-and-support', [
+      image('easy-customer-redemption', supportImage, 'Purchased coupon showing SMS delivery, a QR code, a numeric code, and a link to chat with support', '1 / 1'),
+      missing('easy-business-redemption', '16 / 9', 'What the business sees at redemption',
+        'Show QR scanning and manual code entry as two ways to redeem the same purchased coupon.',
+        '16:9 · Pair the two original merchant views at a common scale.'),
+    ], 'pair', 'Customer coupon and business-side redemption methods'),
+    highlight('redeem-it', 'insight', 'The experience doesn’t end when someone buys a coupon. It ends when they redeem it.'),
+    prose('measuring-the-journey', [
+      ['In the first month, ', strong('6% of active users purchased at least one coupon'), '. We also recorded 5.4K quarterly coupon claims and onboarded 850 businesses. A claim, a purchase, and a redemption are different events; the first-month number tells us who bought, not who used a coupon at the counter.'],
+      'Moving more of the experience into the app let us follow the digital journey and see where people stopped or continued. We hadn’t had that kind of visibility when most of the experience happened offline.',
+    ], 'What we could measure'),
+    media('journey-map', [
+      image('easy-journey-map', userFlowImage, 'Project journey map tracing offer discovery, verification, checkout, coupon delivery, and redemption guidance'),
+    ], 'inset'),
+    media('showing-the-whole-journey', [
+      missing('easy-complete-journey', '21 / 9', 'The full customer journey, from discovery to redemption',
+        'Complete the existing journey map with the original payment, support, and in-store redemption screens.',
+        '21:9 panoramic strip · Group the screens by stage, ending at the business rather than at payment.'),
+    ], 'inset'),
+    prose('what-i-would-test-next', [
+      ['I left Easy not long after this phase, before we’d had enough time to study longer-term redemption. The question I would have taken into the next round of research was simple: ', italic('Did people who bought a coupon actually get to use it?')],
+      'I’d start with anyone who didn’t, and find out what happened between paying and getting to the counter. That’s the part of the experience the purchase numbers couldn’t tell us about.',
+    ]),
+  ],
+  metadata: [
+    { label: 'Role', value: 'Senior Product Designer · UX Researcher' },
+    { label: 'Timeline', value: '6 months (Q4 2023 – Q1 2024)' },
+    { label: 'Collaborators', value: 'Product Management, Customer Success, developers, and business owners' },
   ],
 }
