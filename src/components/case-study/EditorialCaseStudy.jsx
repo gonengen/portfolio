@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
+import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 
 function EditorialMedia({ asset, wide = false }) {
@@ -84,17 +85,20 @@ function EditorialNarrative({ blocks, metadata }) {
       <div className="editorial-narrative">
         {blocks.map((block) => {
           if (block.type === 'prose') {
-            return (
-              <div key={block.id} className="editorial-prose editorial-narrative-prose">
-                {block.heading && <h2>{block.heading}</h2>}
-                {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-            )
+            return <EditorialProse key={block.id} heading={block.heading} paragraphs={block.paragraphs} />
+          }
+          if (block.type === 'highlight') {
+            return <EditorialHighlight key={block.id} variant={block.variant} text={block.text} />
           }
           if (block.type !== 'media') return null
 
           return (
-            <div key={block.id} className={`editorial-narrative-media editorial-narrative-media--${block.width ?? 'full'}`}>
+            <div
+              key={block.id}
+              className={`editorial-narrative-media editorial-narrative-media--${block.width ?? 'full'}`}
+              role={block.label ? 'group' : undefined}
+              aria-label={block.label}
+            >
               {block.assets.map((asset) => <EditorialMedia key={asset.id} asset={asset} />)}
             </div>
           )

@@ -44,22 +44,55 @@
 
 .editorial-narrative {
   display: grid;
-  gap: clamp(2rem, 4.5vw, 4.25rem);
+  gap: clamp(2rem, 4vw, 3.75rem);
   min-width: 0;
 }
 
 .editorial-narrative-prose {
   width: 100%;
   margin-inline: auto;
-  font-size: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
-  line-height: 1.72;
+  max-width: 65ch;
+  gap: 0.9em;
+  font-size: clamp(1.125rem, 1.04rem + 0.3vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.editorial-narrative-prose + .editorial-narrative-prose {
+  margin-top: calc(-1 * (clamp(2rem, 4vw, 3.75rem) - 1.05rem));
+}
+
+.editorial-narrative-prose strong {
+  font-weight: 650;
 }
 
 .editorial-narrative-prose h2 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.1rem;
   font: 400 clamp(1.625rem, 1.34rem + 1.1vw, 2.25rem) / 1.2 var(--font-sans);
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+.editorial-highlight {
+  width: 100%;
+  max-width: 65rem;
+  margin-inline: auto;
+  padding-block: clamp(0.625rem, 1.3vw, 1.1rem);
+  font: 300 clamp(1.5rem, 1.13rem + 1.65vw, 2.65rem) / 1.27 'Noto Serif', Georgia, serif;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.editorial-highlight--pull-quote {
+  max-width: 49rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--theme-content-main) 33%, transparent);
+  padding-inline-start: clamp(1rem, 3vw, 2.5rem);
+}
+
+.editorial-highlight--insight {
+  max-width: 30ch;
+  font-style: italic;
+  text-wrap: balance;
+  text-align: center;
 }
 
 .editorial-narrative-media {
@@ -81,10 +114,6 @@
 .editorial-narrative-media--feature > figure + figure {
   width: min(100%, 41rem);
   margin-inline: auto;
-}
-
-.editorial-narrative-media + .editorial-narrative-media {
-  margin-top: calc(-1 * clamp(1rem, 2vw, 1.75rem));
 }
 
 .editorial-placeholder--labeled {
@@ -150,6 +179,23 @@
 
 @media (min-width: 48rem) {
   .editorial-narrative-media--pair {
+    align-items: center;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 54rem) {
+  .editorial-narrative-media--comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .editorial-narrative-media--detail-spread {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .editorial-narrative-media--detail-spread > figure:first-child {
+    grid-row: span 2;
   }
 }

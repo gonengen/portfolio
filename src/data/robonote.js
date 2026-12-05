@@ -1,8 +1,8 @@
 import heroImage from '@assets/robonote/robonote-case_study-hero-wide.png'
-import researchInsightImage from '@assets/robonote/robonote-solution-dashboard-decision-level-wide.png'
 import overviewImage from '@assets/robonote/robonote-solution-dashboard-overview-wide.png'
 import teamLeadImage from '@assets/robonote/robonote-solution-dashboard-team-lead-wide.png'
 import vpImage from '@assets/robonote/robonote-solution-dashboard-vp-wide.png'
+import ceoImage from '@assets/robonote/robonote-solution-dashboard-ceo-wide.png'
 import trendingImage from '@assets/robonote/robonote-Trendingl-wide.png'
 import executiveActionImage from '@assets/robonote/robonote-Executive Action Centerl-wide.png'
 import goalsImage from '@assets/robonote/robonote-Departmental Goals-wide.png'
@@ -12,12 +12,13 @@ import agentPerformanceImage from '@assets/robonote/robonote-Agent Performance O
 
 const image = (id, src, alt, aspectRatio = '8 / 5') => ({ id, src, alt, aspectRatio })
 const missing = (id, title, purpose, framing) => ({
-  id,
-  aspectRatio: '8 / 5',
-  placeholder: { title, purpose, framing },
+  id, aspectRatio: '8 / 5', placeholder: { title, purpose, framing },
 })
 const prose = (id, paragraphs, heading) => ({ id, type: 'prose', heading, paragraphs })
-const media = (id, assets, width = 'full') => ({ id, type: 'media', assets, width })
+const media = (id, assets, width = 'full', label) => ({ id, type: 'media', assets, width, label })
+const highlight = (id, variant, text) => ({ id, type: 'highlight', variant, text })
+const strong = (text) => ({ emphasis: 'strong', text })
+const italic = (text) => ({ emphasis: 'italic', text })
 
 export const robonoteData = {
   layout: 'editorial',
@@ -28,74 +29,73 @@ export const robonoteData = {
   mediaCornerRadius: 16,
   narrative: [
     prose('where-people-landed', [
-      'Robonote turns millions of customer conversations into data that companies can use to understand how their teams are doing. Once customers finished onboarding, they landed in a workspace full of events, tables, and filters. There was plenty to look through. It was much harder to tell what deserved their attention first.',
-      'I wondered if the starting point was the problem. A CEO and a team manager could be looking at the same calls and need completely different things from them.',
+      ['Robonote turns millions of customer conversations into data that companies can use to understand how their teams are doing. After onboarding, customers landed in ', strong('a workspace full of events, tables, and filters'), '. With that much to look through, it was hard to tell where to start.'],
+      ['Engagement fell sharply right after onboarding. ', italic('I wondered if the starting point was part of the problem.'), ' A CEO and a team manager could be looking at the same calls and need completely different things from them.'],
     ]),
-    media('original-interface', [
-      missing('robonote-original', 'Original, event-heavy workspace',
-        'Show where customers landed after onboarding, with the events table, filters, and default information hierarchy in view.',
-        'Wide desktop screenshot · 16:10 · Keep the table header and filters visible.'),
-    ], 'inset'),
     prose('research', [
-      'I worked with Customer Success to look at product analytics and talk to customers. Engagement fell sharply right after onboarding. In the interviews, I asked how people actually decided what to pay attention to. Their answers gave the drop-off some context.',
-      'CEOs wanted a quick read on how the business was doing. VPs wanted to see whether a pattern held across departments or over time. Team managers wanted to know which person needed help and what they could bring into their next one-on-one. All three could start from the same data. They just needed it at different levels of detail.',
+      'I worked with Customer Success to look at product analytics and talk to customers. In the interviews, I asked how they decided what needed their attention.',
+      ['CEOs wanted a quick read on how the business was doing. VPs wanted to see whether a pattern held across departments or over time. Team managers wanted to know ', strong('who needed help and what they could bring into the next one-on-one'), '.'],
     ]),
-    media('decision-framework', [
-      image('robonote-decision-framework', researchInsightImage, 'Decision framework comparing the questions, scope, and time horizon of CEOs, VPs, and team managers'),
-    ], 'inset'),
+    highlight('same-data', 'pull-quote', 'The same conversations could tell a CEO how the business was doing, and a manager who needed help today.'),
     prose('redesigning-the-entry', [
-      'I proposed making the dashboard the first screen people saw. I brought the engagement data and the interviews to the CEO, CTO, and VP of R&D to make the case for changing the entry point. The CEO helped me connect what we had heard to recurring customer pain points and business priorities. The CTO helped me work out what the existing platform could support.',
-      'One option was a single dashboard with filters for each role. It would have been more flexible, but it would still have asked people to pick the right view before they could get anything out of it. I chose three dedicated views. We gave up some control over the starting screen in exchange for a first view that was already relevant to the person opening it.',
+      [strong('I proposed making the dashboard the first screen people saw.'), ' I brought the engagement data and customer interviews to the CEO, CTO, and VP of R&D to make the case for changing where people landed.'],
+      'The CEO helped me connect what we’d heard to recurring customer problems and business priorities. The CTO helped me work out what the existing platform could support.',
+      ['One option was a single dashboard with role filters. It would have been more flexible, but it would still have asked people to pick the right view themselves. I chose ', strong('three dedicated views'), ' so each person could start with what mattered to their role.'],
     ], 'A different first screen'),
     media('entry-point-comparison', [
-      missing('robonote-entry-comparison', 'Before and after: the first screen',
-        'Compare the old table-first entry with the redesigned dashboard. Show what people had to find for themselves before and what is visible on arrival now.',
-        'Side-by-side desktop crops · 16:10 overall · Match the zoom and emphasize the top of each screen.'),
-    ]),
+      missing('robonote-original', 'Original, event-heavy workspace',
+        'Show the events table and filters people saw after onboarding.',
+        '16:10 desktop crop · Match the scale of the final dashboard and keep the top of the table in frame.'),
+      image('robonote-entry-dashboard', ceoImage, 'After: the final executive dashboard, with business health, strategic trends, and relevant events visible on arrival'),
+    ], 'comparison', 'Original event-first workspace compared with the dashboard-first experience'),
     prose('organizing-the-screen', [
-      'I worked closely with the VP of R&D on how these views would behave. I started by writing out the question each area needed to answer. That made it easier to decide what belonged on the screen and what could wait until someone wanted to go deeper.',
-    ]),
+      'I worked closely with the VP of R&D on how these views would behave. We used the questions people came in with to decide what belonged on the dashboard and what could wait until someone wanted to look closer.',
+    ], 'What each role needed to see'),
     media('dashboard-questions', [
-      image('robonote-role-questions', overviewImage, 'Annotated dashboard showing the questions each part of the interface answers'),
+      image('robonote-role-questions', overviewImage, 'Annotated dashboard with the question that each part of the interface answers'),
     ], 'inset'),
-    prose('team-manager', [
-      'Take the team manager. A change in the team’s numbers might be worth a look, but it doesn’t tell you who needs help. I put individual performance next to the team view so a manager could connect a change to a specific person and see what to follow up on. That’s a much better starting point for a one-on-one than a team average.',
-    ], 'What I put in front of each role'),
-    media('manager-views', [
-      image('robonote-team-dashboard', teamLeadImage, 'Team lead dashboard with team performance and agent follow-up'),
-      image('robonote-agent-performance', agentPerformanceImage, 'Agent Performance Overview showing individual issues a manager can follow up on'),
-    ], 'feature'),
-    prose('vp-view', [
-      'A VP is looking at a different time horizon. I put departmental results next to their targets so a percentage meant something on its own. I also gave changes over time some context. A dip is easier to investigate when you can see what was happening around it and whether it was isolated or showing up across teams.',
+    prose('comparing-role-views', [
+      'A team manager could go from a change in the team’s numbers to a specific person who needed support. That gave them something concrete to work with in their next one-on-one.',
+      'A VP could see departmental performance against a target and follow a trend over time. The starting question was different: was this a one-off, or was the same thing happening across teams?',
     ]),
-    media('vp-dashboard', [
-      image('robonote-vp-dashboard', vpImage, 'VP dashboard with departmental performance, goals, and trends'),
+    media('role-comparison', [
+      image('robonote-team-dashboard', teamLeadImage, 'Team lead dashboard focused on team performance and individual agent follow-up'),
+      image('robonote-vp-dashboard', vpImage, 'VP dashboard focused on departmental performance, targets, and trends across teams'),
+    ], 'comparison', 'Team lead and VP dashboards side by side'),
+    prose('evidence-in-context', [
+      'In the manager’s view, the Agent Performance Overview made it easier to see which issue to follow up on. In the VP’s view, I put departmental results next to their targets and showed what was happening around a rise or dip.',
     ]),
-    media('vp-details', [
-      image('robonote-department-goals', goalsImage, 'Departmental Goals comparing current performance with explicit targets', '3584 / 1664'),
-      image('robonote-strategic-trends', strategicTrendsImage, 'Strategic Trends chart with context attached to a change over time', '3584 / 1603'),
-    ], 'pair'),
+    media('dashboard-details', [
+      image('robonote-agent-performance', agentPerformanceImage, 'Agent Performance Overview with individual issues for a manager to follow up on'),
+      image('robonote-department-goals', goalsImage, 'Departmental Goals with current performance next to explicit targets', '3584 / 1664'),
+      image('robonote-strategic-trends', strategicTrendsImage, 'Strategic Trends with context attached to a change over time', '3584 / 1603'),
+    ], 'detail-spread', 'Close-ups of agent performance, departmental goals, and strategic trends'),
     prose('signal-details', [
-      'Sometimes the context was in another department. If a related signal changed how a VP might read an event, I brought it into their own view rather than sending them off to look for it. For issues that needed action, the Executive Action Center showed urgency, ownership, and status. You could see what needed attention and whether someone was already on it.',
+      'Sometimes the context was in another department. If a related signal changed how a VP might read an event, I brought it into their view so they didn’t have to go looking for it.',
+      'The Executive Action Center took the next step for issues that needed action. It showed urgency, who owned the issue, and whether someone was already on it.',
     ]),
     media('signal-views', [
       image('robonote-related-signals', relatedSignalImage, 'Related Signals showing relevant context from elsewhere in the organization', '3584 / 1603'),
       image('robonote-executive-action', executiveActionImage, 'Executive Action Center showing issue priority, ownership, and status'),
     ], 'pair'),
     prose('restoring-familiar-context', [
-      'In the first version, I removed the familiar events and categories entirely. Stakeholders questioned how much of the old workflow we were asking customers to leave behind. Testing helped me see why: people found the new dashboard easier to understand, but they still looked for familiar events to make sense of what it was telling them.',
-      'I brought those events back as supporting context. People could still recognize the categories they knew and use them to check what they were seeing. They just didn’t have to start in the table anymore.',
-    ], 'I took out something people relied on'),
-    media('iteration-comparison', [
-      missing('robonote-iteration-comparison', 'First dashboard iteration vs. the final version',
-        'Show the same view before events and categories returned and after they were added back as context. Make it clear that the dashboard still comes first.',
-        'Side-by-side desktop crops · 16:10 overall · Match the view and scale in both versions.'),
-      image('robonote-trending-events', trendingImage, 'Trending Events panel showing familiar event categories in the final dashboard'),
-    ], 'feature'),
-    prose('what-changed', [
-      'After the redesign, dashboard-first entry increased by 22%. Churn fell by 8%, and post-demo drop-off fell by 6%.',
-      'I came away thinking differently about what makes a complex product feel clear. Getting someone to the right view is only part of the job. Once they’re there, they need enough of the story behind the numbers to trust what they see and decide what to do with it.',
+      'In the first version, I took out the familiar events and categories. Stakeholders questioned how much of the old workflow we were asking customers to leave behind.',
+      ['In usability testing, people found the new dashboard easier to understand. But they still looked for the ', strong('event categories they recognized'), ' to get their bearings and check what the dashboard was telling them.'],
+    ], 'What I brought back'),
+    highlight('familiar-events', 'insight', 'I’d taken out something people used to make sense of their data.'),
+    prose('final-iteration', [
+      'I brought those categories back in the Trending panel, alongside the numbers people had come to see. Customers could still check the events they knew without having to start in the table.',
     ]),
+    media('iteration-comparison', [
+      missing('robonote-first-iteration', 'Early dashboard without event categories',
+        'Show the same dashboard area before the familiar categories came back.',
+        '16:10 crop · Match the zoom and panel placement in the final detail.'),
+      image('robonote-trending-events', trendingImage, 'Final dashboard detail: the Trending panel restores recognizable event categories beside the dashboard metrics'),
+    ], 'comparison', 'Early dashboard iteration compared with the restored event categories'),
+    prose('what-changed', [
+      ['After the redesign, ', strong('dashboard-first entry increased by 22%'), '. ', strong('Churn fell by 8%'), ', and ', strong('post-demo drop-off fell by 6%'), '.'],
+      'I still think about how quickly I removed the old categories. I’d made it easier to find the right numbers, but people also needed a way to check those numbers against something they already understood.',
+    ], 'What changed after launch'),
   ],
   metadata: [
     { label: 'Role', value: 'Senior Product Designer (Lead)' },
