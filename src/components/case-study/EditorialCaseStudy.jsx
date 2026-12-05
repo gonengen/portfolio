@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import CaseStudyTitleText from './CaseStudyTitleText'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
@@ -128,7 +129,7 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <p className="max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl">{data.title}</p>
+          <p className="max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl"><CaseStudyTitleText title={data.title} impact={data.impact} /></p>
           <p className="shrink-0 text-right text-sm">{data.category}</p>
         </div>
         <h1 className="editorial-divider text-display text-display-oversized py-[var(--spacing-element-y)] text-primary">

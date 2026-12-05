@@ -1,3 +1,4 @@
+import { caseStudyTitles } from './caseStudyTitles'
 import heroImage from '@assets/robonote/robonote-case_study-hero-wide.png'
 import overviewImage from '@assets/robonote/robonote-solution-dashboard-overview-wide.png'
 import teamLeadImage from '@assets/robonote/robonote-solution-dashboard-team-lead-wide.png'
@@ -23,7 +24,7 @@ const italic = (text) => ({ emphasis: 'italic', text })
 export const robonoteData = {
   layout: 'editorial',
   name: 'Robonote',
-  title: 'Giving each team a clearer place to start',
+  ...caseStudyTitles.robonote,
   category: 'Product Design',
   hero: image('robonote-hero', heroImage, 'The final Robonote team lead dashboard', '2528 / 1280'),
   mediaCornerRadius: 16,

@@ -1,3 +1,4 @@
+import { caseStudyTitles } from './caseStudyTitles'
 import robonote from '@assets/home-v4/robonote.webp'
 import easy from '@assets/home-v4/easy.webp'
 import secureStay from '@assets/home-v4/secure-stay.webp'
@@ -17,7 +18,8 @@ export const projects = [
     id: 'robonote',
     name: 'Robonote',
     category: 'Product Design · B2B SaaS',
-    headline: 'Millions of conversations. Three very different ways to make sense of them.',
+    headline: caseStudyTitles.robonote.title,
+    impact: caseStudyTitles.robonote.impact,
     to: '/case-study/robonote',
     media: robonoteMedia,
   },
@@ -25,7 +27,8 @@ export const projects = [
     id: 'easy',
     name: 'Easy',
     category: 'Product Design · Consumer App',
-    headline: 'Making good offers easier to find, understand, and trust.',
+    headline: caseStudyTitles.easy.title,
+    impact: caseStudyTitles.easy.impact,
     to: '/case-study/easy',
     media: easyMedia,
   },

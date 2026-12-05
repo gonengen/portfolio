@@ -1,3 +1,4 @@
+import { caseStudyTitles } from './caseStudyTitles'
 import heroImage from '@assets/easy_coupons /Case Name=Easy, Location=case atudy page.png'
 import flowImage from '@assets/easy_coupons /easy-Coupons-flow-wide.png'
 import overviewImage from '@assets/easy_coupons /easy-Coupons-overview-wide.png'
@@ -18,8 +19,8 @@ const italic = (text) => ({ emphasis: 'italic', text })
 
 export const easyData = {
   layout: 'editorial',
-  name: 'Easy Coupons',
-  title: 'Bringing coupon purchases into Easy',
+  name: 'Easy',
+  ...caseStudyTitles.easy,
   category: 'Consumer App',
   hero: image('easy-hero', heroImage, 'Easy’s coupon experience: offer details, offers from a local café, and a purchased coupon ready to present', '2880 / 1280'),
   mediaCornerRadius: 16,

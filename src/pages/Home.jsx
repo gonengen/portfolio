@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Capabilities from '../components/Capabilities'
 import Icon from '../components/Icon'
+import CaseStudyTitleText from '../components/case-study/CaseStudyTitleText'
 import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
 import { gallery, projects } from '../data/home'
@@ -78,7 +79,7 @@ function ProjectCopy({ project }) {
       <h3>{project.name}</h3>
       <div className="v4-project-summary">
         <p className="v4-category">{project.category}</p>
-        <p className="v4-project-headline">{project.headline}</p>
+        <p className="v4-project-headline"><CaseStudyTitleText title={project.headline} impact={project.impact} /></p>
       </div>
     </>
   )
