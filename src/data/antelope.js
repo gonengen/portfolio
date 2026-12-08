@@ -35,23 +35,23 @@ export const antelopeData = {
     section('04', 'Social Media', 'Posts & Stories', 'grid', artworkRange(23, 26), [
       'A small set of shapes gives Antelope’s posts and stories a shared visual language. In motion, those shapes stack, shift, and transform from one frame to the next.',
     ]),
-    section('05', 'Iconography', 'Animated Icon Builds', 'grid', artworkRange(15, 18), [
+    section('05', 'Brand in Action', 'Workplace Graphics & Objects', 'scroll', [4, 5, 6, 7, 41, 42], [
+      'Oversized graphics, apparel, and takeaway cups bring the identity into the workplace. The same shapes and colors carry across objects people see up close and graphics they see from across the room.',
+    ]),
+    section('06', 'Iconography', 'Animated Icon Builds', 'grid', artworkRange(15, 18), [
       'The icons draw on the same geometry as the wider identity. Each is built in two versions, a clean outline and a lime-accent treatment that highlights a single detail.',
     ]),
-    section('06', 'Iconography in Detail', 'Outline & Lime', 'carousel', artworkRange(19, 22), [
+    section('07', 'Iconography in Detail', 'Outline & Lime', 'carousel', artworkRange(19, 22), [
       'The two icon styles carry through to everyday subjects and taller layouts. Seeing them side by side shows how much a small hit of lime can change the emphasis.',
     ]),
-    section('07', 'Typography', 'Weights & Letterforms', 'grid', artworkRange(30, 33), [
+    section('08', 'Typography', 'Weights & Letterforms', 'grid', artworkRange(30, 33), [
       'Funnel Display gives headlines a geometric structure with softer details. The weight and letterform studies show where the typeface feels deliberate and where it has room to be playful.',
     ]),
-    section('08', 'Typography in Practice', 'Social & Web Layouts', 'carousel', artworkRange(34, 36), [
+    section('09', 'Typography in Practice', 'Social & Web Layouts', 'carousel', artworkRange(34, 36), [
       'The same typeface works across social posts, vertical stories, and the website. Scale and weight change with the format, keeping the reading order clear in each layout.',
     ]),
-    section('09', 'Color System', 'Palette in Use', 'grid', artworkRange(13, 14), [
+    section('10', 'Color System', 'Palette in Use', 'grid', artworkRange(13, 14), [
       'Midnight navy sets the base, electric lime draws the eye, and white gives the palette room. The color studies show how those roles shift across different applications.',
-    ]),
-    section('10', 'Brand in Action', 'Workplace Graphics & Objects', 'scroll', [4, 5, 6, 7, 41, 42], [
-      'Oversized graphics, apparel, and takeaway cups bring the identity into the workplace. The same shapes and colors carry across objects people see up close and graphics they see from across the room.',
     ]),
     section('11', 'Stickers', 'Symbols & Messages', 'carousel', artworkRange(27, 29), [
       'The sticker set takes individual symbols and short messages from the identity and gives each its own composition. Together, they show the more playful side of the system.',
