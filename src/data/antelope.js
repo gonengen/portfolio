@@ -32,7 +32,7 @@ export const antelopeData = {
     section('03', 'Brand in Action', 'Applications', 'scroll', [4, 5, 6, 7, 41, 42, 43], [
       'Oversized graphics and everyday objects bring the identity into the workplace.',
     ]),
-    section('04', 'Web Design', 'Digital', 'stack', artworkRange(8, 12)),
+    section('04', 'Web Design', 'Digital', 'stack', artworkRange(8, 10)),
     section('05', 'Color System', 'Identity', 'grid', artworkRange(13, 14), [
       'Midnight navy provides depth, electric lime adds energy and white gives both room.',
     ]),

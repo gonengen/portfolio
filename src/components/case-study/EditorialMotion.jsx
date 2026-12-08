@@ -70,6 +70,7 @@ export default function EditorialMotion({ asset }) {
       if (video) {
         video.addEventListener('loadeddata', handleReady, { once: true })
         video.addEventListener('error', handleFailure)
+        video.preload = 'auto'
         video.src = src
         return
       }
