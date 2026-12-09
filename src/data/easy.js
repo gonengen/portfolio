@@ -22,6 +22,7 @@ export const easyData = {
   name: 'Easy',
   ...caseStudyTitles.easy,
   category: 'Consumer App',
+  categoryBesideName: true,
   hero: image('easy-hero', heroImage, 'Easy’s coupon experience: offer details, offers from a local café, and a purchased coupon ready to present', '2880 / 1280'),
   mediaCornerRadius: 16,
   narrative: [

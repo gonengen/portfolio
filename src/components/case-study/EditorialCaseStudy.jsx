@@ -129,12 +129,23 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <p className="max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl"><CaseStudyTitleText title={data.title} impact={data.impact} /></p>
-          <p className="shrink-0 text-right text-sm">{data.category}</p>
+          <p className={data.categoryBesideName
+            ? 'max-w-[36ch] text-2xl font-normal leading-tight sm:text-3xl lg:text-4xl'
+            : 'max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl'}
+          >
+            <CaseStudyTitleText title={data.title} impact={data.impact} />
+          </p>
+          {!data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
-        <h1 className="editorial-divider text-display text-display-oversized py-[var(--spacing-element-y)] text-primary">
-          {data.name}
-        </h1>
+        <div className="editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
+          <h1
+            className="text-display text-display-oversized text-primary"
+            style={data.categoryBesideName ? { fontWeight: 400 } : undefined}
+          >
+            {data.name}
+          </h1>
+          {data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+        </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
           <EditorialMedia asset={data.hero} wide />
         </div>
