@@ -9,6 +9,7 @@ export default function EditorialMotion({ asset }) {
   const [failed, setFailed] = useState(false)
   const [posterFailed, setPosterFailed] = useState(false)
   const { src, type, poster, alt } = asset
+  const minimumVisibility = asset.minimumVisibility ?? 0
 
   useEffect(() => {
     if (!src || failed) return
@@ -64,7 +65,7 @@ export default function EditorialMotion({ asset }) {
     }
 
     async function start() {
-      if (started || !visible) return
+      if (started || !visible || (preference.matches && poster)) return
       started = true
 
       if (video) {
@@ -107,17 +108,22 @@ export default function EditorialMotion({ asset }) {
     }
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+      visible = entry.isIntersecting && entry.intersectionRatio >= minimumVisibility
       start()
       updatePlayback()
-    })
+    }, { threshold: minimumVisibility })
+
+    function handlePreferenceChange() {
+      start()
+      updatePlayback()
+    }
 
     observer.observe(target)
-    preference.addEventListener('change', updatePlayback)
+    preference.addEventListener('change', handlePreferenceChange)
     return () => {
       request.abort()
       observer.disconnect()
-      preference.removeEventListener('change', updatePlayback)
+      preference.removeEventListener('change', handlePreferenceChange)
       player?.destroy()
       if (video) {
         video.removeEventListener('loadeddata', handleReady)
@@ -127,7 +133,7 @@ export default function EditorialMotion({ asset }) {
         video.load()
       }
     }
-  }, [src, type, poster, asset.canonical, failed])
+  }, [src, type, poster, asset.canonical, failed, minimumVisibility])
 
   const layerClass = `absolute inset-0 size-full object-contain ${ready && !failed ? 'visible' : 'invisible'}`
 

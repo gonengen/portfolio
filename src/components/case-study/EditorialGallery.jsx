@@ -184,7 +184,7 @@ function ControlledGallery({ assets, renderMedia, label }) {
   )
 }
 
-function ScrollGallery({ assets, renderMedia, label }) {
+function ScrollGallery({ assets, renderMedia, label, cardAspectRatio }) {
   const region = useRef(null)
   const viewport = useRef(null)
   const track = useRef(null)
@@ -240,7 +240,12 @@ function ScrollGallery({ assets, renderMedia, label }) {
   }, [assets])
 
   return (
-    <div className="editorial-gallery editorial-gallery-scroll" ref={region}>
+    <div
+      className="editorial-gallery editorial-gallery-scroll"
+      ref={region}
+      data-fit-cards={cardAspectRatio ? '' : undefined}
+      style={cardAspectRatio ? { '--pinned-card-aspect-ratio': cardAspectRatio } : undefined}
+    >
       <div className="editorial-gallery-sticky">
         <div className="editorial-gallery-viewport" ref={viewport} tabIndex={0} role="region" aria-label={label}>
           <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} />
@@ -251,9 +256,11 @@ function ScrollGallery({ assets, renderMedia, label }) {
   )
 }
 
-export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label }) {
+export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, cardAspectRatio }) {
   const pinned = useSyncExternalStore(subscribeToPinnedPreference, canPin, () => false)
-  if (mode === 'scroll' && pinned) return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} />
+  if (mode === 'scroll' && pinned) {
+    return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} cardAspectRatio={cardAspectRatio} />
+  }
   if (mode === 'carousel' || mode === 'scroll') {
     return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} />
   }

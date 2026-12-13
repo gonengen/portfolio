@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
@@ -51,27 +51,30 @@ function renderMedia(asset) {
   return <EditorialMedia asset={asset} />
 }
 
-function EditorialSection({ id, heading, caption, body = [], media, galleries, index }) {
+function EditorialSection({ id, heading, caption, body = [], media, galleries, index, chapter }) {
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section className="flex flex-col gap-[var(--spacing-element-y)]">
       <div className="editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
         <h2 className="font-sans text-base font-medium">
-          <span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>
-          {' / '}{heading}
+          {chapter ? heading : (
+            <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
+          )}
         </h2>
         {caption && <p className="text-sm md:col-span-2 md:text-right">{caption}</p>}
-        {!!body.length && (
+        {!chapter && !!body.length && (
           <div className={caption ? 'editorial-prose md:col-span-3' : 'editorial-prose md:col-span-2'}>
             {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
       </div>
-      {groups.map(({ mode, assets }, group) => (
+      {chapter && <EditorialProse paragraphs={body} />}
+      {groups.map(({ mode, assets, cardAspectRatio }, group) => (
         <EditorialGallery
           key={group}
           mode={mode}
           assets={assets}
+          cardAspectRatio={cardAspectRatio}
           renderMedia={renderMedia}
           label={`${heading} artwork ${group + 1}`}
         />
@@ -80,7 +83,7 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
   )
 }
 
-function EditorialNarrative({ blocks, metadata }) {
+function EditorialNarrative({ blocks }) {
   return (
     <>
       <div className="editorial-narrative">
@@ -105,15 +108,26 @@ function EditorialNarrative({ blocks, metadata }) {
           )
         })}
       </div>
-      {!!metadata?.length && (
-        <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
-          {metadata.map(({ label, value }) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-      )}
     </>
   )
+}
+
+const compactHeroQuery = '(max-width: 47.999rem)'
+
+function subscribeToCompactHero(callback) {
+  const query = matchMedia(compactHeroQuery)
+  query.addEventListener('change', callback)
+  return () => query.removeEventListener('change', callback)
+}
+
+function isCompactHero() {
+  return matchMedia(compactHeroQuery).matches
+}
+
+function ResponsiveHero({ desktop, mobile }) {
+  const compact = useSyncExternalStore(subscribeToCompactHero, isCompactHero, () => false)
+  const asset = compact ? mobile : desktop
+  return <EditorialMedia key={asset.id} asset={asset} wide />
 }
 
 export default function EditorialCaseStudy({ data }) {
@@ -147,13 +161,28 @@ export default function EditorialCaseStudy({ data }) {
           {data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
-          <EditorialMedia asset={data.hero} wide />
+          {data.description && (
+            <div className="flex flex-wrap items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
+              <p className="max-w-[60ch] text-lg">{data.description}</p>
+              <p className="text-sm">{data.role}</p>
+            </div>
+          )}
+          {data.mobileHero
+            ? <ResponsiveHero desktop={data.hero} mobile={data.mobileHero} />
+            : <EditorialMedia asset={data.hero} wide />}
         </div>
       </header>
       {data.narrative ? (
-        <EditorialNarrative blocks={data.narrative} metadata={data.metadata} />
+        <EditorialNarrative blocks={data.narrative} />
       ) : (
         data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
+      )}
+      {!!data.metadata?.length && (
+        <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
+          {data.metadata.map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       )}
     </div>
   )
