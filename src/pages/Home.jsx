@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import CaseStudyTitleText from '../components/case-study/CaseStudyTitleText'
+import { EditorialHeadline, EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
 import { EditorialProse } from '../components/case-study/EditorialTypography'
 import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
@@ -40,7 +42,7 @@ function HomeHero() {
   return (
     <section className="v4-hero" aria-labelledby="home-title">
       <p className="editorial-header-meta">Senior Product Designer · Brand Designer · AI Builder</p>
-      <h1 id="home-title">I build smart and beautiful experiences. <em>Fast.</em></h1>
+      <EditorialHeadline as="h1" id="home-title">I build smart and beautiful experiences. Fast.</EditorialHeadline>
     </section>
   )
 }
@@ -51,9 +53,9 @@ function ProjectRow({ project }) {
   const content = (
     <>
       <span className="v4-project-copy">
-        <span className="v4-project-name">{project.name}</span>
-        <span className="v4-project-headline">{project.headline}</span>
-        <span className="v4-category">{project.category}</span>
+        <EditorialProjectName as="span">{project.name}</EditorialProjectName>
+        <span className="editorial-supporting-text"><CaseStudyTitleText title={project.headline} impact={project.impact} separateImpact /></span>
+        <span className="v4-category editorial-supporting-text">{project.category}</span>
       </span>
       <span id={previewId} className="v4-project-preview" aria-hidden="true">
         {project.preview && <img src={project.preview} alt="" loading="lazy" decoding="async" />}
@@ -80,10 +82,10 @@ function ProjectRow({ project }) {
   )
 }
 
-function ProjectSection({ id, title, items }) {
+function ProjectSection({ id, title, caption, items }) {
   return (
-    <section id={id} className="v4-section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>{title}</h2>
+    <section id={id} className="v4-section editorial-section" aria-labelledby={`${id}-title`}>
+      <EditorialSectionHeader headingId={`${id}-title`} heading={title} caption={caption} />
       <ul className="v4-projects" role="list">
         {items.map((project) => <ProjectRow key={project.id} project={project} />)}
       </ul>
@@ -109,8 +111,8 @@ const capabilities = [
 
 function HomeAbout() {
   return (
-    <section className="v4-section" aria-labelledby="home-about-title">
-      <h2 id="home-about-title">About</h2>
+    <section className="v4-section editorial-section" aria-labelledby="home-about-title">
+      <EditorialSectionHeader headingId="home-about-title" heading="About Me" caption="Autobiography" />
       <EditorialProse paragraphs={aboutParagraphs} />
     </section>
   )
@@ -118,9 +120,9 @@ function HomeAbout() {
 
 function WhatIDo() {
   return (
-    <section className="v4-section" aria-labelledby="what-i-do-title">
-      <h2 id="what-i-do-title">What I Do</h2>
-      <ul className="v4-capability-list" role="list">
+    <section className="v4-section editorial-section" aria-labelledby="what-i-do-title">
+      <EditorialSectionHeader headingId="what-i-do-title" heading="What I Do" caption="The Craft" />
+      <ul className="v4-capability-list editorial-supporting-text" role="list">
         {capabilities.map((capability) => <li key={capability}>{capability}</li>)}
       </ul>
     </section>
@@ -130,9 +132,9 @@ function WhatIDo() {
 function HomeFooter() {
   return (
     <footer id="footer" className="v4-footer">
-      <section id="contact" className="v4-section v4-contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Get in touch.</h2>
-        <div className="v4-contact-links">
+      <section id="contact" className="v4-section editorial-section v4-contact" aria-labelledby="contact-title">
+        <EditorialSectionHeader headingId="contact-title" heading="Get in Touch" caption="Epilogue" />
+        <div className="v4-contact-links editorial-supporting-text">
           <a className="v4-text-link" href={`mailto:${EMAIL}`}>Email</a>
           <span aria-hidden="true">·</span>
           <a className="v4-text-link" href={LINKEDIN}>LinkedIn</a>
@@ -156,8 +158,8 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <ProjectSection id="selected-work" title="Selected Work" items={projects} />
-          <ProjectSection id="design-engineering" title="Design Engineering" items={engineeringProjects} />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Portfolio" items={projects} />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} />
           <HomeAbout />
           <WhatIDo />
         </main>

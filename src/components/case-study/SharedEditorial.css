@@ -11,7 +11,7 @@
   align-items: end;
 }
 
-[data-shared-editorial] .editorial-name-row h1 {
+[data-shared-editorial] .editorial-project-name {
   font-family: 'Raleway Dots', var(--font-sans);
   line-height: 1.1;
 }
@@ -47,7 +47,7 @@
 
 [data-shared-editorial] :is(
   .editorial-section-header h2, .editorial-chapter-caption, .editorial-header-meta,
-  .impact-caption, .impact-detail, .editorial-narrative-metadata, figcaption
+  .impact-caption, .impact-detail, .editorial-narrative-metadata, .editorial-supporting-text, figcaption
 ) {
   font-family: var(--font-sans);
   font-size: var(--editorial-cap-size);

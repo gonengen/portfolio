@@ -1,5 +1,6 @@
 import { Fragment, useState, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
+import { EditorialHeadline, EditorialProjectName, EditorialSectionHeader } from './EditorialHeader'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
 import EditorialComparison from './EditorialComparison'
@@ -59,19 +60,18 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section className="editorial-section flex flex-col gap-[var(--spacing-element-y)]">
-      <div className="editorial-section-header editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
-        <h2 className="font-sans text-base font-medium">
-          {chapter ? heading : (
-            <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
-          )}
-        </h2>
-        {caption && <p className="editorial-chapter-caption text-sm md:col-span-2 md:text-right">{caption}</p>}
+      <EditorialSectionHeader
+        heading={chapter ? heading : (
+          <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
+        )}
+        caption={caption}
+      >
         {!chapter && !!body.length && (
           <div className={caption ? 'editorial-prose md:col-span-3' : 'editorial-prose md:col-span-2'}>
             {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
-      </div>
+      </EditorialSectionHeader>
       {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : chapter && <EditorialProse paragraphs={body} />}
       {groups.map(({ mode, assets, cardAspectRatio, introduction, reflection }, group) => (
         <Fragment key={group}>
@@ -178,21 +178,13 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <p className={categoryBesideName
-            ? 'max-w-[36ch] text-2xl font-normal leading-tight sm:text-3xl lg:text-4xl'
-            : 'max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl'}
-          >
+          <EditorialHeadline large={categoryBesideName}>
             <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />
-          </p>
+          </EditorialHeadline>
           {!categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
-          <h1
-            className="text-display text-display-oversized text-primary"
-            style={categoryBesideName ? { fontWeight: 400 } : undefined}
-          >
-            {data.name}
-          </h1>
+          <EditorialProjectName regular={categoryBesideName}>{data.name}</EditorialProjectName>
           {sharedEditorial ? (
             <div className="editorial-header-meta">
               <span>{data.category}</span>
