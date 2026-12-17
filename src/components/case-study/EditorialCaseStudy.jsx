@@ -1,56 +1,14 @@
-import { Fragment, useState, useSyncExternalStore } from 'react'
+import { Fragment, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
-import { EditorialHeadline, EditorialProjectName, EditorialSectionHeader } from './EditorialHeader'
+import { EditorialProjectHeader, EditorialSectionHeader } from './EditorialHeader'
 import EditorialGallery from './EditorialGallery'
-import EditorialMotion from './EditorialMotion'
+import EditorialMedia from './EditorialMedia'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
 import { EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
 import './SharedEditorial.css'
-
-function EditorialMedia({ asset, wide = false, active = true }) {
-  const [failed, setFailed] = useState(false)
-  const ratio = asset?.aspectRatio ?? (wide ? '16 / 9' : '1 / 1')
-  const CustomMedia = asset?.component
-
-  if (!asset) {
-    return <div className="editorial-placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />
-  }
-
-  return (
-    <figure data-media-id={asset.id}>
-      {asset.type === 'lottie' || asset.type === 'video' ? (
-        <EditorialMotion key={active ? 'active' : 'inactive'} asset={asset} active={active} priority={wide} />
-      ) : CustomMedia ? (
-        <div style={{ aspectRatio: ratio }}><CustomMedia asset={asset} /></div>
-      ) : asset.placeholder ? (
-        <div className="editorial-placeholder editorial-placeholder--labeled" style={{ '--editorial-placeholder-ratio': ratio }}>
-          <div className="editorial-placeholder-copy">
-            <p className="editorial-placeholder-kicker">Image to add</p>
-            <p className="font-medium">{asset.placeholder.title}</p>
-            <p>{asset.placeholder.purpose}</p>
-            <p className="editorial-placeholder-framing">{asset.placeholder.framing}</p>
-          </div>
-        </div>
-      ) : asset.src && !failed ? (
-        <img
-          className="block w-full bg-container object-contain"
-          style={{ aspectRatio: ratio }}
-          src={asset.src}
-          alt={asset.alt}
-          loading={wide ? 'eager' : 'lazy'}
-          fetchPriority={wide ? 'high' : undefined}
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <div className="editorial-placeholder" style={{ aspectRatio: ratio }} role="img" aria-label={asset.alt} />
-      )}
-      {asset.caption && <figcaption className="mt-2 type-caption text-primary">{asset.caption}</figcaption>}
-    </figure>
-  )
-}
 
 function renderMedia(asset, active) {
   return <EditorialMedia asset={asset} active={active} />
@@ -174,22 +132,18 @@ export default function EditorialCaseStudy({ data }) {
       style={data.mediaCornerRadius ? { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` } : undefined}
     >
       <header>
-        <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <EditorialHeadline>
-            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />
-          </EditorialHeadline>
-          {!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
-        </div>
-        <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
-          <EditorialProjectName>{data.name}</EditorialProjectName>
-          {sharedEditorial ? (
+        <EditorialProjectHeader
+          headline={<CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
+          name={data.name}
+          headlineAside={!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
+          nameAside={sharedEditorial ? (
             <div className="editorial-header-meta type-caption">
               <span>{data.category}</span>
               <img src={faceIcon} width="24" height="24" alt="" />
               <span>{data.role}</span>
             </div>
           ) : categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
-        </div>
+        />
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
           {!sharedEditorial && data.description && (
             <div className="flex flex-wrap items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">

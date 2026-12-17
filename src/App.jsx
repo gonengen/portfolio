@@ -5,6 +5,7 @@ import About from './pages/About'
 import Stash from './pages/Stash'
 import Brod from './pages/Brod'
 import CaseStudyDetail from './pages/CaseStudyDetail'
+import EngineeringProject from './pages/EngineeringProject'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -42,6 +43,7 @@ function AppRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/stash" element={<Stash />} />
           <Route path="/brod" element={<Brod />} />
+          <Route path="/projects/:id" element={<EngineeringProject />} />
           <Route path="/case-study/:id" element={<CaseStudyDetail />} />
           <Route path="/work/robonote" element={<Navigate to="/case-study/robonote" replace />} />
           <Route path="/work/easy" element={<Navigate to="/case-study/easy" replace />} />

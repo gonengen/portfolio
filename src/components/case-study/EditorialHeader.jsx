@@ -15,6 +15,28 @@ export function EditorialProjectName({ as: Tag = 'h1', children }) {
   )
 }
 
+export function EditorialProjectHeader({
+  headline,
+  name,
+  headlineAside,
+  nameAside,
+  headlineAs = 'p',
+  nameAs = 'h1',
+}) {
+  return (
+    <>
+      <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
+        <EditorialHeadline as={headlineAs}>{headline}</EditorialHeadline>
+        {headlineAside}
+      </div>
+      <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
+        <EditorialProjectName as={nameAs}>{name}</EditorialProjectName>
+        {nameAside}
+      </div>
+    </>
+  )
+}
+
 export function EditorialSectionHeader({ heading, headingId, caption, children }) {
   return (
     <div className="editorial-section-header editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">

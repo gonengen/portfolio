@@ -18,17 +18,3 @@ export const projects = [
     to: '/case-study/antelope',
   },
 ]
-
-export const engineeringProjects = [
-  {
-    id: 'design-system',
-    name: 'G/ONE/N',
-    description: 'Open-Source Design System',
-    to: 'https://gonen-design-system.vercel.app',
-  },
-  {
-    id: 'animation-skill',
-    name: 'Kolko',
-    description: 'AI Animation Skill',
-  },
-]
