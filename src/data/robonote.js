@@ -86,7 +86,7 @@ export const robonoteData = {
       prose([
         "I considered a single dashboard with role filters. It would have been flexible, but users would still have had to choose the right view before they could get started. I designed three starting points around the decisions people were already responsible for.",
       ]),
-      { type: 'gallery', mode: "trio", assets: [
+      { type: 'gallery', mode: "carousel", assets: [
           image("robonote-decision-level-ceo", "CEO decision level", "1 / 1"),
           image("robonote-decision-level-vp", "VP decision level", "1 / 1"),
           image("robonote-decision-level-team-manager", "Team manager decision level", "1 / 1"),

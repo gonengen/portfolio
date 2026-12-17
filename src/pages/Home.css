@@ -9,11 +9,6 @@
   background: var(--theme-surface);
 }
 
-[data-theme='bright'] .v4-home,
-:root:not([data-theme]) .v4-home {
-  --theme-surface: #F9F9FB;
-}
-
 .v4-wrap {
   width: min(100%, 1440px);
   margin-inline: auto;
