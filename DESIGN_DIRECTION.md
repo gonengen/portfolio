@@ -72,9 +72,9 @@ Before approving a change, ask:
 4. Does the copy sound like a thoughtful human explaining their work?
 5. Would removing this element make the experience better?
 
-## Product design case studies
+## Editorial case studies
 
-Use the shared editorial template with `layout: 'editorial'` and `editorialStyle: 'product'` for product design case studies. Easy and Robonote show this pattern in use. The template applies the header, typography and impact treatment from ProductEditorial.css.
+Use the shared editorial template with `layout: 'editorial'` and `editorialStyle: 'product'` for product design case studies. For branding case studies such as Antelope, use `editorialStyle: 'branding'`. Both use SharedEditorial.css for the header, typography, spacing, impact and project details. Branding chapters can lead with the visuals and use brief prose for context.
 
 - Use a two-line headline with the project outcome on the second line. Both lines use the same type size and weight. Keep Raleway Dots for the project name. The header pairs the category and role with the shared Material Symbols face icon, aligned to the bottom of the name.
 - Place the hero first, followed by the verified metrics, the article and project details. Supply the metrics through `openingMetrics`. On desktop, values use 96px Raleway Dots and captions use 20px. The columns share the available space equally and adapt on narrow screens.

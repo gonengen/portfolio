@@ -7,7 +7,7 @@ import ImpactSection from './ImpactSection'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
-import './ProductEditorial.css'
+import './SharedEditorial.css'
 
 function EditorialMedia({ asset, wide = false, active = true }) {
   const [failed, setFailed] = useState(false)
@@ -164,8 +164,8 @@ function ProjectDetails({ metadata }) {
 }
 
 export default function EditorialCaseStudy({ data }) {
-  const productEditorial = data.editorialStyle === 'product'
-  const categoryBesideName = productEditorial || data.categoryBesideName
+  const sharedEditorial = data.editorialStyle === 'product' || data.editorialStyle === 'branding'
+  const categoryBesideName = sharedEditorial || data.categoryBesideName
 
   return (
     <div
@@ -173,6 +173,7 @@ export default function EditorialCaseStudy({ data }) {
       data-hide-gallery-scroll-indicators={data.hideGalleryScrollIndicators ? '' : undefined}
       data-rounded-media={data.mediaCornerRadius ? '' : undefined}
       data-editorial-style={data.editorialStyle}
+      data-shared-editorial={sharedEditorial ? '' : undefined}
       style={data.mediaCornerRadius ? { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` } : undefined}
     >
       <header>
@@ -181,7 +182,7 @@ export default function EditorialCaseStudy({ data }) {
             ? 'max-w-[36ch] text-2xl font-normal leading-tight sm:text-3xl lg:text-4xl'
             : 'max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl'}
           >
-            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={productEditorial} />
+            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />
           </p>
           {!categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
@@ -192,7 +193,7 @@ export default function EditorialCaseStudy({ data }) {
           >
             {data.name}
           </h1>
-          {productEditorial ? (
+          {sharedEditorial ? (
             <div className="editorial-header-meta">
               <span>{data.category}</span>
               <img src={faceIcon} width="24" height="24" alt="" />
@@ -201,7 +202,7 @@ export default function EditorialCaseStudy({ data }) {
           ) : categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
-          {!productEditorial && data.description && (
+          {!sharedEditorial && data.description && (
             <div className="flex flex-wrap items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
               <p className="max-w-[60ch] text-lg">{data.description}</p>
               <p className="text-sm">{data.role}</p>
