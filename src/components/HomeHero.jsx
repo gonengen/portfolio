@@ -1,129 +1,141 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { EditorialHeadline } from './case-study/EditorialHeader'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
 import './HomeHero.css'
 
-const trailAssets = Object.entries(import.meta.glob('../../assets/home-v4/hero-trail/*.png', {
+const heroImages = Object.entries(import.meta.glob('../../assets/home-v4/hero-trail/*.png', {
   eager: true,
   import: 'default',
   query: '?url',
 })).sort(([left], [right]) => left.localeCompare(right, 'en', { numeric: true })).map(([, src]) => src)
 
-const revealDistance = 100
-const visibleLimit = 3
+const speed = 45
+const cornerTolerance = 0.000001
 
-function HeroTrail() {
-  const canvas = useRef(null)
+function BouncingImage() {
+  const spriteRef = useRef(null)
 
   useEffect(() => {
-    const region = canvas.current
-    const images = Array.from(region.querySelectorAll('img'))
-    const active = []
-    let lastPosition
-    let distance = 0
-    let nextImage = 0
-    let preloaded = false
+    const sprite = spriteRef.current
+    const canvas = sprite.parentElement
+    const images = Array.from(sprite.querySelectorAll('img'))
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let index = 0
+    let x = 0
+    let y = 0
+    let dx = speed
+    let dy = speed
+    let maxX = 0
+    let maxY = 0
+    let frame
+    let previous
+    let visible = false
+    let ready = false
     let disposed = false
 
-    Promise.allSettled(images.map((image) => image.decode())).then(() => {
-      if (!disposed) preloaded = true
+    function position() {
+      sprite.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    }
+
+    function measure() {
+      maxX = canvas.clientWidth - sprite.offsetWidth
+      maxY = canvas.clientHeight - sprite.offsetHeight
+      x = Math.max(0, Math.min(x, maxX))
+      y = Math.max(0, Math.min(y, maxY))
+      position()
+      updatePlayback()
+    }
+
+    function advanceImage() {
+      images[index].hidden = true
+      index = (index + 1) % images.length
+      images[index].hidden = false
+    }
+
+    function tick(now) {
+      let remaining = previous === undefined ? 0 : Math.min((now - previous) / 1000, 0.05)
+      previous = now
+
+      while (remaining > 0) {
+        const toX = ((dx > 0 ? maxX : 0) - x) / dx
+        const toY = ((dy > 0 ? maxY : 0) - y) / dy
+        const step = Math.min(remaining, toX, toY)
+        x += dx * step
+        y += dy * step
+        remaining -= step
+
+        const hitX = Math.abs(toX - step) < cornerTolerance
+        const hitY = Math.abs(toY - step) < cornerTolerance
+        if (hitX) {
+          x = dx > 0 ? maxX : 0
+          dx = -dx
+        }
+        if (hitY) {
+          y = dy > 0 ? maxY : 0
+          dy = -dy
+        }
+        if (hitX || hitY) advanceImage()
+      }
+
+      position()
+      frame = requestAnimationFrame(tick)
+    }
+
+    function updatePlayback() {
+      const shouldPlay = ready && visible && !motion.matches && maxX > 0 && maxY > 0
+      if (shouldPlay && frame === undefined) {
+        frame = requestAnimationFrame(tick)
+      } else if (!shouldPlay) {
+        cancelAnimationFrame(frame)
+        frame = undefined
+        previous = undefined
+      }
+    }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      updatePlayback()
     })
+    const resize = new ResizeObserver(measure)
+    intersection.observe(canvas)
+    resize.observe(canvas)
+    resize.observe(sprite)
+    motion.addEventListener('change', updatePlayback)
+    measure()
 
-    function resetPosition() {
-      lastPosition = undefined
-      distance = 0
-    }
-
-    function reveal(event) {
-      const image = images[nextImage]
-      if (!image?.naturalWidth) return
-      nextImage = (nextImage + 1) % images.length
-
-      if (active.length >= visibleLimit) active.shift().cancel()
-
-      const bounds = region.getBoundingClientRect()
-      image.style.left = `${event.clientX - bounds.left}px`
-      image.style.top = `${event.clientY - bounds.top}px`
-      image.style.zIndex = String(nextLayer++)
-
-      const animation = image.animate([
-        { opacity: 0, transform: 'scale(.95)', offset: 0, easing: 'ease-out' },
-        { opacity: 1, transform: 'scale(1)', offset: .16 },
-        { opacity: 1, transform: 'scale(1)', offset: .24, easing: 'ease-in-out' },
-        { opacity: 0, transform: 'scale(1)', offset: 1 },
-      ], { duration: 1000 })
-      active.push(animation)
-      animation.onfinish = () => {
-        const index = active.indexOf(animation)
-        if (index >= 0) active.splice(index, 1)
-      }
-    }
-
-    let nextLayer = 1
-
-    function handleMove(event) {
-      if (!preloaded || event.pointerType === 'touch' || !region.getClientRects().length) return
-
-      const position = { x: event.clientX, y: event.clientY }
-      if (lastPosition) {
-        distance += Math.hypot(position.x - lastPosition.x, position.y - lastPosition.y)
-      }
-      if (!lastPosition || distance >= revealDistance) {
-        reveal(event)
-        distance = 0
-      }
-      lastPosition = position
-    }
-
-    function clearTrail() {
-      resetPosition()
-      for (const animation of active.splice(0)) animation.cancel()
-    }
-
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-    const desktopPointer = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
-    region.addEventListener('pointermove', handleMove, { passive: true })
-    region.addEventListener('pointerleave', resetPosition)
-    reducedMotion.addEventListener('change', clearTrail)
-    desktopPointer.addEventListener('change', clearTrail)
+    Promise.allSettled(images.map((image) => image.decode())).then(() => {
+      if (disposed) return
+      ready = true
+      updatePlayback()
+    })
 
     return () => {
       disposed = true
-      region.removeEventListener('pointermove', handleMove)
-      region.removeEventListener('pointerleave', resetPosition)
-      reducedMotion.removeEventListener('change', clearTrail)
-      desktopPointer.removeEventListener('change', clearTrail)
-      clearTrail()
+      intersection.disconnect()
+      resize.disconnect()
+      motion.removeEventListener('change', updatePlayback)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
-    <div className="v4-hero-canvas" ref={canvas} aria-hidden="true">
-      {trailAssets.map((src) => <img key={src} src={src} alt="" width="160" height="160" />)}
+    <div className="v4-hero-sprite" ref={spriteRef} aria-hidden="true">
+      {heroImages.map((src, index) => <img key={src} src={src} alt="" hidden={index !== 0} />)}
     </div>
   )
 }
 
-const titleParts = ['I build', 'smart and', 'beautiful', 'experiences.']
-
 export default function HomeHero() {
   return (
     <section className="v4-hero" aria-labelledby="home-title">
-      <EditorialHeadline as="h1" id="home-title">
-        {titleParts.map((part, index) => (
-          <Fragment key={part}>
-            {index > 0 && ' '}
-            {part}
-            {index < titleParts.length - 1 && (
-              <img className="v4-hero-inline-art" src={trailAssets[index]} alt="" aria-hidden="true" />
-            )}
-          </Fragment>
-        ))}
-        <br />
-        Fast.
-      </EditorialHeadline>
-      <HeroTrail />
-      <p className="editorial-header-meta">
+      <div className="v4-hero-canvas">
+        <BouncingImage />
+        <EditorialHeadline as="h1" id="home-title">
+          <span>I build smart and</span>
+          <span>beautiful experiences. Fast.</span>
+        </EditorialHeadline>
+      </div>
+      <p className="editorial-header-meta type-caption">
         <img src={faceIcon} alt="" width="24" height="24" />
         <span>Senior Product Designer · Brand Designer · AI Builder</span>
       </p>

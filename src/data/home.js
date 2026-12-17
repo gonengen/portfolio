@@ -2,19 +2,19 @@ export const projects = [
   {
     id: 'robonote',
     name: 'Robonote',
-    description: 'Enterprise Analytics Platform · Product Design Lead',
+    description: 'Enterprise Analytics Platform',
     to: '/case-study/robonote',
   },
   {
     id: 'easy',
     name: 'Easy',
-    description: 'Consumer E-Commerce App · Product Design Lead',
+    description: 'E-Commerce App',
     to: '/case-study/easy',
   },
   {
     id: 'antelope',
     name: 'Antelope',
-    description: 'CRM Platform · Brand Designer',
+    description: 'Branding for a SaaS Company',
     to: '/case-study/antelope',
   },
 ]
@@ -22,13 +22,13 @@ export const projects = [
 export const engineeringProjects = [
   {
     id: 'design-system',
-    name: 'Design System',
-    description: 'A design system that lives where the product is built.',
+    name: 'G/ONE/N',
+    description: 'Open-Source Design System',
     to: 'https://gonen-design-system.vercel.app',
   },
   {
     id: 'animation-skill',
-    name: 'Animation Skill',
-    description: 'A reusable AI skill for creating motion and animations.',
+    name: 'Kolko',
+    description: 'AI Animation Skill',
   },
 ]

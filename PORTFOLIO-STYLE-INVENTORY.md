@@ -4,17 +4,17 @@ This guide defines the current Portfolio V4 typography. The layout and visual in
 
 ## Typography
 
-Use the five styles in [src/typography.css](src/typography.css). The size tokens switch at 768px and 1024px. Every style uses normal letter spacing.
+Use the five styles in [src/typography.css](src/typography.css). The size tokens switch at 768px and 1024px. H1 uses −0.02em letter spacing. The other four styles use normal letter spacing.
 
 | Style | Font family | Weight | Desktop ≥1024px | Tablet 768–1023px | Mobile <768px | Line height | Usage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Display · `.type-display` | Raleway Dots | 400 | 96px | 72px | 48px | 100% | Project names, impact values, oversized wordmarks |
-| H1 · `.type-h1` and default `h1` | Plus Jakarta Sans | 400 | 48px | 40px | 32px | 120% | Main page and case study headlines |
+| H1 · `.type-h1` and default `h1` | Plus Jakarta Sans | 600 | 64px | 48px | 40px | 120% | Main page and case study headlines |
 | Body · `.type-body` | Noto Serif | 300 | 24px | 22px | 18px | 160% | Running editorial and personal narrative |
 | Body Quote · `.type-body-quote` | Noto Serif | 700 italic | 24px | 22px | 18px | 160% | Genuine quotations and intentionally emphasized editorial statements |
 | Caption · `.type-caption` and the inherited site default | Plus Jakarta Sans | 400 | 20px | 18px | 16px | 120% | Supporting headings, metadata, captions, links, controls, and placeholders |
 
-Choose the semantic HTML element independently of the visual style. Apply `.type-caption` to supporting text inside Body or Display. Use an available semantic Caption weight when needed and inherit its size, family, and line height. Keep Body Quote tied to the Body size token and line height. The homepage inline hero images use `1em` so they track H1.
+Choose the semantic HTML element independently of the visual style. Apply `.type-caption` to supporting text inside Body or Display. Use an available semantic Caption weight when needed and inherit its size, family, and line height. Keep Body Quote tied to the Body size token and line height.
 
 The UI fonts live in [assets/fonts](assets/fonts) with their OFL licenses. Noto Serif Bold Italic is a dedicated face. The editable hex control uses monospace with Caption sizing and line height. Funnel Display remains available for Antelope animation artwork.
 

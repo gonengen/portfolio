@@ -1,124 +1,44 @@
-import { useState } from 'react'
-import mailIcon from '@assets/Icons/Property 1=mail.svg'
-import linkedinIcon from '@assets/Icons/Property 1=linkedin.svg'
-import githubIcon from '@assets/Icons/Property 1=github.svg'
-import adplistIcon from '@assets/Icons/Property 1=adplist.svg'
-import mediumIcon from '@assets/Icons/Property 1=medium.svg'
-import dribbbleIcon from '@assets/Icons/Property 1=dribbble.svg'
-import callMadeIcon from '@assets/Icons/Property 1=call_made.svg'
-import Button from './Button'
-import Icon from './Icon'
+import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN } from '../data/contact'
 
 const socialLinks = [
-  {
-    label: 'LinkedIn',
-    href: LINKEDIN,
-    icon: linkedinIcon,
-  },
-  {
-    label: 'Github',
-    href: 'https://github.com/gonengen',
-    icon: githubIcon,
-  },
-  {
-    label: 'ADPlist',
-    href: 'https://adplist.org/mentors/gonen-maatuk-clUB',
-    icon: adplistIcon,
-  },
-  {
-    label: 'medium',
-    href: 'https://medium.com/@darealgoni',
-    icon: mediumIcon,
-  },
-  {
-    label: 'Dribbble',
-    href: 'https://dribbble.com/gonen-maatuk',
-    icon: dribbbleIcon,
-  },
+  { label: 'GitHub', href: 'https://github.com/gonengen' },
+  { label: 'ADPList', href: 'https://adplist.org/mentors/gonen-maatuk-clUB' },
+  { label: 'Medium', href: 'https://medium.com/@darealgoni' },
+  { label: 'Dribbble', href: 'https://dribbble.com/gonen-maatuk' },
 ]
 
 export default function Footer() {
   const [copied, setCopied] = useState(false)
+  const resetCopy = useRef(null)
 
-  const handleCopyEmail = async () => {
+  useEffect(() => () => window.clearTimeout(resetCopy.current), [])
+
+  async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL)
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      window.clearTimeout(resetCopy.current)
+      resetCopy.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
       window.location.href = `mailto:${EMAIL}`
     }
   }
 
   return (
-    <footer
-      id="footer"
-      className="flex w-full flex-col gap-[var(--spacing-stack)] border-t border-secondary py-[var(--spacing-stack)]"
-    >
-      <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start">
-        <p className="type-display flex-1 text-primary lg:hidden">
-          GONEN MAATUK@AI
-        </p>
-
-        <button
-          type="button"
-          onClick={handleCopyEmail}
-          className="group hidden w-full max-w-[1040px] cursor-pointer text-left type-display text-primary lg:block"
-          aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-        >
-          <span className="grid min-h-[1em] [grid-template-areas:'stack']">
-            <span
-              className={`[grid-area:stack] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                copied ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'
-              }`}
-            >
-              GONEN MAATUK@AI
-            </span>
-            <span
-              className={`pointer-events-none [grid-area:stack] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                copied ? 'opacity-0' : 'opacity-0 group-hover:opacity-100'
-              }`}
-              aria-hidden="true"
-            >
-              COPY EMAIL ADDRESS
-            </span>
-            <span
-              className={`pointer-events-none [grid-area:stack] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                copied ? 'opacity-100' : 'opacity-0'
-              }`}
-              aria-live="polite"
-              aria-hidden={!copied}
-            >
-              COPIED!
-            </span>
-          </span>
-        </button>
-
-        <Button
-          variant="outline"
-          onClick={handleCopyEmail}
-          className="w-fit self-start lg:hidden"
-          leftIcon={<Icon src={mailIcon} />}
-          ariaLabel="Copy email address"
-        >
-          {copied ? 'Copied!' : 'Copy Email'}
-        </Button>
+    <footer id="footer" className="editorial-divider flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-element-y)]">
+        <p className="type-display">Your move.</p>
+        <div className="type-caption flex flex-wrap gap-x-6 gap-y-3">
+          <button type="button" className="cursor-pointer text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
+            {copied ? 'Copied!' : 'Copy email'}
+          </button>
+          <a className="hover:underline" href={LINKEDIN}>LinkedIn ↗</a>
+        </div>
       </div>
-
-      <div className="flex w-full flex-col items-start gap-4 lg:flex-row lg:flex-wrap lg:gap-x-8 lg:gap-y-4">
-        {socialLinks.map((link) => (
-          <Button
-            key={link.label}
-            href={link.href}
-            external
-            leftIcon={<Icon src={link.icon} />}
-            rightIcon={<Icon src={callMadeIcon} tone="secondary" />}
-          >
-            {link.label}
-          </Button>
-        ))}
-      </div>
+      <nav className="type-caption flex flex-wrap gap-x-6 gap-y-3" aria-label="Social links">
+        {socialLinks.map(({ label, href }) => <a key={label} className="hover:underline" href={href}>{label} ↗</a>)}
+      </nav>
     </footer>
   )
 }

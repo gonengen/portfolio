@@ -51,7 +51,7 @@
 @layer base {
   :root {
     --type-display-size: 48px;
-    --type-h1-size: 32px;
+    --type-h1-size: 40px;
     --type-body-size: 18px;
     --type-caption-size: 16px;
   }
@@ -59,7 +59,7 @@
   @media (width >= 768px) {
     :root {
       --type-display-size: 72px;
-      --type-h1-size: 40px;
+      --type-h1-size: 48px;
       --type-body-size: 22px;
       --type-caption-size: 18px;
     }
@@ -68,7 +68,7 @@
   @media (width >= 1024px) {
     :root {
       --type-display-size: 96px;
-      --type-h1-size: 48px;
+      --type-h1-size: 64px;
       --type-body-size: 24px;
       --type-caption-size: 20px;
     }
@@ -81,7 +81,9 @@
 
   h1,
   .type-h1 {
-    font: 400 var(--type-h1-size) / 1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+    font: 600 var(--type-h1-size) / 1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    font-synthesis: none;
   }
 
   .type-display {
@@ -99,7 +101,7 @@
     font-style: italic;
   }
 
-  :where(body, h1, .type-display, .type-h1, .type-body, .type-body-quote, .type-caption) {
+  :where(body, .type-display, .type-body, .type-body-quote, .type-caption) {
     letter-spacing: normal;
     font-synthesis: none;
   }
