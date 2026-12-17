@@ -74,14 +74,6 @@
   text-underline-offset: .25em;
 }
 
-.v4-hero {
-  padding-top: var(--v4-section-gap);
-}
-
-.v4-hero h1 {
-  margin-top: var(--spacing-tight-x);
-}
-
 .v4-section {
   display: flex;
   flex-direction: column;

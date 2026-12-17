@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import HomeHero from '../components/HomeHero'
 import CaseStudyTitleText from '../components/case-study/CaseStudyTitleText'
-import { EditorialHeadline, EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
+import { EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
 import { EditorialProse } from '../components/case-study/EditorialTypography'
 import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
@@ -35,15 +36,6 @@ function HomeNavigation() {
         </button>
       </div>
     </header>
-  )
-}
-
-function HomeHero() {
-  return (
-    <section className="v4-hero" aria-labelledby="home-title">
-      <p className="editorial-header-meta">Senior Product Designer · Brand Designer · AI Builder</p>
-      <EditorialHeadline as="h1" id="home-title">I build smart and beautiful experiences. Fast.</EditorialHeadline>
-    </section>
   )
 }
 
