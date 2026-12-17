@@ -208,18 +208,13 @@ export default function EditorialCaseStudy({ data }) {
             : <EditorialMedia asset={data.hero} wide />}
         </div>
       </header>
-      {data.openingMetrics && (
-        <>
-          <ImpactSection metrics={data.openingMetrics} />
-          <ProjectDetails metadata={data.metadata} />
-        </>
-      )}
+      {data.openingMetrics && <ImpactSection metrics={data.openingMetrics} />}
       {data.narrative ? (
         <EditorialNarrative blocks={data.narrative} />
       ) : (
         data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
       )}
-      {!data.openingMetrics && <ProjectDetails metadata={data.metadata} />}
+      <ProjectDetails metadata={data.metadata} />
     </div>
   )
 }
