@@ -32,9 +32,8 @@ export const robonoteData = {
   editorialStyle: 'product',
   role: 'Product Design Lead',
   openingMetrics: [
-    { value: '+22%', suffix: '', label: 'Dashboard-First Entry' },
-    { value: '−8%', suffix: '', label: 'Churn' },
-    { value: '−6%', suffix: '', label: 'Post-Demo Drop-Off' },
+    { value: '−8%', suffix: '', label: 'Churn', detail: 'Over two quarters' },
+    { value: '−6%', suffix: '', label: 'Post-Demo Drop-Off', detail: 'Over two quarters' },
   ],
   mediaCornerRadius: 16,
   hideGalleryScrollIndicators: true,
