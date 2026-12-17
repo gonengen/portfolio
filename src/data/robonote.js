@@ -67,8 +67,8 @@ export const robonoteData = {
         "I proposed making the dashboard the first screen after onboarding. The reports table would still be there when someone had a specific question, but the dashboard could help people who came in simply wanting to see how things were going.",
       ]),
       { type: 'gallery', mode: "grid", assets: [
-          image("robonote-flow-before-wide", "Original search-driven user flow", "1440 / 2482"),
-          image("robonote-flow-after-wide", "Redesigned discovery-driven user flow", "1440 / 2482"),
+          image("robonote-flow-before-wide", "Original search-driven user flow", "1760 / 2142"),
+          image("robonote-flow-after-wide", "Redesigned discovery-driven user flow", "1760 / 2142"),
         ] },
       prose([
         "In the old flow, users defined a search before they could see which conversations mattered. In the new flow, someone could start with a trend or event on the dashboard and then open the relevant reports and conversations.",
@@ -87,9 +87,9 @@ export const robonoteData = {
         "I considered a single dashboard with role filters. It would have been flexible, but users would still have had to choose the right view before they could get started. I designed three starting points around the decisions people were already responsible for.",
       ]),
       { type: 'gallery', mode: "trio", assets: [
-          image("robonote-decision-level-ceo", "CEO decision level", "9 / 11"),
-          image("robonote-decision-level-vp", "VP decision level", "9 / 11"),
-          image("robonote-decision-level-team-manager", "Team manager decision level", "9 / 11"),
+          image("robonote-decision-level-ceo", "CEO decision level", "1 / 1"),
+          image("robonote-decision-level-vp", "VP decision level", "1 / 1"),
+          image("robonote-decision-level-team-manager", "Team manager decision level", "1 / 1"),
         ] },
       prose([
         "The CEO view surfaced business health and risks. VPs could compare departments and targets. Team managers could see daily performance and find examples of agent behavior to discuss in a one-on-one.",
@@ -135,8 +135,8 @@ export const robonoteData = {
         "In usability testing, people found the new dashboard easier to understand, but they still looked for the events they recognized. Those categories helped them get their bearings and check what the dashboard was telling them.",
       ]),
       { type: 'gallery', mode: "grid", assets: [
-          image("robonote-iteration-before-wide", "First dashboard iteration without the familiar event categories", "9 / 14"),
-          image("robonote-iteration-after-wide", "Refined dashboard with trending events restored", "9 / 14"),
+          image("robonote-iteration-before-wide", "First dashboard iteration without the familiar event categories", "1 / 1"),
+          image("robonote-iteration-after-wide", "Refined dashboard with trending events restored", "1 / 1"),
         ] },
       prose([
         "I brought the categories back in a Trending panel alongside the new measures. Existing customers could still use a familiar entry point to investigate a change while getting the overview the redesigned dashboard was meant to provide.",
