@@ -5,7 +5,7 @@ import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
-import { EditorialHighlight, EditorialProse } from './EditorialTypography'
+import { EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
 import './SharedEditorial.css'
@@ -29,7 +29,7 @@ function EditorialMedia({ asset, wide = false, active = true }) {
         <div className="editorial-placeholder editorial-placeholder--labeled" style={{ '--editorial-placeholder-ratio': ratio }}>
           <div className="editorial-placeholder-copy">
             <p className="editorial-placeholder-kicker">Image to add</p>
-            <p className="editorial-placeholder-title">{asset.placeholder.title}</p>
+            <p className="font-medium">{asset.placeholder.title}</p>
             <p>{asset.placeholder.purpose}</p>
             <p className="editorial-placeholder-framing">{asset.placeholder.framing}</p>
           </div>
@@ -47,7 +47,7 @@ function EditorialMedia({ asset, wide = false, active = true }) {
       ) : (
         <div className="editorial-placeholder" style={{ aspectRatio: ratio }} role="img" aria-label={asset.alt} />
       )}
-      {asset.caption && <figcaption className="mt-2 text-sm text-primary">{asset.caption}</figcaption>}
+      {asset.caption && <figcaption className="mt-2 type-caption text-primary">{asset.caption}</figcaption>}
     </figure>
   )
 }
@@ -99,9 +99,6 @@ function EditorialNarrative({ blocks, label }) {
           if (block.type === 'prose') {
             return <EditorialProse key={key} heading={block.heading} headingLevel={label ? 'h3' : 'h2'} paragraphs={block.paragraphs} />
           }
-          if (block.type === 'highlight') {
-            return <EditorialHighlight key={key} variant={block.variant} text={block.text} />
-          }
           if (block.type === 'gallery') {
             return <EditorialGallery key={key} mode={block.mode} assets={block.assets} renderMedia={renderMedia} label={label} />
           }
@@ -109,7 +106,7 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} />
           }
           if (block.type === 'questions') {
-            return <ul key={key} className="editorial-prose editorial-narrative-prose list-disc pl-5">
+            return <ul key={key} className="editorial-prose editorial-narrative-prose type-body list-disc pl-5">
               {block.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           }
@@ -155,9 +152,9 @@ function ResponsiveHero({ desktop, mobile }) {
 function ProjectDetails({ metadata }) {
   if (!metadata?.length) return null
   return (
-    <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
+    <dl className="editorial-divider editorial-narrative-metadata type-caption" aria-label="Project details">
       {metadata.map(({ label, value }) => (
-        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+        <div key={label}><dt className="font-medium">{label}</dt><dd>{value}</dd></div>
       ))}
     </dl>
   )
@@ -178,26 +175,26 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <EditorialHeadline large={categoryBesideName}>
+          <EditorialHeadline>
             <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />
           </EditorialHeadline>
-          {!categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+          {!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
         </div>
         <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
-          <EditorialProjectName regular={categoryBesideName}>{data.name}</EditorialProjectName>
+          <EditorialProjectName>{data.name}</EditorialProjectName>
           {sharedEditorial ? (
-            <div className="editorial-header-meta">
+            <div className="editorial-header-meta type-caption">
               <span>{data.category}</span>
               <img src={faceIcon} width="24" height="24" alt="" />
               <span>{data.role}</span>
             </div>
-          ) : categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+          ) : categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
         </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
           {!sharedEditorial && data.description && (
             <div className="flex flex-wrap items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-              <p className="max-w-[60ch] text-lg">{data.description}</p>
-              <p className="text-sm">{data.role}</p>
+              <p className="max-w-[60ch] type-caption">{data.description}</p>
+              <p className="type-caption">{data.role}</p>
             </div>
           )}
           {data.mobileHero

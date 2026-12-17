@@ -18,7 +18,7 @@ export default function StashPromptItem({ label, description, prompt }) {
 
   return (
     <article className="flex w-full flex-col items-start gap-6 border-b border-secondary pb-6 sm:flex-row sm:items-start sm:justify-between">
-      <p className="min-w-0 flex-1 text-2xl font-medium leading-[1.44] tracking-[0.24px]">
+      <p className="min-w-0 flex-1 type-caption font-medium">
         <span className="text-secondary">{label}</span>{' '}
         <span className="text-primary">{description}</span>
       </p>

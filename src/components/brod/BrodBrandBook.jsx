@@ -1,6 +1,6 @@
 function BrandBookHeading({ children }) {
   return (
-    <h3 className="mb-0 text-2xl font-medium leading-[1.44] tracking-[0.24px] text-primary">
+    <h3 className="mb-0 type-caption font-medium text-primary">
       {children}
     </h3>
   )
@@ -11,7 +11,7 @@ function BrandBookParagraph({ label, children }) {
     <p className="mb-0">
       {label ? (
         <>
-          <span className="font-medium text-primary">{label}</span>{' '}
+          <span className="text-primary">{label}</span>{' '}
         </>
       ) : null}
       {children}
@@ -118,7 +118,7 @@ export default function BrodBrandBook() {
           ingredients.&rdquo;
         </BrandBookParagraph>
         <p className="mb-0">
-          <span className="font-medium text-primary">BRØD says:</span>
+          <span className="text-primary">BRØD says:</span>
         </p>
         <div className="flex flex-col gap-1">
           <p className="mb-0">&ldquo;Still warm.&rdquo;</p>

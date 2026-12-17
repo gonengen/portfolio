@@ -20,7 +20,7 @@ function HomeNavigation() {
   return (
     <header className="v4-header">
       <div className="v4-wrap v4-header-inner">
-        <Link to="/" className="v4-wordmark">GONEN MAATUK</Link>
+        <Link to="/" className="v4-wordmark font-bold">GONEN MAATUK</Link>
         <nav className="v4-nav" aria-label="Main navigation">
           <Link to="/" aria-current="page">Home</Link>
           <Link to="/about">About</Link>
@@ -46,8 +46,8 @@ function ProjectRow({ project }) {
     <>
       <span className="v4-project-copy">
         <EditorialProjectName as="span">{project.name}</EditorialProjectName>
-        <span className="editorial-supporting-text"><CaseStudyTitleText title={project.headline} impact={project.impact} separateImpact /></span>
-        <span className="v4-category editorial-supporting-text">{project.category}</span>
+        <span className="type-caption"><CaseStudyTitleText title={project.headline} impact={project.impact} separateImpact /></span>
+        <span className="v4-category type-caption">{project.category}</span>
       </span>
       <span id={previewId} className="v4-project-preview" aria-hidden="true">
         {project.preview && <img src={project.preview} alt="" loading="lazy" decoding="async" />}
@@ -114,7 +114,7 @@ function WhatIDo() {
   return (
     <section className="v4-section editorial-section" aria-labelledby="what-i-do-title">
       <EditorialSectionHeader headingId="what-i-do-title" heading="What I Do" caption="The Craft" />
-      <ul className="v4-capability-list editorial-supporting-text" role="list">
+      <ul className="v4-capability-list type-caption" role="list">
         {capabilities.map((capability) => <li key={capability}>{capability}</li>)}
       </ul>
     </section>
@@ -126,14 +126,14 @@ function HomeFooter() {
     <footer id="footer" className="v4-footer">
       <section id="contact" className="v4-section editorial-section v4-contact" aria-labelledby="contact-title">
         <EditorialSectionHeader headingId="contact-title" heading="Get in Touch" caption="Epilogue" />
-        <div className="v4-contact-links editorial-supporting-text">
-          <a className="v4-text-link" href={`mailto:${EMAIL}`}>Email</a>
+        <div className="v4-contact-links type-caption">
+          <a className="v4-text-link font-semibold" href={`mailto:${EMAIL}`}>Email</a>
           <span aria-hidden="true">·</span>
-          <a className="v4-text-link" href={LINKEDIN}>LinkedIn</a>
+          <a className="v4-text-link font-semibold" href={LINKEDIN}>LinkedIn</a>
         </div>
       </section>
       <div className="v4-footer-line">
-        <Link to="/" className="v4-wordmark">GONEN MAATUK</Link>
+        <Link to="/" className="v4-wordmark font-bold">GONEN MAATUK</Link>
         <nav aria-label="Footer navigation">
           <Link to="/">Home</Link><span aria-hidden="true"> · </span><Link to="/about">About</Link><span aria-hidden="true"> · </span><a href="#contact">Contact</a>
         </nav>

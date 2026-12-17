@@ -42,7 +42,7 @@ export default function Accordion({ title, children, defaultOpen = false }) {
       >
         <span className="flex min-w-0 flex-1 items-center gap-[var(--spacing-tight-x)]">
           <MountainFlagIcon className="size-7 shrink-0 text-secondary" />
-          <span className="min-w-0 flex-1 text-2xl font-medium leading-[1.44] tracking-[0.24px] text-primary">
+          <span className="min-w-0 flex-1 type-caption font-medium text-primary">
             {title}
           </span>
         </span>
@@ -65,7 +65,7 @@ export default function Accordion({ title, children, defaultOpen = false }) {
         }}
       >
         <div className="overflow-hidden">
-          <div className="text-2xl font-light leading-[1.6] text-secondary">{children}</div>
+          <div className="type-body text-secondary">{children}</div>
         </div>
       </div>
     </div>

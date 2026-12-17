@@ -9,12 +9,12 @@ const socialLinks = [
 export default function CaseStudyFooter() {
   return (
     <footer className="flex w-full flex-col items-start gap-[var(--spacing-stack)] px-[var(--spacing-element-x)] py-[var(--spacing-element-y)]">
-      <p className="text-display max-w-[960px] text-[128px] leading-none tracking-[-2.56px] text-ink max-lg:text-7xl max-md:text-5xl">
+      <p className="type-display max-w-[960px] text-ink">
         GONEN MAATUK@AI
       </p>
       <a
         href="mailto:hello@example.com"
-        className="rounded-[var(--radius-xl)] px-4 py-3 text-base font-semibold uppercase leading-none text-ink transition-opacity hover:opacity-70"
+        className="rounded-[var(--radius-xl)] px-4 py-3 type-caption font-semibold uppercase text-ink transition-opacity hover:opacity-70"
       >
         Copy Email
       </a>
@@ -25,7 +25,7 @@ export default function CaseStudyFooter() {
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className="rounded-[var(--radius-xl)] px-4 py-3 text-base font-semibold uppercase leading-none text-ink transition-opacity hover:opacity-70"
+            className="rounded-[var(--radius-xl)] px-4 py-3 type-caption font-semibold uppercase text-ink transition-opacity hover:opacity-70"
           >
             {link.label} ↗
           </a>

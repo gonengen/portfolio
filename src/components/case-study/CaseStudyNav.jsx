@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 function NavLink({ href, children, external = false }) {
   const className =
-    'rounded-[var(--radius-xl)] px-4 py-3 text-base font-semibold uppercase leading-none text-ink transition-opacity hover:opacity-70'
+    'rounded-[var(--radius-xl)] px-4 py-3 type-caption font-semibold uppercase text-ink transition-opacity hover:opacity-70'
 
   if (external) {
     return (
@@ -24,7 +24,7 @@ export default function CaseStudyNav() {
     <nav className="flex w-full items-start justify-between py-[var(--spacing-element-y)]">
       <Link
         to="/"
-        className="text-2xl font-semibold tracking-tight text-ink transition-opacity hover:opacity-70"
+        className="type-caption font-semibold text-ink transition-opacity hover:opacity-70"
       >
         Gonen
       </Link>

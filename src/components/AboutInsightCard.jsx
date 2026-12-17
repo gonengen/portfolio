@@ -6,9 +6,9 @@ export default function AboutInsightCard({ icon, iconAlt, lead, emphasis, classN
       <div className="size-32 shrink-0 overflow-hidden rounded-[var(--radius-lg)] bg-surface-primary">
         <img src={icon} alt={iconAlt} className="size-full object-cover" loading="lazy" />
       </div>
-      <p className="min-w-0 flex-1 text-2xl leading-[1.44] tracking-[0.24px]">
-        <span className="font-light text-secondary">{lead}</span>{' '}
-        <span className="font-medium text-primary">{emphasis}</span>
+      <p className="min-w-0 flex-1 type-body">
+        <span className="text-secondary">{lead}</span>{' '}
+        <em className="type-body-quote text-primary">{emphasis}</em>
       </p>
     </article>
   )

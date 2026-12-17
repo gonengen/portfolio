@@ -8,7 +8,7 @@ export default function DesignPrinciplesSection({ intro, principles = [], hideIn
   return (
     <section className="flex w-full flex-col gap-[var(--spacing-element-x)]">
       {(label || body) && (
-        <p className="mx-auto w-full max-w-[960px] text-2xl font-semibold leading-[1.44] tracking-[0.24px] text-primary">
+        <p className="mx-auto w-full max-w-[960px] type-body text-primary">
           {label && <span className="text-secondary">{label}</span>}
           {body ? ` ${body}` : ''}
         </p>
@@ -30,7 +30,7 @@ export default function DesignPrinciplesSection({ intro, principles = [], hideIn
                 />
               </div>
             )}
-            <h3 className="text-xl font-semibold leading-[1.44] tracking-[0.24px] text-primary md:text-2xl">
+            <h3 className="type-caption font-semibold text-primary">
               {principle.title}
             </h3>
           </article>

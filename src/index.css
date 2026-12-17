@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './typography.css';
 
 @theme inline {
   --color-surface: var(--theme-surface);
@@ -9,8 +10,6 @@
 }
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-display: 'Sora', system-ui, sans-serif;
 
   --color-surface-primary: #FCFBF8;
   --color-ink: var(--theme-content-main);
@@ -74,11 +73,7 @@
   }
 
   body {
-    @apply bg-surface text-primary font-sans antialiased;
-  }
-
-  h1 {
-    @apply text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] text-primary md:text-[64px];
+    @apply bg-surface text-primary antialiased;
   }
 
   ::selection {
@@ -87,20 +82,6 @@
 }
 
 @layer utilities {
-  .text-display {
-    font-family: var(--font-sans);
-    @apply font-extralight;
-  }
-
-  .text-display-oversized {
-    @apply text-[128px] leading-none tracking-[-2.56px] max-lg:text-7xl max-md:text-5xl;
-  }
-
-  .text-display-s {
-    font-family: var(--font-sans);
-    @apply text-[48px] font-extralight leading-[1.6] max-lg:text-4xl max-md:text-3xl;
-  }
-
   .page-transition {
     @apply min-h-screen w-full;
   }

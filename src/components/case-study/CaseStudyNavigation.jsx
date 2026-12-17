@@ -13,7 +13,7 @@ export default function CaseStudyNavigation({ currentId }) {
 
   return (
     <section className="mx-auto flex w-full max-w-[960px] flex-col gap-[var(--spacing-element-x)] border-t border-secondary/30 pt-[var(--spacing-stack)]">
-      <p className="text-2xl font-medium leading-[1.44] tracking-[0.24px] text-primary">
+      <p className="type-caption font-medium text-primary">
         More case studies
       </p>
       <div className="flex flex-col gap-[var(--spacing-element-y)]">
@@ -24,7 +24,7 @@ export default function CaseStudyNavigation({ currentId }) {
             className="group flex items-center justify-between gap-[var(--spacing-element-x)] rounded-[var(--radius-lg)] border border-secondary/25 bg-container px-[var(--spacing-element-x)] py-[var(--spacing-element-y)] transition-opacity hover:opacity-90"
           >
             <div className="min-w-0">
-              <p className="text-2xl font-medium leading-[1.44] tracking-[0.24px] text-primary">
+              <p className="type-caption font-medium text-primary">
                 <span className="text-secondary">{study.title}</span>
                 <span className="text-primary"> · {study.subtitle}</span>
               </p>

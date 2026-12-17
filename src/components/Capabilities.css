@@ -4,7 +4,6 @@
 
 .v4-section.v4-capabilities-section h2 {
   margin-bottom: clamp(18px, 2vw, 28px);
-  font-size: clamp(2rem, 3.8vw, 3.75rem);
 }
 
 .v4-fan-cards {
@@ -33,9 +32,6 @@
   max-width: 17ch;
   justify-self: center;
   margin-top: .5rem;
-  font-size: clamp(.875rem, 1.6vw, 1.05rem);
-  font-weight: 600;
-  line-height: 1.2;
 }
 
 .v4-fan-number {
@@ -43,8 +39,6 @@
   top: .55rem;
   right: .65rem;
   color: var(--v4-muted);
-  font-size: .625rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .v4-fan-icon {

@@ -110,11 +110,11 @@ export default function HexThemeToggle({ filled = false }) {
         '--hex-preview-surface': previewTheme.surface,
         '--hex-preview-content': previewTheme.content,
       }}
-      className={`hex-theme-toggle inline-flex min-w-[7ch] items-center justify-center rounded-[var(--radius-xl)] px-4 py-3 font-mono text-sm font-medium leading-none text-primary transition-[background-color,color] duration-200 ease-out motion-reduce:transition-none hover:bg-[var(--hex-preview-surface)] hover:text-[var(--hex-preview-content)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+      className={`hex-theme-toggle inline-flex min-w-[7ch] items-center justify-center rounded-[var(--radius-xl)] px-4 py-3 type-caption font-mono text-primary transition-[background-color,color] duration-200 ease-out motion-reduce:transition-none hover:bg-[var(--hex-preview-surface)] hover:text-[var(--hex-preview-content)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
         filled ? 'bg-container' : 'bg-transparent'
       }`.trim()}
     >
-      <span aria-hidden="true" className="tabular-nums tracking-tight">
+      <span aria-hidden="true" className="tabular-nums">
         {displayText}
         {showCursor ? '|' : ''}
       </span>

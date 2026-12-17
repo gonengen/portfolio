@@ -1,15 +1,10 @@
-function ImpactCard({ value, suffix = '%', label, detail, compact }) {
+function ImpactCard({ value, suffix = '%', label, detail }) {
   return (
-    <div className="flex shrink-0 flex-col items-start gap-[var(--spacing-inner)]">
-      <div className="flex items-end gap-[var(--spacing-inner)]">
-        <p className={compact ? 'text-display text-4xl leading-none text-primary md:text-5xl' : 'impact-value text-display text-[128px] leading-none tracking-[-2.56px] text-primary max-lg:text-7xl max-md:text-6xl'}>
-          {value}
-        </p>
-        {suffix && <p className="text-display-s text-primary">{suffix}</p>}
-      </div>
+    <div className="flex min-w-0 flex-col items-start gap-[var(--spacing-inner)]">
+      <p className="type-display text-primary">{value}{suffix}</p>
       <div>
-        <p className={compact ? 'text-base text-primary' : 'impact-caption text-2xl font-light leading-[1.6] text-secondary'}>{label}</p>
-        {detail && <p className="impact-detail text-primary">{detail}</p>}
+        <p className="impact-caption type-caption text-secondary">{label}</p>
+        {detail && <p className="type-caption text-primary">{detail}</p>}
       </div>
     </div>
   )
@@ -25,7 +20,6 @@ export default function ImpactSection({ metrics, compact = false }) {
           suffix={metric.suffix}
           label={metric.label}
           detail={metric.detail}
-          compact={compact}
         />
       ))}
     </section>

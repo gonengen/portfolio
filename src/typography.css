@@ -1,0 +1,102 @@
+@font-face {
+  font-family: 'Raleway Dots';
+  src: url('@assets/fonts/raleway-dots/raleway-dots-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('@assets/fonts/noto-serif/noto-serif-latin-300.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('@assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('@assets/fonts/noto-serif/noto-serif-latin-700-italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Funnel Display is loaded by the Antelope artwork, outside the UI system. */
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('@assets/fonts/funnel-display/funnel-display-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --type-display-size: 48px;
+    --type-h1-size: 32px;
+    --type-body-size: 18px;
+    --type-caption-size: 16px;
+  }
+
+  @media (width >= 768px) {
+    :root {
+      --type-display-size: 72px;
+      --type-h1-size: 40px;
+      --type-body-size: 22px;
+      --type-caption-size: 18px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    :root {
+      --type-display-size: 96px;
+      --type-h1-size: 48px;
+      --type-body-size: 24px;
+      --type-caption-size: 20px;
+    }
+  }
+
+  body,
+  .type-caption {
+    font: 400 var(--type-caption-size) / 1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1,
+  .type-h1 {
+    font: 400 var(--type-h1-size) / 1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .type-display {
+    font: 400 var(--type-display-size) / 1 'Raleway Dots', sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .type-body,
+  .type-body-quote {
+    font: 300 var(--type-body-size) / 1.6 'Noto Serif', Georgia, serif;
+  }
+
+  .type-body-quote {
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  :where(body, h1, .type-display, .type-h1, .type-body, .type-body-quote, .type-caption) {
+    letter-spacing: normal;
+    font-synthesis: none;
+  }
+
+  small,
+  :is(h1, .type-h1) strong {
+    font: inherit;
+  }
+}

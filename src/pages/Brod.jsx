@@ -11,7 +11,7 @@ function HighlightParagraph({ text }) {
   const { label, body } = parseHighlight(text)
 
   return (
-    <p className="text-2xl font-semibold leading-[1.44] tracking-[0.24px] text-primary">
+    <p className="type-body text-primary">
       <span className="text-secondary">{label}</span>
       {body ? ` ${body}` : ''}
     </p>
@@ -46,7 +46,7 @@ export default function Brod() {
 
         <section className="mx-auto flex w-full min-w-0 max-w-[960px] flex-col gap-[var(--spacing-element-x)]">
           <HighlightParagraph text={brodContent.takeaway} />
-          <div className="flex flex-col gap-1 text-2xl font-semibold leading-[1.44] tracking-[0.24px] text-primary">
+          <div className="flex flex-col gap-1 type-body text-primary">
             {brodContent.closing.map((line) => (
               <p key={line}>{line}</p>
             ))}

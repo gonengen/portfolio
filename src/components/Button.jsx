@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const baseClass =
-  'group inline-flex items-center gap-2 text-base font-semibold uppercase leading-none transition-all duration-300 ease-out motion-reduce:transition-none'
+  'group inline-flex items-center gap-2 type-caption font-semibold uppercase transition-all duration-300 ease-out motion-reduce:transition-none'
 
 function getSurfaceClass({ fill, outline, iconOnly, hasText }) {
   if (fill) {

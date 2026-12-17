@@ -14,14 +14,14 @@ export default function CampaignCard({
     >
       <div
         ref={textAreaRef}
-        className="flex w-full min-w-0 flex-col gap-[var(--spacing-element-y)] text-2xl font-medium leading-[1.44] tracking-[0.24px] text-secondary"
+        className="flex w-full min-w-0 flex-col gap-[var(--spacing-element-y)] type-caption text-secondary"
         style={textMinHeight ? { minHeight: `${textMinHeight}px` } : undefined}
       >
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-[var(--spacing-element-x)] gap-y-1">
           <p className="mb-0 shrink-0">{id}</p>
           <p className="mb-0 min-w-0">{strategy}</p>
         </div>
-        <p className="mb-0 w-full min-w-0">{description}</p>
+        <p className="mb-0 w-full min-w-0 type-body">{description}</p>
       </div>
 
       <div className="w-full min-w-0 overflow-hidden rounded-[21.6px] bg-surface">

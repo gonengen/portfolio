@@ -129,7 +129,7 @@ function StylePromptCaption() {
     <button
       type="button"
       onClick={handleCopy}
-      className="cursor-pointer text-left text-2xl font-light leading-[1.6] text-primary transition-opacity hover:opacity-70"
+      className="cursor-pointer text-left type-caption text-primary transition-opacity hover:opacity-70"
     >
       {copied ? 'Copied to clipboard' : 'Copy Style Prompt'}
     </button>

@@ -57,14 +57,14 @@ export default function Footer() {
       className="flex w-full flex-col gap-[var(--spacing-stack)] border-t border-secondary py-[var(--spacing-stack)]"
     >
       <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start">
-        <p className="text-display text-display-oversized flex-1 text-primary lg:hidden">
+        <p className="type-display flex-1 text-primary lg:hidden">
           GONEN MAATUK@AI
         </p>
 
         <button
           type="button"
           onClick={handleCopyEmail}
-          className="group hidden w-full max-w-[1040px] cursor-pointer text-left text-display text-display-oversized text-primary lg:block"
+          className="group hidden w-full max-w-[1040px] cursor-pointer text-left type-display text-primary lg:block"
           aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
         >
           <span className="grid min-h-[1em] [grid-template-areas:'stack']">

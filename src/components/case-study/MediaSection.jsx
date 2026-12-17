@@ -13,11 +13,8 @@ function formatTags(description, tags) {
   return description || ''
 }
 
-function MediaCaption({ text, className = 'mx-auto w-full max-w-[960px]', variant = 'default' }) {
-  const baseClass =
-    variant === 'robonote'
-      ? `${className} text-xl max-md:text-base font-light leading-[1.6] text-primary`
-      : `${className} text-2xl font-light leading-[1.6] text-primary`
+function MediaCaption({ text, className = 'mx-auto w-full max-w-[960px]' }) {
+  const baseClass = `${className} type-caption text-primary`
 
   if (!text || !text.includes(' × ')) {
     return <p className={baseClass}>{text}</p>
@@ -92,12 +89,12 @@ export default function MediaSection({
           <div className="relative mt-12 flex min-h-[5rem] items-end justify-between gap-8 max-md:mt-8">
             <div className="flex max-w-[960px] flex-col gap-3">
               {title && (
-                <h3 className="text-2xl font-medium leading-[1.44] tracking-[0.24px] text-[#e1e2e4] max-md:text-xl">
+                <h3 className="type-caption font-medium text-[#e1e2e4]">
                   {title}
                 </h3>
               )}
               {bodyText && (
-                <p className="text-2xl font-light leading-[1.6] text-secondary max-md:text-lg">
+                <p className="type-caption text-secondary">
                   {bodyText}
                 </p>
               )}
@@ -106,14 +103,14 @@ export default function MediaSection({
             {link ? (
               <Link
                 to={link}
-                className="absolute bottom-0 right-0 text-3xl leading-none text-[#e1e2e4] transition-opacity hover:opacity-80"
+                className="absolute bottom-0 right-0 type-caption text-[#e1e2e4] transition-opacity hover:opacity-80"
                 aria-label="View case study detail"
               >
                 ↗
               </Link>
             ) : (
               <span
-                className="absolute bottom-0 right-0 text-3xl leading-none text-[#e1e2e4]"
+                className="absolute bottom-0 right-0 type-caption text-[#e1e2e4]"
                 aria-hidden="true"
               >
                 ↗
@@ -187,7 +184,6 @@ export default function MediaSection({
         {caption && (
           <MediaCaption
             text={caption}
-            variant={captionVariant}
             className={captionVariant === 'robonote' ? 'w-full' : 'mx-auto w-full max-w-[960px]'}
           />
         )}

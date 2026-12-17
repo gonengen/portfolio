@@ -34,16 +34,12 @@
 
 .v4-wordmark {
   justify-self: start;
-  font-size: .8125rem;
-  font-weight: 750;
-  letter-spacing: .065em;
 }
 
 .v4-nav {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.8vw, 44px);
-  font-size: .875rem;
 }
 
 .v4-nav a,
@@ -193,15 +189,11 @@
   padding: var(--spacing-tight-x);
   border: 1px solid var(--v4-rule);
   background: var(--theme-container);
-  line-height: 1.55;
 }
 
 .v4-work-step-caption {
   margin-bottom: var(--spacing-inner);
   color: var(--v4-muted);
-  font-size: .8125rem;
-  font-weight: 600;
-  letter-spacing: .04em;
 }
 
 @media (min-width: 40rem) {
@@ -215,7 +207,6 @@
 .v4-text-link {
   display: inline-block;
   padding-block: 8px;
-  font-weight: 650;
   text-decoration: underline;
   text-decoration-color: var(--v4-rule);
   text-underline-offset: .26em;
@@ -239,7 +230,6 @@
   padding-block: 22px;
   border-top: 1px solid var(--v4-rule);
   color: var(--v4-muted);
-  font-size: .875rem;
 }
 
 @media (width < 64rem) {

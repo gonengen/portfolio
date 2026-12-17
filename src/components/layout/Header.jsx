@@ -6,11 +6,11 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link
           to="/"
-          className="font-display text-xl tracking-tight text-ink transition-opacity hover:opacity-70"
+          className="type-caption text-ink transition-opacity hover:opacity-70"
         >
           Gonen Maatuk
         </Link>
-        <nav className="flex items-center gap-8 text-sm text-muted">
+        <nav className="flex items-center gap-8 type-caption text-muted">
           <Link to="/" className="transition-colors hover:text-ink">
             Work
           </Link>

@@ -19,7 +19,6 @@ function renderSection(section, index, caseStudyId) {
           key={index}
           highlight={section.highlight}
           body={section.body}
-          compactMobileTypography={isRobonote}
         />
       )
     case 'media':
@@ -71,6 +70,7 @@ export default function CaseStudyPage({ data, caseStudyId }) {
           <>
             <HeroSection
               title={data.title}
+              projectName={caseStudyId === 'secure-stay'}
               context={data.context}
               heroImage={data.heroImage}
               heroImageAlt={data.heroImageAlt}

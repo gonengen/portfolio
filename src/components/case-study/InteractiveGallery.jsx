@@ -97,7 +97,7 @@ function GalleryPanel({
                   type="button"
                   role="tab"
                   onClick={() => onSelectIndex(index)}
-                  className={`relative shrink-0 px-3 py-2 text-sm font-medium leading-none transition-colors duration-300 md:text-base ${
+                  className={`relative shrink-0 px-3 py-2 type-caption font-medium transition-colors duration-300 ${
                     isActive ? 'text-white' : 'text-secondary hover:text-primary/70'
                   }`}
                   aria-selected={isActive}
@@ -343,7 +343,7 @@ export default function InteractiveGallery({ tabs = [], caption, hideTabs = true
       </div>
 
       {caption && (
-        <p className="mx-auto w-full max-w-[960px] text-2xl font-light leading-[1.6] text-primary">
+        <p className="mx-auto w-full max-w-[960px] type-caption text-primary">
           {caption}
         </p>
       )}

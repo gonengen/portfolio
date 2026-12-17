@@ -27,7 +27,7 @@ export function splitDotTitle(text) {
   }
 }
 
-export function CrossTitle({ text, className = '' }) {
+export function CrossTitle({ text, className = '', projectName = false }) {
   const { parts, hasSeparator } = splitCrossTitle(text)
 
   if (!hasSeparator) {
@@ -39,7 +39,7 @@ export function CrossTitle({ text, className = '' }) {
       {parts.map((part, index) => (
         <Fragment key={`${part}-${index}`}>
           {index > 0 && <span className="text-secondary"> × </span>}
-          <span className="text-primary">{part}</span>
+          <span className={index === 0 && projectName ? "type-display text-primary" : "text-primary"}>{part}</span>
         </Fragment>
       ))}
     </>
