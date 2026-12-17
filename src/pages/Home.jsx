@@ -1,57 +1,23 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Icon from '../components/Icon'
+import DottedArrow from '../components/DottedArrow'
+import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
-import CaseStudyTitleText from '../components/case-study/CaseStudyTitleText'
 import { EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
 import { EditorialProse } from '../components/case-study/EditorialTypography'
-import { useTheme } from '../context/ThemeContext'
 import { EMAIL, LINKEDIN } from '../data/contact'
 import { engineeringProjects, projects } from '../data/home'
-import darkModeIcon from '@assets/Icons/Property 1=partly_cloudy_night.svg'
-import brightModeIcon from '@assets/Icons/Property 1=clear_day.svg'
 import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
 
-function HomeNavigation() {
-  const { isDark, toggleTheme } = useTheme()
-
-  return (
-    <header className="v4-header">
-      <div className="v4-wrap v4-header-inner">
-        <Link to="/" className="v4-wordmark font-bold">GONEN MAATUK</Link>
-        <nav className="v4-nav" aria-label="Main navigation">
-          <Link to="/" aria-current="page">Home</Link>
-          <Link to="/about">About</Link>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button
-          className="v4-theme"
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Switch to bright mode' : 'Switch to dark mode'}
-        >
-          <Icon src={isDark ? brightModeIcon : darkModeIcon} />
-        </button>
-      </div>
-    </header>
-  )
-}
-
 function ProjectRow({ project }) {
-  const [previewOpen, setPreviewOpen] = useState(false)
-  const previewId = `${project.id}-preview`
   const content = (
     <>
       <span className="v4-project-copy">
         <EditorialProjectName as="span">{project.name}</EditorialProjectName>
-        <span className="type-caption"><CaseStudyTitleText title={project.headline} impact={project.impact} separateImpact /></span>
-        <span className="v4-category type-caption">{project.category}</span>
+        <span className="v4-project-description type-caption">{project.description}</span>
       </span>
-      <span id={previewId} className="v4-project-preview" aria-hidden="true">
-        {project.preview && <img src={project.preview} alt="" loading="lazy" decoding="async" />}
-      </span>
+      <DottedArrow className="v4-project-arrow" />
     </>
   )
 
@@ -60,15 +26,7 @@ function ProjectRow({ project }) {
       {project.to ? (
         <Link className="v4-project-row" to={project.to}>{content}</Link>
       ) : (
-        <button
-          className="v4-project-row"
-          type="button"
-          aria-expanded={previewOpen}
-          aria-controls={previewId}
-          onClick={() => setPreviewOpen((open) => !open)}
-        >
-          {content}
-        </button>
+        <div className="v4-project-row">{content}</div>
       )}
     </li>
   )
@@ -146,7 +104,7 @@ function HomeFooter() {
 export default function Home() {
   return (
     <div className="v4-home" data-shared-editorial="">
-      <HomeNavigation />
+      <Navbar />
       <div className="v4-wrap">
         <main>
           <HomeHero />

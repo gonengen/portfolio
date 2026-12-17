@@ -1,8 +1,4 @@
-.case-study-light {
-  color: var(--theme-content-main);
-}
-
-.page-transition:has(.case-study-light) {
+.page-transition:has(.case-study-editorial) {
   animation: none;
 }
 

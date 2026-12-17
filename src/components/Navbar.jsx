@@ -23,7 +23,7 @@ const navFrameClass = (isScrolled) =>
     isScrolled ? 'bg-container/60 backdrop-blur-md' : 'bg-container'
   }`
 
-export default function Navbar({ showThemeToggle = true } = {}) {
+export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const { isDark, toggleTheme } = useTheme()
@@ -65,7 +65,7 @@ export default function Navbar({ showThemeToggle = true } = {}) {
   return (
     <header id="site-nav" className="sticky top-0 z-50 w-full">
       <div className="mx-auto flex w-full max-w-[1440px] justify-center px-4 py-[var(--spacing-element-y)] md:px-8">
-        <nav className={pillClass}>
+        <nav className={pillClass} aria-label="Main navigation">
           <div className="hidden items-center gap-[var(--spacing-inner)] p-[var(--spacing-tight-x)] md:flex">
             <Button fill={!isScrolled} to="/" onClick={handleSamePageNavClick('/')}>
               Home
@@ -76,7 +76,7 @@ export default function Navbar({ showThemeToggle = true } = {}) {
             <Button fill={!isScrolled} onClick={handleContactClick}>
               Contact
             </Button>
-            {showThemeToggle && <HexThemeToggle filled={!isScrolled} />}
+            <HexThemeToggle filled={!isScrolled} />
           </div>
 
           <div className="flex items-center gap-[var(--spacing-inner)] p-2 md:hidden">
@@ -100,15 +100,13 @@ export default function Navbar({ showThemeToggle = true } = {}) {
               ariaLabel="Contact"
               leftIcon={<Icon src={contactIcon} />}
             />
-            {showThemeToggle && (
-              <Button
-                type="button"
-                iconOnly
-                onClick={toggleTheme}
-                ariaLabel={themeToggleAriaLabel}
-                leftIcon={<Icon src={themeToggleIcon} />}
-              />
-            )}
+            <Button
+              type="button"
+              iconOnly
+              onClick={toggleTheme}
+              ariaLabel={themeToggleAriaLabel}
+              leftIcon={<Icon src={themeToggleIcon} />}
+            />
           </div>
         </nav>
       </div>

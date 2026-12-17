@@ -58,8 +58,8 @@ export default function CaseStudyPage({ data, caseStudyId }) {
   const editorial = data.layout === 'editorial'
 
   return (
-    <div className={`min-h-screen w-full bg-surface${editorial ? ' case-study-light' : ''}`}>
-      <Navbar showThemeToggle={!editorial} />
+    <div className={`min-h-screen w-full bg-surface${editorial ? ' case-study-editorial' : ''}`}>
+      <Navbar />
       <article className="page-shell mx-auto flex w-full max-w-[1440px] flex-col gap-[var(--spacing-section)] px-[var(--spacing-page-x)] py-[var(--spacing-page-y)] max-lg:px-6 max-lg:py-6">
         {editorial ? (
           <>
