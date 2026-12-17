@@ -58,8 +58,8 @@ function renderMedia(asset, active) {
 function EditorialSection({ id, heading, caption, body = [], media, galleries, index, chapter, blocks }) {
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
-    <section className="flex flex-col gap-[var(--spacing-element-y)]">
-      <div className="editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
+    <section className="editorial-section flex flex-col gap-[var(--spacing-element-y)]">
+      <div className="editorial-section-header editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
         <h2 className="font-sans text-base font-medium">
           {chapter ? heading : (
             <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>

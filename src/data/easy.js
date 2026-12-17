@@ -23,7 +23,7 @@ const productGridVideo = (id, alt) => ({
   minimumVisibility: 0,
 })
 const chapter = (id, heading, body, galleries) => ({
-  id, heading, body, galleries, chapter: true, caption: id === "01" ? "Prologue" : id === "08" ? "Epilogue" : `Chapter 0${Number(id) - 1}`,
+  id, heading, body, galleries, chapter: true, caption: id === "01" ? "Prologue" : id === "06" ? "Epilogue" : `Chapter 0${Number(id) - 1}`,
 })
 
 export const easyData = {
@@ -55,8 +55,6 @@ export const easyData = {
     ]),
     chapter("02", "Making the promise more real", [
       "We believed paying for a coupon in Easy could make the offer more reliable. Customers would arrive with a confirmed purchase, businesses would have a clear commitment to honor it, and Easy would take responsibility for its part in the transaction.",
-    ]),
-    chapter("03", "The real problem was trust", [
       "I led design with Product, Customer Success, and Engineering. We worked through payment, verification, delivery, redemption, and support. For the first time, we could measure the digital purchase journey.",
     ], [
       { mode: 'grid', assets: [
@@ -66,18 +64,17 @@ export const easyData = {
         productGridVideo("easy-product-grid-04-social-proof-scarcity-png", "Offer popularity and availability"),
       ] },
     ]),
-    chapter("04", "Shorter isn't always better", [
+    chapter("03", "Shorter isn't always better", [
       "My first instinct was to shorten checkout. In sessions with 15 users, I saw that people needed time to understand what they were buying, what it included, how long it was valid, and what would happen after they paid.",
     ], [
       { mode: 'grid', assets: [
         image("easy-confidence-grid-01-direct-checkout-flow-png", "Direct-to-checkout flow", "9 / 11"),
         image("easy-confidence-grid-02-offer-details-flow-png", "Purchase flow with an offer details step", "9 / 11"),
       ] },
-    ]),
-    chapter("05", "Giving users clarity before purchase", [
-      "We added an offer details screen before checkout and made popularity, availability, and terms easier to find. That extra step gave customers the information they needed to decide whether the coupon was worth buying.",
-    ], [
       { mode: 'scroll', cardAspectRatio: 9 / 13,
+        introduction: [
+          "We added an offer details screen before checkout and made popularity, availability, and terms easier to find. That extra step gave customers the information they needed to decide whether the coupon was worth buying.",
+        ],
         assets: [
           image("easy-confidence-scroll-01-coupon-selection-png", "Coupon selection", "9 / 13"),
           video("easy-confidence-scroll-02-offer-details-motion", "Offer details scroll until the purchase button is enabled", "9 / 13"),
@@ -86,7 +83,7 @@ export const easyData = {
         ],
       },
     ]),
-    chapter("06", "When conversion isn't everything", [
+    chapter("04", "When conversion isn't everything", [
       "An unverified phone number could mean someone paid for a coupon they never got. In our comparison, verifying details after checkout reached 8% adoption. Verifying before payment reached 6%.",
     ], [
       { mode: 'grid', assets: [
@@ -105,11 +102,11 @@ export const easyData = {
         ],
       },
     ]),
-    chapter("07", "The other side of commerce", [
+    chapter("05", "The other side of commerce", [
       "A customer still had to redeem the coupon at a physical business. We considered QR codes and manual codes against our technical constraints and what staff could handle at the counter.",
       "We also needed to give customers a clear way to get help if something went wrong. Once they paid through Easy, coupon delivery, redemption, and support were all part of the experience we were responsible for.",
     ]),
-    chapter("08", "From discounts to real transactions", [
+    chapter("06", "From discounts to real transactions", [
       "In the first month, 6% of Easy’s active users bought a coupon and about 75% of purchased coupons were redeemed. We recorded 5,400 coupon claims in a quarter and onboarded 850 businesses.",
       "Moving purchases into Easy made the path from discovery to payment measurable. I left before we could study longer-term redemption, so the first-month figures are the extent of what I can report.",
     ]),
