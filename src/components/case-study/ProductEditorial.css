@@ -6,12 +6,12 @@
   font-display: swap;
 }
 
-[data-editorial-style='easy'] .editorial-name-row {
+[data-editorial-style='product'] .editorial-name-row {
   flex-wrap: wrap;
-  align-items: start;
+  align-items: end;
 }
 
-[data-editorial-style='easy'] .editorial-name-row h1 {
+[data-editorial-style='product'] .editorial-name-row h1 {
   font-family: 'Raleway Dots', var(--font-sans);
   line-height: 1.1;
 }
@@ -27,44 +27,52 @@
   flex: none;
 }
 
-[data-editorial-style='easy'] .editorial-narrative-metadata {
+[data-editorial-style='product'] .editorial-narrative-metadata {
   font-size: 1rem;
 }
 
-[data-editorial-style='easy'] .editorial-narrative-prose {
+[data-editorial-style='product'] .editorial-narrative-prose {
   max-width: min(65ch, 42rem);
 }
 
-[data-editorial-style='easy'] .impact-section {
+[data-editorial-style='product'] .impact-section {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--spacing-element-x);
   align-items: start;
 }
 
-[data-editorial-style='easy'] .impact-value {
+[data-editorial-style='product'] .impact-value {
   font-family: 'Raleway Dots', var(--font-sans);
   font-weight: 400;
   font-size: clamp(2.5rem, 9vw, 6rem);
   line-height: 1.1;
 }
 
-[data-editorial-style='easy'] .impact-caption {
+[data-editorial-style='product'] .impact-caption {
   color: var(--theme-content-main);
   font-size: 1.0625rem;
   font-weight: 400;
 }
 
-[data-editorial-style='easy'] .impact-detail {
+[data-editorial-style='product'] .impact-detail {
   font-size: 0.875rem;
 }
 
+@media (max-width: 39.999rem) {
+  [data-editorial-style='product'] .impact-section:has(> :nth-child(3)) {
+    grid-auto-flow: row;
+  }
+}
+
 @media (min-width: 64rem) {
-  [data-editorial-style='easy'] .editorial-narrative-prose {
+  [data-editorial-style='product'] .editorial-narrative-prose {
     font-size: 1.5rem;
+    max-width: 47rem;
   }
 
-  [data-editorial-style='easy'] :is(.editorial-header-meta, .editorial-chapter-caption, .impact-caption) {
+  [data-editorial-style='product'] :is(.editorial-header-meta, .editorial-chapter-caption, .impact-caption, figcaption) {
     font-size: 1.25rem;
   }
 }

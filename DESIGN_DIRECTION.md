@@ -71,3 +71,13 @@ Before approving a change, ask:
 3. Is the interaction purposeful?
 4. Does the copy sound like a thoughtful human explaining their work?
 5. Would removing this element make the experience better?
+
+## Product design case studies
+
+Use the shared editorial template with `layout: 'editorial'` and `editorialStyle: 'product'` for product design case studies. Easy and Robonote show this pattern in use. The template applies the header, typography and impact treatment from ProductEditorial.css.
+
+- Use a two-line headline with the project outcome on the second line. Both lines use the same type size and weight. Keep Raleway Dots for the project name. The header pairs the category and role with the shared Material Symbols face icon, aligned to the bottom of the name.
+- Place the hero first, followed by the verified metrics, the article and project details. Supply the metrics through `openingMetrics`. On desktop, values use 96px Raleway Dots and captions use 20px. The columns share the available space equally and adapt on narrow screens.
+- Use the existing editorial prose component. Desktop running text uses 24px with a maximum measure of 47rem. Media captions, chapter labels and header metadata use 20px on desktop. Project details use 16px. Compact layouts use the responsive sizes defined in the shared styles.
+- Use the prologue to establish the situation and the epilogue to explain the outcome and what the project taught you. Write in the first person and organize chapters around decisions. Use one or two coherent paragraphs per prose block and aim for three to four rendered lines per paragraph at standard desktop widths. Keep emphasis within the prose through wording. Omit standalone highlights, pull quotes, decorative statements, inline bold, and bullet lists. Put relevant prose between independent media blocks.
+- Reuse the gallery, comparison and video components. Preserve asset proportions, give media meaningful alt text and set `mediaCornerRadius: 16`. Cite only verified results and distinguish observed outcomes from causal claims.

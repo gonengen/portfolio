@@ -6,7 +6,8 @@ import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
-import './EasyEditorial.css'
+import faceIcon from '@assets/Icons/Property 1=face_5.svg'
+import './ProductEditorial.css'
 
 function EditorialMedia({ asset, wide = false, active = true }) {
   const [failed, setFailed] = useState(false)
@@ -163,6 +164,9 @@ function ProjectDetails({ metadata }) {
 }
 
 export default function EditorialCaseStudy({ data }) {
+  const productEditorial = data.editorialStyle === 'product'
+  const categoryBesideName = productEditorial || data.categoryBesideName
+
   return (
     <div
       className="flex flex-col gap-[var(--spacing-stack)]"
@@ -173,31 +177,31 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-          <p className={data.categoryBesideName
+          <p className={categoryBesideName
             ? 'max-w-[36ch] text-2xl font-normal leading-tight sm:text-3xl lg:text-4xl'
             : 'max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl'}
           >
-            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={data.separateImpact} />
+            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={productEditorial} />
           </p>
-          {!data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+          {!categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
           <h1
             className="text-display text-display-oversized text-primary"
-            style={data.categoryBesideName ? { fontWeight: 400 } : undefined}
+            style={categoryBesideName ? { fontWeight: 400 } : undefined}
           >
             {data.name}
           </h1>
-          {data.headerIcon ? (
+          {productEditorial ? (
             <div className="editorial-header-meta">
               <span>{data.category}</span>
-              <img src={data.headerIcon} width="24" height="24" alt="" />
+              <img src={faceIcon} width="24" height="24" alt="" />
               <span>{data.role}</span>
             </div>
-          ) : data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+          ) : categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
-          {data.description && (
+          {!productEditorial && data.description && (
             <div className="flex flex-wrap items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
               <p className="max-w-[60ch] text-lg">{data.description}</p>
               <p className="text-sm">{data.role}</p>

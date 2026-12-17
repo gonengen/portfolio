@@ -18,10 +18,10 @@ const video = (id, alt) => ({
   alt,
   aspectRatio: '8 / 5',
 })
-const prose = (paragraphs, heading) => ({ type: 'prose', paragraphs, heading })
-const highlight = (text) => ({ type: 'highlight', text })
+const prose = (paragraphs) => ({ type: 'prose', paragraphs })
 const chapter = (id, heading, blocks) => ({
-  id, heading, blocks, chapter: true, caption: `Chapter ${id}`,
+  id, heading, blocks, chapter: true,
+  caption: id === '01' ? 'Prologue' : id === '07' ? 'Epilogue' : `Chapter 0${Number(id) - 1}`,
 })
 
 export const robonoteData = {
@@ -29,21 +29,22 @@ export const robonoteData = {
   name: 'Robonote',
   ...caseStudyTitles.robonote,
   category: 'Enterprise SaaS',
-  categoryBesideName: true,
-  description: 'Turning complex conversation data into confident business decisions.',
+  editorialStyle: 'product',
   role: 'Product Design Lead',
+  openingMetrics: [
+    { value: '+22%', suffix: '', label: 'Dashboard-First Entry' },
+    { value: '−8%', suffix: '', label: 'Churn' },
+    { value: '−6%', suffix: '', label: 'Post-Demo Drop-Off' },
+  ],
   mediaCornerRadius: 16,
   hideGalleryScrollIndicators: true,
   hero: video('robonote-hero-desktop-motion', 'Robonote dashboard in motion'),
   sections: [
-    chapter("01", "Powerful technology, limited adoption", [
+    chapter("01", "Where the work started", [
       prose([
-        "Robonote analyzes business conversations and turns them into structured data. It helps organizations understand what happens across thousands of customer interactions, from sales objections and pricing concerns to compliance issues and customer sentiment.",
-        "The technology was powerful. The experience, however, assumed that users already knew what they were looking for.",
-        "Managers could explore detailed reports, apply filters, compare conversations and investigate individual events. But finding something worth investigating often required a significant amount of manual work.",
-        "The dashboard provided a broad overview, while the reports table was where much of the investigation happened.",
+        "Robonote analyzes business conversations so teams can see what keeps coming up with customers. A sales manager might use it to investigate pricing objections. Another team might be looking for compliance issues or changes in customer sentiment.",
+        "Most investigations began in the reports table. Managers could filter results and open individual conversations once they knew what to look for. I wanted to learn how they arrived at that first question.",
       ]),
-      highlight("The product was good at answering questions. But users had to know which questions to ask."),
       { type: 'gallery', mode: "wide", assets: [
           image("robonote-legacy-dashboard-wide", "Original dashboard"),
           image("robonote-legacy-table-wide", "Original reports table"),
@@ -51,67 +52,39 @@ export const robonoteData = {
           image("robonote-legacy-conversation-wide", "Original conversation detail"),
         ] },
       prose([
-        "The challenge wasn't a lack of data or analytical capabilities. It was the amount of effort required to turn that information into something actionable.",
-        "Working with the CEO, Customer Success, the CTO and the VP of R&D, I began exploring how the product could better support the decisions managers needed to make.",
-        "Rather than simply improving the existing screens, I wanted to reconsider where the experience began and how users moved from information to action.",
+        "After onboarding, customers arrived in a workspace full of events, tables and filters. Engagement fell sharply at that point. I worked with Customer Success to look at the product data and talk to customers about how they decided what needed their attention.",
+        "I also brought the problem to the CEO, CTO and VP of R&D. The conversations helped me understand what customers were trying to do and what we could change using the platform we already had.",
       ]),
     ]),
-    chapter("02", "Three questions, four discoveries", [
+    chapter("02", "What managers needed to know", [
       prose([
-        "I approached the research through three practical questions:",
+        "I asked managers how they spotted a problem and what they checked before acting. A number only meant something alongside past performance, another team’s results or a business target.",
+        "A CEO wanted a view across the business. A VP needed to compare departments, and a manager needed something to discuss with an agent. Each person also needed a way to reach the conversations behind the numbers.",
       ]),
-      { type: 'questions', items: [
-        "How do managers know when something requires their attention?",
-        "How do they compare information to determine whether an issue is meaningful?",
-        "What evidence do they need before they feel confident enough to act?",
-      ] },
-      prose([
-        "The conversations with stakeholders and Customer Success helped shape four important observations.",
-      ]),
-      prose([
-        "The product provided extensive analytical capabilities, but managers often needed to define a question before they could begin exploring the data.",
-      ], "Users needed a starting point"),
-      prose([
-        "A number on its own wasn't necessarily useful. Managers needed to understand how it compared with previous performance, other teams or relevant business goals.",
-      ], "Information needed context"),
-      prose([
-        "A CEO, a department manager and a team leader might all use the same underlying data, but they were responsible for very different decisions.",
-      ], "Different roles needed different perspectives"),
-      prose([
-        "Identifying a potential issue was only the beginning. Managers needed to understand the conversations behind the numbers before deciding what to do.",
-        "Together, these observations suggested a different direction for the product.",
-        "Instead of expecting managers to discover important information through manual investigation, the experience could help them recognize what deserved their attention.",
-      ], "Confidence required evidence"),
     ]),
-    chapter("03", "From search to discovery", [
+    chapter("03", "Changing the first screen", [
       prose([
-        "The original experience was largely search-driven. Users entered the reports table, defined what they wanted to investigate, applied filters and gradually narrowed down the information.",
-        "That approach was useful when someone already had a specific question. It was less helpful when the goal was simply to understand what was happening across the organization.",
-        "I wanted to introduce a discovery-driven experience, where meaningful information could become the starting point of an investigation.",
+        "I proposed making the dashboard the first screen after onboarding. The reports table would still be there when someone had a specific question, but the dashboard could help people who came in simply wanting to see how things were going.",
       ]),
       { type: 'gallery', mode: "grid", assets: [
           image("robonote-flow-before-wide", "Original search-driven user flow", "1440 / 2482"),
           image("robonote-flow-after-wide", "Redesigned discovery-driven user flow", "1440 / 2482"),
         ] },
       prose([
-        "The dashboard became the primary entry point for discovering relevant signals, understanding performance and identifying potential issues.",
-        "From there, users could move into the reports and conversations they needed to investigate further.",
-        "The existing analytical capabilities remained available. What changed was the path users took to reach them.",
+        "In the old flow, users defined a search before they could see which conversations mattered. In the new flow, someone could start with a trend or event on the dashboard and then open the relevant reports and conversations.",
+        "The comparison shows what changed at that point of entry. The first view asked people to narrow down the data. The second gave them something concrete to follow up on.",
       ]),
-      highlight("We didn't remove complexity from the product. We changed when people had to deal with it."),
       { type: 'comparison', assets: [
           image("robonote-comparison-slider-before-wide", "Original search-driven reports experience"),
           image("robonote-comparison-slider-after-wide", "Redesigned discovery-driven dashboard"),
         ] },
       prose([
-        "This was a shift in the product's role: from providing access to conversation data to actively supporting the process of making decisions.",
+        "That decision raised a practical question. If the dashboard was going to be the first screen, what should it show someone whose responsibilities were different from those of the person sitting next to them?",
       ]),
     ]),
-    chapter("04", "One system, three perspectives", [
+    chapter("04", "Three views of the same business", [
       prose([
-        "One of the biggest challenges was designing for people who shared the same underlying data but needed to make very different decisions.",
-        "A CEO might need to recognize an emerging organizational risk. A VP might need to understand which department or team was contributing to it. A team manager might need to identify a specific behavior that required coaching.",
-        "Giving everyone the same dashboard with different filters would not necessarily address those differences.",
+        "I considered a single dashboard with role filters. It would have been flexible, but users would still have had to choose the right view before they could get started. I designed three starting points around the decisions people were already responsible for.",
       ]),
       { type: 'gallery', mode: "trio", assets: [
           image("robonote-decision-level-ceo", "CEO decision level", "9 / 11"),
@@ -119,11 +92,7 @@ export const robonoteData = {
           image("robonote-decision-level-team-manager", "Team manager decision level", "9 / 11"),
         ] },
       prose([
-        "I designed three dedicated dashboard experiences around the decisions each role was responsible for.",
-        "The CEO experience focused on organizational health, strategic trends and emerging risks.",
-        "The VP experience focused on departmental performance, comparisons and prioritization.",
-        "The team manager experience focused on daily performance, agent behavior and opportunities for intervention.",
-        "The intention was not to create three unrelated products, but to give each role a relevant perspective on the same system.",
+        "The CEO view surfaced business health and risks. VPs could compare departments and targets. Team managers could see daily performance and find examples of agent behavior to discuss in a one-on-one.",
       ]),
       { type: 'gallery', mode: "wide", assets: [
           video("robonote-ceo-dashboard-wide", "CEO dashboard"),
@@ -131,24 +100,18 @@ export const robonoteData = {
           video("robonote-team-lead-dashboard-wide", "Team manager dashboard"),
         ] },
       prose([
-        "Although the information changed between roles, the dashboards shared a consistent structure.",
-        "Each section was designed to help answer a particular question: how we are performing, what is changing, who is leading or falling behind, what patterns are emerging and what requires attention.",
-        "This consistency was important because the product needed to remain recognizable across different levels of the organization.",
+        "I worked with the VP of R&D to give performance, trends and events a consistent place across the three views. We varied whose performance people saw, what they compared it with and how deep they could go.",
       ]),
       { type: 'gallery', mode: "stack", assets: [
           image("robonote-dashboard-structure-wide", "Annotated dashboard structure"),
         ] },
       prose([
-        "The result was a shared product language with different levels of decision-making depth.",
-        "Users could focus on the information relevant to their responsibilities without losing the ability to investigate the underlying data.",
+        "The shared structure made it possible to give each role a different starting point while keeping the reports and conversations available to everyone who needed to look closer.",
       ]),
     ]),
-    chapter("05", "From insight to evidence", [
+    chapter("05", "Following a pricing concern", [
       prose([
-        "A dashboard can help identify a problem, but identifying a problem is not the same as understanding it.",
-        "Imagine a sales manager noticing a rise in pricing concerns across customer conversations.",
-        "Is the increase concentrated among a few agents? Is it related to how pricing is communicated? Or is it a broader issue with the offer itself?",
-        "The manager needs more than a number to answer those questions.",
+        "A sales manager who sees more pricing objections needs to know whether they’re concentrated among a few agents and what customers are actually saying. A count alone can’t answer either question.",
       ]),
       { type: 'gallery', mode: "wide", assets: [
           image("robonote-evidence-dashboard-wide", "Pricing Concern signal in the dashboard"),
@@ -156,56 +119,34 @@ export const robonoteData = {
           image("robonote-evidence-conversation-wide", "Conversation and contextual evidence"),
         ] },
       prose([
-        "The dashboard helps the manager recognize a meaningful signal.",
-        "The reports table provides a way to investigate relevant conversations and compare the available information.",
-        "The conversation itself provides the context needed to understand what actually happened.",
-        "In this example, the manager can examine whether customers are genuinely struggling with the price or whether there is an opportunity to improve how agents handle pricing objections.",
-        "The system doesn't need to make that decision on the manager's behalf. It needs to provide enough relevant evidence for the manager to make it confidently.",
+        "From the Pricing Concern signal, the manager can open the relevant report rows and compare conversations. Opening one of those conversations gives them the context behind the event.",
+        "That detail matters when choosing a response. A customer questioning the price itself points to a different conversation with the team than a customer who misunderstood what the offer included.",
       ]),
-      highlight("The dashboard tells you where to look. The conversation helps you understand why."),
       { type: 'gallery', mode: "stack", assets: [
           video("robonote-evidence-drill-down-motion", "From the Pricing Concern signal to the report and conversation evidence"),
         ] },
       prose([
-        "The reports and conversation views were already valuable parts of Robonote.",
-        "The redesign connected them to a more useful starting point, allowing managers to move from discovering a signal to investigating its underlying evidence.",
-        "That connection was central to the experience.",
+        "The reports and conversation views already did much of this work. I focused on making them reachable from the moment someone noticed a change, with less manual searching in between.",
       ]),
     ]),
-    chapter("06", "Not everything needed replacing", [
+    chapter("06", "What I brought back", [
       prose([
-        "One of the more interesting lessons came from the first iteration of the new dashboard.",
-        "In the effort to move the experience toward decision support, we had moved away from the event-centric structure of the original product.",
-        "But events were already familiar to existing users. They were part of how people understood the information and navigated the system.",
-        "Removing that familiar entry point created an unnecessary disconnect between the old experience and the new one.",
-        "The refined iteration brought trending events back into the dashboard, this time within a more contextual and decision-oriented experience.",
+        "In the first version of the dashboard, I took out the familiar event categories. Stakeholders questioned how much of the established workflow we were asking customers to leave behind.",
+        "In usability testing, people found the new dashboard easier to understand, but they still looked for the events they recognized. Those categories helped them get their bearings and check what the dashboard was telling them.",
       ]),
       { type: 'gallery', mode: "grid", assets: [
           image("robonote-iteration-before-wide", "First dashboard iteration without the familiar event categories", "9 / 14"),
           image("robonote-iteration-after-wide", "Refined dashboard with trending events restored", "9 / 14"),
         ] },
       prose([
-        "The intention was to create a stronger connection between the previous product and the redesigned experience, making the transition more intuitive for existing users.",
-        "It was a reminder that a redesign doesn't need to replace everything to create meaningful change.",
+        "I brought the categories back in a Trending panel alongside the new measures. Existing customers could still use a familiar entry point to investigate a change while getting the overview the redesigned dashboard was meant to provide.",
       ]),
-      highlight("Familiar information doesn't have to lead the experience to remain valuable."),
     ]),
-    chapter("07", "Less searching, more understanding", [
+    chapter("07", "What changed after launch", [
       prose([
-        "The redesigned experience shifted the product toward a more guided and contextual way of exploring conversation data.",
-        "Instead of beginning with a large collection of reports, managers could start with information relevant to their responsibilities, identify meaningful signals and investigate the evidence behind them.",
+        "After launch, dashboard-first entry increased by 22%. Churn fell by 8%, and post-demo drop-off fell by 6%. Those figures describe what we saw after the redesign. They don't tell us how much any one design decision contributed.",
+        "I still think about how quickly I removed the old categories. The new dashboard gave people a clearer place to begin. Bringing back the categories gave them a way to check what they were seeing against something they already understood.",
       ]),
-      { type: 'metrics', metrics: [
-        { value: '+22%', suffix: '', label: 'Dashboard-first entry' },
-        { value: '−8%', suffix: '', label: 'Churn' },
-        { value: '−6%', suffix: '', label: 'Post-demo drop-off' },
-      ] },
-      prose([
-        "What I find particularly interesting about this project is that many of the product's most valuable capabilities already existed.",
-        "The challenge was connecting those capabilities in a way that better reflected how people recognize problems, investigate information and make decisions.",
-        "The project reinforced something I believe is especially important when designing complex products:",
-      ]),
-      highlight("Good design in complex systems isn't about hiding complexity. It's about helping people navigate it with purpose."),
     ]),
   ],
   metadata: [
