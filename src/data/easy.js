@@ -1,3 +1,4 @@
+import faceIcon from '@assets/Icons/Property 1=face_5.svg'
 import { caseStudyTitles } from './caseStudyTitles'
 
 const files = import.meta.glob('../../assets/easy-coupons/*', {
@@ -18,7 +19,7 @@ const video = (id, alt, aspectRatio) => ({
   minimumVisibility: id.startsWith('easy-hero-') ? 0 : 0.6,
 })
 const chapter = (id, heading, body, galleries) => ({
-  id, heading, body, galleries, chapter: true, caption: `Chapter ${id}`,
+  id, heading, body, galleries, chapter: true, caption: id === "01" ? "Prologue" : id === "06" ? "Epilogue" : `Chapter 0${Number(id) - 1}`,
 })
 const strong = (text) => ({ emphasis: 'strong', text })
 
@@ -28,17 +29,25 @@ export const easyData = {
   ...caseStudyTitles.easy,
   category: 'Consumer App',
   categoryBesideName: true,
-  description: 'Turning local discounts into a commerce experience people could actually trust.',
+  editorialStyle: 'easy',
+  headerIcon: faceIcon,
+  separateImpact: true,
+  mediaCornerRadius: 16,
+  openingMetrics: [
+    { value: '↑ 6', suffix: '%', label: 'Feature Adoption' },
+    { value: '5.4', suffix: 'K', label: 'Quarterly Claims' },
+    { value: '850', suffix: '', label: 'Onboarded Businesses' },
+  ],
   role: 'Product Design Lead',
   hero: video("easy-hero-desktop-motion", "Easy Coupons desktop hero animation", "8 / 5"),
   mobileHero: video("easy-hero-mobile-motion", "Easy Coupons mobile hero animation", "1 / 1"),
-  mediaCornerRadius: 16,
   sections: [
     chapter("01", "A discount nobody really trusted", [
       "Imagine walking into a restaurant, showing the owner a discount on your phone, and hoping they'll actually honor it.",
       "That was essentially how coupons worked at Easy.",
       "Users could discover discounts offered by local businesses, but the actual transaction happened offline. There was no purchase, no payment, and often no clear indication of who was responsible for honoring the offer.",
-      "Business owners started telling our Customer Success team that customers were rarely using their coupons. Since redemption happened offline, we had no reliable way of measuring how often those discounts were actually used.",
+      "Business owners started telling our Customer Success team that customers were rarely using their coupons.",
+      "Since redemption happened offline, we had no reliable way of measuring how often those discounts were actually used.",
       "And there was something inherently unconvincing about the experience. A business could offer a 30% discount, leave it there indefinitely, and seemingly forget about it.",
       "As a customer, would you really feel comfortable walking into that business and asking for your discount?",
       [strong("The feature offered a discount, but it didn't offer much confidence.")],
@@ -53,7 +62,8 @@ export const easyData = {
     ]),
     chapter("02", "Making the promise more real", [
       "Our hypothesis was that turning a discount into an actual purchase could change the relationship between the customer, the business, and Easy.",
-      "Instead of showing up with a screenshot and hoping for the best, customers would arrive with something they had already paid for. Businesses, in turn, would have a clearer commitment to honor what they had sold.",
+      "Instead of showing up with a screenshot and hoping for the best, customers would arrive with something they had already paid for.",
+      "Businesses, in turn, would have a clearer commitment to honor what they had sold.",
       "Easy would also become an active part of the transaction rather than simply the place where customers discovered the offer.",
       [strong("Commerce was the solution. Trust was the problem.")],
       "What initially looked like a coupon redesign quickly became something much bigger.",
@@ -74,21 +84,28 @@ export const easyData = {
       "We tested the experience with 15 users and discovered that getting people to checkout faster wasn't necessarily helping them make a decision.",
       "They wanted to understand what they were buying, what the offer included, how long it was valid for, and what would happen after they paid.",
       "The shorter flow was efficient, but it was asking users to make a commitment before they felt ready.",
-      "So instead of removing another step, we introduced one.",
-      "A dedicated offer details screen gave customers the information they needed before reaching checkout. We also made the offer's popularity, availability, and terms more visible throughout the experience.",
-      [strong("Sometimes the most effective way to reduce friction is to add a step.")],
-      "The distinction is between the effort required to complete an action and the uncertainty involved in deciding whether to take it.",
     ], [
       { mode: 'grid', assets: [
         image("easy-confidence-grid-01-direct-checkout-flow-png", "Direct-to-checkout flow", "9 / 11"),
         image("easy-confidence-grid-02-offer-details-flow-png", "Purchase flow with an offer details step", "9 / 11"),
       ] },
-      { mode: 'scroll', cardAspectRatio: 9 / 13, assets: [
+      { mode: 'scroll', cardAspectRatio: 9 / 13,
+        introduction: [
+          "So instead of removing another step, we introduced one.",
+          "A dedicated offer details screen gave customers the information they needed before reaching checkout.",
+          "We also made the offer's popularity, availability, and terms more visible throughout the experience.",
+        ],
+        assets: [
         image("easy-confidence-scroll-01-coupon-selection-png", "Coupon selection", "9 / 13"),
         video("easy-confidence-scroll-02-offer-details-motion", "Offer details scroll until the purchase button is enabled", "9 / 13"),
         image("easy-confidence-scroll-03-checkout-png", "Checkout screen", "9 / 13"),
         image("easy-confidence-scroll-04-purchase-confirmation-png", "Purchase confirmation", "9 / 13"),
-      ] },
+        ],
+        reflection: [
+          [strong("Sometimes the most effective way to reduce friction is to add a step.")],
+          "The distinction is between the effort required to complete an action and the uncertainty involved in deciding whether to take it.",
+        ],
+      },
     ]),
     chapter("04", "When conversion isn't everything", [
       "Introducing payments also meant introducing a responsibility we hadn't previously needed to think about in quite the same way: making sure customers could actually receive what they had purchased.",
@@ -98,23 +115,29 @@ export const easyData = {
       "The first allowed users to complete checkout before verifying their contact details. The second asked them to verify those details before paying.",
       "The first approach reached 8% adoption. The second reached 6%.",
       "If immediate conversion had been our only consideration, the decision would have been straightforward.",
-      "But we chose the second approach.",
-      "Verifying contact details before payment meant we could enter the transaction knowing where to deliver the coupon and how to communicate with the customer if something went wrong.",
-      "It also introduced a more reliable foundation for future customer communication and follow-up.",
-      [strong("We accepted more friction upfront in exchange for greater confidence in what happened next.")],
-      "It was a product decision, not simply a conversion optimization exercise.",
-      "And while we believed this approach would create a better long-term experience, that longer-term impact still needed to be validated.",
     ], [
       { mode: 'grid', assets: [
         image("easy-verification-grid-01-after-checkout-8-percent-png", "Verification after checkout, 8% adoption, not selected", "9 / 11"),
         image("easy-verification-grid-02-before-checkout-6-percent-png", "Verification before checkout, 6% adoption, selected", "9 / 11"),
       ] },
-      { mode: 'scroll', cardAspectRatio: 9 / 13, assets: [
+      { mode: 'scroll', cardAspectRatio: 9 / 13,
+        introduction: [
+          "But we chose the second approach.",
+          "Verifying contact details before payment meant we could enter the transaction knowing where to deliver the coupon and how to communicate with the customer if something went wrong.",
+          "It also introduced a more reliable foundation for future customer communication and follow-up.",
+        ],
+        assets: [
         image("easy-verification-scroll-01-coupon-selection-png", "Coupon selection before verification", "9 / 13"),
         image("easy-verification-scroll-02-offer-details-png", "Offer details before verification", "9 / 13"),
         video("easy-verification-scroll-03-contact-details-motion", "Entering contact details before checkout", "9 / 13"),
         video("easy-verification-scroll-04-otp-confirmation-motion", "Entering and confirming a verification code", "9 / 13"),
-      ] },
+        ],
+        reflection: [
+          [strong("We accepted more friction upfront in exchange for greater confidence in what happened next.")],
+          "It was a product decision, not simply a conversion optimization exercise.",
+          "And while we believed this approach would create a better long-term experience, that longer-term impact still needed to be validated.",
+        ],
+      },
     ]),
     chapter("05", "The other side of commerce", [
       "Of course, purchasing a coupon was only half the experience.",

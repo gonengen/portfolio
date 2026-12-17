@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { Fragment, useState, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
@@ -6,6 +6,7 @@ import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
+import './EasyEditorial.css'
 
 function EditorialMedia({ asset, wide = false, active = true }) {
   const [failed, setFailed] = useState(false)
@@ -63,7 +64,7 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
             <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
           )}
         </h2>
-        {caption && <p className="text-sm md:col-span-2 md:text-right">{caption}</p>}
+        {caption && <p className="editorial-chapter-caption text-sm md:col-span-2 md:text-right">{caption}</p>}
         {!chapter && !!body.length && (
           <div className={caption ? 'editorial-prose md:col-span-3' : 'editorial-prose md:col-span-2'}>
             {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -71,15 +72,18 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
         )}
       </div>
       {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : chapter && <EditorialProse paragraphs={body} />}
-      {groups.map(({ mode, assets, cardAspectRatio }, group) => (
-        <EditorialGallery
-          key={group}
-          mode={mode}
-          assets={assets}
-          cardAspectRatio={cardAspectRatio}
-          renderMedia={renderMedia}
-          label={`${heading} artwork ${group + 1}`}
-        />
+      {groups.map(({ mode, assets, cardAspectRatio, introduction, reflection }, group) => (
+        <Fragment key={group}>
+          {introduction && <EditorialProse paragraphs={introduction} />}
+          <EditorialGallery
+            mode={mode}
+            assets={assets}
+            cardAspectRatio={cardAspectRatio}
+            renderMedia={renderMedia}
+            label={`${heading} artwork ${group + 1}`}
+          />
+          {reflection && <EditorialProse paragraphs={reflection} />}
+        </Fragment>
       ))}
     </section>
   )
@@ -147,12 +151,24 @@ function ResponsiveHero({ desktop, mobile }) {
   return <EditorialMedia key={asset.id} asset={asset} wide />
 }
 
+function ProjectDetails({ metadata }) {
+  if (!metadata?.length) return null
+  return (
+    <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
+      {metadata.map(({ label, value }) => (
+        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+  )
+}
+
 export default function EditorialCaseStudy({ data }) {
   return (
     <div
       className="flex flex-col gap-[var(--spacing-stack)]"
       data-hide-gallery-scroll-indicators={data.hideGalleryScrollIndicators ? '' : undefined}
       data-rounded-media={data.mediaCornerRadius ? '' : undefined}
+      data-editorial-style={data.editorialStyle}
       style={data.mediaCornerRadius ? { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` } : undefined}
     >
       <header>
@@ -161,18 +177,24 @@ export default function EditorialCaseStudy({ data }) {
             ? 'max-w-[36ch] text-2xl font-normal leading-tight sm:text-3xl lg:text-4xl'
             : 'max-w-[36ch] text-xl font-normal leading-tight sm:text-2xl'}
           >
-            <CaseStudyTitleText title={data.title} impact={data.impact} />
+            <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={data.separateImpact} />
           </p>
           {!data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
-        <div className="editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
+        <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
           <h1
             className="text-display text-display-oversized text-primary"
             style={data.categoryBesideName ? { fontWeight: 400 } : undefined}
           >
             {data.name}
           </h1>
-          {data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
+          {data.headerIcon ? (
+            <div className="editorial-header-meta">
+              <span>{data.category}</span>
+              <img src={data.headerIcon} width="24" height="24" alt="" />
+              <span>{data.role}</span>
+            </div>
+          ) : data.categoryBesideName && <p className="shrink-0 text-right text-sm">{data.category}</p>}
         </div>
         <div className="editorial-divider pt-[var(--spacing-element-y)]">
           {data.description && (
@@ -186,18 +208,18 @@ export default function EditorialCaseStudy({ data }) {
             : <EditorialMedia asset={data.hero} wide />}
         </div>
       </header>
+      {data.openingMetrics && (
+        <>
+          <ImpactSection metrics={data.openingMetrics} />
+          <ProjectDetails metadata={data.metadata} />
+        </>
+      )}
       {data.narrative ? (
         <EditorialNarrative blocks={data.narrative} />
       ) : (
         data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
       )}
-      {!!data.metadata?.length && (
-        <dl className="editorial-divider editorial-narrative-metadata" aria-label="Project details">
-          {data.metadata.map(({ label, value }) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-      )}
+      {!data.openingMetrics && <ProjectDetails metadata={data.metadata} />}
     </div>
   )
 }

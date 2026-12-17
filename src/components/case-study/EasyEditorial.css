@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'Raleway Dots';
+  src: url('@assets/fonts/raleway-dots/raleway-dots-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-editorial-style='easy'] .editorial-name-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+[data-editorial-style='easy'] .editorial-name-row h1 {
+  font-family: 'Raleway Dots', var(--font-sans);
+  line-height: 1.1;
+}
+
+.editorial-header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-inner);
+  font-size: 0.875rem;
+}
+
+.editorial-header-meta img {
+  flex: none;
+}
+
+[data-editorial-style='easy'] .editorial-narrative-metadata {
+  font-size: 1rem;
+}
+
+[data-editorial-style='easy'] .editorial-narrative-prose {
+  max-width: min(65ch, 42rem);
+}
+
+@media (min-width: 64rem) {
+  [data-editorial-style='easy'] .editorial-narrative-prose {
+    font-size: 1.5rem;
+  }
+
+  [data-editorial-style='easy'] :is(.editorial-header-meta, .editorial-chapter-caption, .impact-caption) {
+    font-size: 1.25rem;
+  }
+}

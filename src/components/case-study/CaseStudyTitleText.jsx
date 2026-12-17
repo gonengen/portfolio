@@ -1,5 +1,7 @@
-export default function CaseStudyTitleText({ title, impact }) {
+export default function CaseStudyTitleText({ title, impact, separateImpact = false }) {
   if (!impact || !title.endsWith(impact)) return title
 
-  return <>{title.slice(0, -impact.length)}<strong>{impact}</strong></>
+  const headline = title.slice(0, -impact.length)
+  if (separateImpact) return <>{headline.replace(/\s+—\s*$/, '')}<br /><strong>{impact}</strong></>
+  return <>{headline}<strong>{impact}</strong></>
 }

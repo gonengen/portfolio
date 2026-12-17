@@ -7,7 +7,7 @@ function ImpactCard({ value, suffix = '%', label, compact }) {
         </p>
         {suffix && <p className="text-display-s text-primary">{suffix}</p>}
       </div>
-      <p className={compact ? 'text-base text-primary' : 'text-2xl font-light leading-[1.6] text-secondary'}>{label}</p>
+      <p className={compact ? 'text-base text-primary' : 'impact-caption text-2xl font-light leading-[1.6] text-secondary'}>{label}</p>
     </div>
   )
 }
