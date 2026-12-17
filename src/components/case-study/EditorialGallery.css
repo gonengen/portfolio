@@ -167,6 +167,22 @@
   }
 }
 
+[data-gallery-layout='wide'] .editorial-gallery-track--controlled {
+  --gallery-card: 90cqi;
+  grid-template-columns: repeat(var(--gallery-count), var(--gallery-card)) calc(10cqi - var(--gallery-gap));
+}
+
+@media (min-width: 48rem) {
+  [data-gallery-layout='trio'] .editorial-gallery-track--controlled {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-gallery-layout='trio'] .editorial-gallery-track--controlled::after {
+    display: none;
+  }
+}
+
 [data-hide-gallery-scroll-indicators] .editorial-gallery-viewport {
   scrollbar-width: none;
 }

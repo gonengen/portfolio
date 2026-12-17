@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
-export default function EditorialMotion({ asset }) {
+export default function EditorialMotion({ asset, active = true, priority = false }) {
   const frame = useRef(null)
   const layer = useRef(null)
   const [ready, setReady] = useState(false)
@@ -12,7 +12,7 @@ export default function EditorialMotion({ asset }) {
   const minimumVisibility = asset.minimumVisibility ?? 0
 
   useEffect(() => {
-    if (!src || failed) return
+    if (!src || failed || !active) return
 
     const target = frame.current
     const container = layer.current
@@ -133,14 +133,14 @@ export default function EditorialMotion({ asset }) {
         video.load()
       }
     }
-  }, [src, type, poster, asset.canonical, failed, minimumVisibility])
+  }, [src, type, poster, asset.canonical, failed, minimumVisibility, active])
 
-  const layerClass = `absolute inset-0 size-full object-contain ${ready && !failed ? 'visible' : 'invisible'}`
+  const layerClass = `absolute inset-0 size-full object-contain ${active && ready && !failed ? 'visible' : 'invisible'}`
 
   return (
     <div ref={frame} className="editorial-placeholder relative w-full" style={{ aspectRatio: asset.aspectRatio }} role="img" aria-label={alt}>
       {poster && !posterFailed && (
-        <img src={poster} alt="" loading="lazy" onError={() => setPosterFailed(true)} className="size-full object-contain" />
+        <img src={poster} alt="" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} onError={() => setPosterFailed(true)} className="size-full object-contain" />
       )}
       {type === 'video' ? (
         <video ref={layer} className={layerClass} muted loop playsInline preload="none" aria-hidden="true" />

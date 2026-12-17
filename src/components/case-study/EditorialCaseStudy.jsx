@@ -2,10 +2,12 @@ import { useState, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
 import EditorialGallery from './EditorialGallery'
 import EditorialMotion from './EditorialMotion'
+import EditorialComparison from './EditorialComparison'
+import ImpactSection from './ImpactSection'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 
-function EditorialMedia({ asset, wide = false }) {
+function EditorialMedia({ asset, wide = false, active = true }) {
   const [failed, setFailed] = useState(false)
   const ratio = asset?.aspectRatio ?? (wide ? '16 / 9' : '1 / 1')
   const CustomMedia = asset?.component
@@ -17,7 +19,7 @@ function EditorialMedia({ asset, wide = false }) {
   return (
     <figure data-media-id={asset.id}>
       {asset.type === 'lottie' || asset.type === 'video' ? (
-        <EditorialMotion asset={asset} />
+        <EditorialMotion key={active ? 'active' : 'inactive'} asset={asset} active={active} priority={wide} />
       ) : CustomMedia ? (
         <div style={{ aspectRatio: ratio }}><CustomMedia asset={asset} /></div>
       ) : asset.placeholder ? (
@@ -47,11 +49,11 @@ function EditorialMedia({ asset, wide = false }) {
   )
 }
 
-function renderMedia(asset) {
-  return <EditorialMedia asset={asset} />
+function renderMedia(asset, active) {
+  return <EditorialMedia asset={asset} active={active} />
 }
 
-function EditorialSection({ id, heading, caption, body = [], media, galleries, index, chapter }) {
+function EditorialSection({ id, heading, caption, body = [], media, galleries, index, chapter, blocks }) {
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section className="flex flex-col gap-[var(--spacing-element-y)]">
@@ -68,7 +70,7 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
           </div>
         )}
       </div>
-      {chapter && <EditorialProse paragraphs={body} />}
+      {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : chapter && <EditorialProse paragraphs={body} />}
       {groups.map(({ mode, assets, cardAspectRatio }, group) => (
         <EditorialGallery
           key={group}
@@ -83,16 +85,31 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
   )
 }
 
-function EditorialNarrative({ blocks }) {
+function EditorialNarrative({ blocks, label }) {
   return (
     <>
       <div className="editorial-narrative">
-        {blocks.map((block) => {
+        {blocks.map((block, index) => {
+          const key = block.id ?? index
           if (block.type === 'prose') {
-            return <EditorialProse key={block.id} heading={block.heading} paragraphs={block.paragraphs} />
+            return <EditorialProse key={key} heading={block.heading} headingLevel={label ? 'h3' : 'h2'} paragraphs={block.paragraphs} />
           }
           if (block.type === 'highlight') {
-            return <EditorialHighlight key={block.id} variant={block.variant} text={block.text} />
+            return <EditorialHighlight key={key} variant={block.variant} text={block.text} />
+          }
+          if (block.type === 'gallery') {
+            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} renderMedia={renderMedia} label={label} />
+          }
+          if (block.type === 'comparison') {
+            return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} />
+          }
+          if (block.type === 'questions') {
+            return <ul key={key} className="editorial-prose editorial-narrative-prose list-disc pl-5">
+              {block.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          }
+          if (block.type === 'metrics') {
+            return <ImpactSection key={key} metrics={block.metrics} compact />
           }
           if (block.type !== 'media') return null
 
@@ -131,15 +148,12 @@ function ResponsiveHero({ desktop, mobile }) {
 }
 
 export default function EditorialCaseStudy({ data }) {
-  const mediaCornerStyle = data.mediaCornerRadius == null
-    ? undefined
-    : { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` }
   return (
     <div
       className="flex flex-col gap-[var(--spacing-stack)]"
-      data-rounded-media={mediaCornerStyle ? '' : undefined}
       data-hide-gallery-scroll-indicators={data.hideGalleryScrollIndicators ? '' : undefined}
-      style={mediaCornerStyle}
+      data-rounded-media={data.mediaCornerRadius ? '' : undefined}
+      style={data.mediaCornerRadius ? { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` } : undefined}
     >
       <header>
         <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">

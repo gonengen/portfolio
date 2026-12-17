@@ -37,7 +37,7 @@ function nearestStop(stops, position) {
     Math.abs(stop - position) < Math.abs(stops[closest] - position) ? index : closest, 0)
 }
 
-function GalleryTrack({ assets, renderMedia, trackRef, controlled = false }) {
+function GalleryTrack({ assets, renderMedia, trackRef, controlled = false, active }) {
   return (
     <ul
       className={controlled ? 'editorial-gallery-track editorial-gallery-track--controlled' : 'editorial-gallery-track'}
@@ -45,12 +45,12 @@ function GalleryTrack({ assets, renderMedia, trackRef, controlled = false }) {
       ref={trackRef}
       role="list"
     >
-      {assets.map((asset, slot) => <li key={asset?.id ?? slot}>{renderMedia(asset)}</li>)}
+      {assets.map((asset, slot) => <li key={asset?.id ?? slot}>{renderMedia(asset, active == null || active === slot)}</li>)}
     </ul>
   )
 }
 
-function ControlledGallery({ assets, renderMedia, label }) {
+function ControlledGallery({ assets, renderMedia, label, layout }) {
   const viewport = useRef(null)
   const track = useRef(null)
   const goTo = useRef(null)
@@ -161,10 +161,11 @@ function ControlledGallery({ assets, renderMedia, label }) {
 
   const { stops, active } = navigation
   return (
-    <div className="editorial-gallery">
+    <div className="editorial-gallery" data-gallery-layout={layout}>
       <div id={viewportId} className="editorial-gallery-viewport editorial-gallery-viewport--controlled"
         ref={viewport} tabIndex={0} role="region" aria-label={label} onKeyDown={onKeyDown}>
-        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} controlled />
+        <GalleryTrack assets={assets} renderMedia={renderMedia} trackRef={track} controlled
+          active={layout === 'wide' ? active : undefined} />
       </div>
       {stops.length > 1 && (
         <div className="editorial-gallery-controls">
@@ -261,8 +262,8 @@ export default function EditorialGallery({ mode = 'grid', assets, renderMedia, l
   if (mode === 'scroll' && pinned) {
     return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} cardAspectRatio={cardAspectRatio} />
   }
-  if (mode === 'carousel' || mode === 'scroll') {
-    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} />
+  if (['carousel', 'scroll', 'wide', 'trio'].includes(mode)) {
+    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} layout={mode} />
   }
 
   return (

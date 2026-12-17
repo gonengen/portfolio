@@ -9,10 +9,10 @@ function EditorialInline({ content }) {
   })
 }
 
-export function EditorialProse({ heading, paragraphs }) {
+export function EditorialProse({ heading, paragraphs, headingLevel: Heading = 'h2' }) {
   return (
     <div className="editorial-prose editorial-narrative-prose">
-      {heading && <h2>{heading}</h2>}
+      {heading && <Heading>{heading}</Heading>}
       {paragraphs.map((paragraph, index) => (
         <p key={index}><EditorialInline content={paragraph} /></p>
       ))}
