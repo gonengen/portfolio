@@ -18,6 +18,11 @@ const video = (id, alt, aspectRatio) => ({
   aspectRatio,
   minimumVisibility: id.startsWith('easy-hero-') ? 0 : 0.6,
 })
+const productGridVideo = (id, alt) => ({
+  ...video(id, alt, '1 / 1'),
+  poster: url(`${id}.png`),
+  minimumVisibility: 0,
+})
 const chapter = (id, heading, body, galleries) => ({
   id, heading, body, galleries, chapter: true, caption: id === "01" ? "Prologue" : id === "08" ? "Epilogue" : `Chapter 0${Number(id) - 1}`,
 })
@@ -75,10 +80,10 @@ export const easyData = {
       "We weren't just redesigning a feature. We were introducing a new way for people to interact with Easy.",
     ], [
       { mode: 'grid', assets: [
-        image("easy-product-grid-01-coupon-selection-png", "Coupon selection", "1 / 1"),
-        image("easy-product-grid-02-offer-details-png", "Offer details and purchase terms", "1 / 1"),
-        image("easy-product-grid-03-purchase-confirmation-support-png", "Purchase confirmation and customer support", "1 / 1"),
-        image("easy-product-grid-04-social-proof-scarcity-png", "Offer popularity and availability", "1 / 1"),
+        productGridVideo("easy-product-grid-01-coupon-selection-png", "Coupon selection"),
+        productGridVideo("easy-product-grid-02-offer-details-png", "Offer details and purchase terms"),
+        productGridVideo("easy-product-grid-03-purchase-confirmation-support-png", "Purchase confirmation and customer support"),
+        productGridVideo("easy-product-grid-04-social-proof-scarcity-png", "Offer popularity and availability"),
       ] },
     ]),
     chapter("04", "Shorter isn't always better", [
