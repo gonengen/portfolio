@@ -54,54 +54,31 @@
 
 .v4-project-description { color: var(--v4-muted); }
 
-.v4-project-arrow {
-  display: block;
-  width: 32px;
-  height: 32px;
+.v4-project-cta {
   justify-self: end;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-6px, 6px);
-  transition: opacity 250ms ease-out, transform 250ms ease-out;
-}
-
-.v4-project-row:focus-visible .v4-project-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-@media (hover: hover) {
-  .v4-project-row:hover .v4-project-arrow {
-    opacity: 1;
-    transform: none;
-  }
+  white-space: nowrap;
 }
 
 @media (min-width: 48rem) {
   .v4-project-row {
-    grid-template-columns: minmax(0, 1fr) 8rem;
     gap: var(--spacing-element-x);
     min-height: calc(8rem + 2 * var(--spacing-element-y));
   }
-
-  .v4-project-arrow {
-    width: 64px;
-    height: 64px;
-  }
 }
 
-@media (hover: none), (pointer: coarse) {
-  .v4-project-arrow {
-    width: 32px;
-    height: 32px;
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  .v4-project-cta {
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  .v4-project-row:is(:hover, :focus-visible) .v4-project-cta {
     opacity: 1;
-    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v4-project-arrow {
-    transform: none;
+  .v4-project-cta {
     transition: none;
   }
 }

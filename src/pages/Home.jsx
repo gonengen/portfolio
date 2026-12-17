@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import DottedArrow from '../components/DottedArrow'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
 import { EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
@@ -10,14 +9,14 @@ import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
 
-function ProjectRow({ project }) {
+function ProjectRow({ project, cta }) {
   const content = (
     <>
       <span className="v4-project-copy">
         <EditorialProjectName as="span">{project.name}</EditorialProjectName>
         <span className="v4-project-description type-caption">{project.description}</span>
       </span>
-      <DottedArrow className="v4-project-arrow" />
+      {project.to && <span className="v4-project-cta type-caption">{cta} ↗</span>}
     </>
   )
 
@@ -32,12 +31,12 @@ function ProjectRow({ project }) {
   )
 }
 
-function ProjectSection({ id, title, caption, items }) {
+function ProjectSection({ id, title, caption, items, cta }) {
   return (
     <section id={id} className="v4-section editorial-section" aria-labelledby={`${id}-title`}>
       <EditorialSectionHeader headingId={`${id}-title`} heading={title} caption={caption} />
       <ul className="v4-projects" role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} />)}
+        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} />)}
       </ul>
     </section>
   )
@@ -108,8 +107,8 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Portfolio" items={projects} />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Portfolio" items={projects} cta="View case study" />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} cta="View project" />
           <HomeAbout />
           <WhatIDo />
         </main>

@@ -24,6 +24,7 @@ export const engineeringProjects = [
     id: 'design-system',
     name: 'Design System',
     description: 'A design system that lives where the product is built.',
+    to: 'https://gonen-design-system.vercel.app',
   },
   {
     id: 'animation-skill',
