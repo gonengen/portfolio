@@ -28,6 +28,8 @@ export default function EngineeringProject() {
   const project = engineeringProjects.find(({ to }) => to === `/projects/${id}`)
   if (!project) return <Navigate to="/" replace />
 
+  const githubClass = 'type-caption ml-auto text-right max-sm:max-w-[28%]'
+
   return (
     <PageShell>
       <article
@@ -38,14 +40,17 @@ export default function EngineeringProject() {
       >
         <header>
           <EditorialProjectHeader
-            headline={project.description}
+            headline={project.headline}
             headlineAs="h1"
             name={project.name}
             nameAs="p"
-            nameAside={project.repository && (
-              <a className="type-caption ml-auto text-right hover:underline max-sm:max-w-[28%]" href={project.repository}>
+            nameAside={project.repository ? (
+              <a className={`${githubClass} hover:underline`} href={project.repository}>Open in GitHub ↗</a>
+            ) : (
+              <span className={githubClass} aria-disabled="true">
                 Open in GitHub ↗
-              </a>
+                <span className="block text-secondary">Coming soon</span>
+              </span>
             )}
           />
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
@@ -59,7 +64,10 @@ export default function EngineeringProject() {
         </header>
         <section className="editorial-section flex flex-col" aria-labelledby="process-heading">
           <EditorialSectionHeader headingId="process-heading" heading="Behind the scenes" caption="The Process" />
-          <EditorialProse paragraphs={project.paragraphs} />
+          <div className="editorial-narrative-prose mx-auto">
+            <p className="type-caption mb-[var(--spacing-tight-x)]">Draft copy</p>
+            <EditorialProse paragraphs={project.paragraphs} />
+          </div>
         </section>
         <CommunityMetrics metrics={project.communityMetrics} />
       </article>

@@ -19,7 +19,7 @@
 }
 
 @media (width >= 1024px) {
-  .v4-hero-canvas { padding-block: 320px; }
+  .v4-hero-canvas { padding: 320px var(--spacing-inner); }
 }
 
 .v4-hero-canvas h1 {

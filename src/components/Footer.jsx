@@ -27,7 +27,7 @@ export default function Footer() {
 
   return (
     <footer id="footer" className="editorial-divider flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
-      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-element-y)]">
+      <div className="flex flex-col items-start justify-between gap-[var(--spacing-element-y)] lg:flex-row">
         <p className="type-display">Your move.</p>
         <div className="type-caption flex flex-wrap gap-x-6 gap-y-3">
           <button type="button" className="cursor-pointer text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
@@ -36,7 +36,7 @@ export default function Footer() {
           <a className="hover:underline" href={LINKEDIN}>LinkedIn ↗</a>
         </div>
       </div>
-      <nav className="type-caption flex flex-wrap gap-x-6 gap-y-3" aria-label="Social links">
+      <nav className="type-caption editorial-divider flex flex-wrap gap-x-6 gap-y-3 pt-[var(--spacing-element-y)]" aria-label="Social links">
         {socialLinks.map(({ label, href }) => <a key={label} className="hover:underline" href={href}>{label} ↗</a>)}
       </nav>
     </footer>
