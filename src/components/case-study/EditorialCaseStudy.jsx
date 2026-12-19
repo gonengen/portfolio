@@ -2,6 +2,7 @@ import { Fragment, useSyncExternalStore } from 'react'
 import CaseStudyTitleText from './CaseStudyTitleText'
 import { EditorialProjectHeader, EditorialSectionHeader } from './EditorialHeader'
 import EditorialGallery from './EditorialGallery'
+import EditorialScrollStack from './EditorialScrollStack'
 import EditorialMedia from './EditorialMedia'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
@@ -62,6 +63,9 @@ function EditorialNarrative({ blocks, label }) {
           }
           if (block.type === 'gallery') {
             return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} />
+          }
+          if (block.type === 'scroll-stack') {
+            return <EditorialScrollStack key={key} assets={block.assets} rotations={block.rotations} />
           }
           if (block.type === 'comparison') {
             return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} />

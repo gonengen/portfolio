@@ -42,7 +42,7 @@ export const robonoteData = {
         "Robonote analyzes business conversations so teams can see what keeps coming up with customers. A sales manager might use it to investigate pricing objections. Another team might be looking for compliance issues or changes in customer sentiment.",
         "Most investigations began in the reports table. Managers could filter results and open individual conversations once they knew what to look for. I wanted to learn how they arrived at that first question.",
       ]),
-      { type: 'gallery', mode: "wide", assets: [
+      { type: 'scroll-stack', rotations: [0, 2, -2, 1], assets: [
           image("robonote-legacy-dashboard-wide", "Original dashboard"),
           image("robonote-legacy-table-wide", "Original reports table"),
           image("robonote-legacy-filters-wide", "Original report filters"),
