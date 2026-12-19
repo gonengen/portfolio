@@ -8,11 +8,37 @@ const assets = Object.values(import.meta.glob('../../assets/home-v4/cursor-trail
 const pointerDistance = 80
 const activeLimit = 7
 const outgoingLimit = 3
-const entrance = 180
-const hold = 650
-const exit = 400
-const duration = entrance + hold + exit
-const fadeEasing = 'cubic-bezier(0.42, 0, 0.58, 1)'
+const entrance = 300
+const hold = 800
+const exit = 650
+const rotationDuration = 1000
+const stagger = 110
+const easing = 'cubic-bezier(0.65, 0, 0.35, 1)'
+
+function fadeKeyframes(fadeStart) {
+  const duration = fadeStart + exit
+  return [
+    { opacity: 0, easing },
+    { opacity: 1, offset: entrance / duration },
+    { opacity: 1, offset: fadeStart / duration, easing },
+    { opacity: 0 },
+  ]
+}
+
+function createTile() {
+  const anchor = document.createElement('div')
+  const fade = document.createElement('div')
+  const rotor = document.createElement('div')
+  anchor.className = 'v4-hero-trail-anchor'
+  fade.className = 'v4-hero-trail-fade'
+  rotor.className = 'v4-hero-trail-rotor'
+  const faces = [new Image(160, 160), new Image(160, 160)]
+  for (const image of faces) image.alt = ''
+  rotor.append(...faces)
+  fade.append(rotor)
+  anchor.append(fade)
+  return { anchor, fade, rotor, faces }
+}
 
 function shuffle(sources, previous) {
   const order = [...sources]
@@ -33,7 +59,7 @@ export default function HeroImageTrail() {
     const layer = layerRef.current
     const canvas = layer.parentElement
     const preference = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const pool = Array.from({ length: activeLimit + outgoingLimit }, () => new Image(160, 160))
+    const pool = Array.from({ length: activeLimit * 2 }, createTile)
     const active = []
     const outgoing = new Set()
     const samples = []
@@ -49,6 +75,7 @@ export default function HeroImageTrail() {
     let visible = false
     let enabled = false
     let disposed = false
+    let wave = false
 
     function resetPointer() {
       lastPosition = undefined
@@ -59,7 +86,7 @@ export default function HeroImageTrail() {
       entry.animation = animation
       animation.onfinish = () => {
         if (!outgoing.delete(entry)) active.splice(active.indexOf(entry), 1)
-        entry.image.remove()
+        entry.anchor.remove()
         animation.cancel()
         if (pending.length) schedule()
       }
@@ -70,33 +97,57 @@ export default function HeroImageTrail() {
       outgoing.add(oldest)
 
       // A natural exit already in flight can complete at its original pace.
-      if (oldest.animation.currentTime >= entrance + hold) return
-      const { opacity } = getComputedStyle(oldest.image)
+      if (oldest.rotation || oldest.animation.currentTime >= oldest.fadeStart) return
+      const { opacity } = getComputedStyle(oldest.fade)
       oldest.animation.onfinish = null
       oldest.animation.cancel()
-      observeFinish(oldest, oldest.image.animate([
+      observeFinish(oldest, oldest.fade.animate([
         { opacity },
         { opacity: 0 },
-      ], { duration: exit, easing: fadeEasing, fill: 'both' }))
+      ], { duration: exit, easing, fill: 'both' }))
     }
 
     function place(position) {
       if (!order.length) order = shuffle(sources, lastSource)
       lastSource = order.shift()
-      const image = pool.find((candidate) => !candidate.parentNode)
-      image.src = lastSource
-      image.alt = ''
-      image.style.left = `${position.x}px`
-      image.style.top = `${position.y}px`
-      layer.append(image)
-      const entry = { image }
+      const tile = pool.find(({ anchor }) => !anchor.parentNode)
+      const { anchor, fade, faces } = tile
+      for (const face of faces) face.src = lastSource
+      anchor.style.left = `${position.x}px`
+      anchor.style.top = `${position.y}px`
+      layer.append(anchor)
+      const entry = { ...tile, fadeStart: entrance + hold }
       active.push(entry)
-      observeFinish(entry, image.animate([
-        { opacity: 0, easing: fadeEasing },
-        { opacity: 1, offset: entrance / duration },
-        { opacity: 1, offset: (entrance + hold) / duration, easing: fadeEasing },
-        { opacity: 0 },
-      ], { duration, fill: 'both' }))
+      observeFinish(entry, fade.animate(fadeKeyframes(entry.fadeStart), {
+        duration: entry.fadeStart + exit,
+        fill: 'both',
+      }))
+    }
+
+    function startWave() {
+      if (wave || active.length !== activeLimit) return
+      // Let images already fading finish before they can be part of a wave.
+      if (active.some(({ animation, fadeStart }) => animation.currentTime >= fadeStart)) return
+      wave = true
+      active.forEach((entry, index) => {
+        const delay = index * stagger
+        const { animation, rotor } = entry
+        // Extend the hold while preserving the entrance's current progress.
+        entry.fadeStart = Math.max(entry.fadeStart, (animation.currentTime ?? 0) + delay + rotationDuration)
+        animation.effect.setKeyframes(fadeKeyframes(entry.fadeStart))
+        animation.effect.updateTiming({ duration: entry.fadeStart + exit })
+
+        const rotation = rotor.animate([
+          { transform: 'rotateY(0deg)' },
+          { transform: 'rotateY(360deg)' },
+        ], { delay, duration: rotationDuration, easing })
+        entry.rotation = rotation
+        rotation.onfinish = () => {
+          entry.rotation = undefined
+          rotation.cancel()
+          if (index === activeLimit - 1) wave = false
+        }
+      })
     }
 
     function renderFrame(now) {
@@ -133,10 +184,11 @@ export default function HeroImageTrail() {
 
       while (pending.length) {
         if (active.length === activeLimit) {
-          if (outgoing.size === outgoingLimit) break
+          if (outgoing.size >= (wave ? activeLimit : outgoingLimit)) break
           retireOldest()
         }
         place(pending.shift())
+        startWave()
       }
     }
 
@@ -165,12 +217,17 @@ export default function HeroImageTrail() {
       resetPointer()
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerleave', leave)
-      for (const { image, animation } of [...active.splice(0), ...outgoing]) {
+      for (const { anchor, animation, rotation } of [...active.splice(0), ...outgoing]) {
         animation.onfinish = null
         animation.cancel()
-        image.remove()
+        if (rotation) {
+          rotation.onfinish = null
+          rotation.cancel()
+        }
+        anchor.remove()
       }
       outgoing.clear()
+      wave = false
     }
 
     function update() {
