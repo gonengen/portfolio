@@ -11,23 +11,15 @@ import '../components/case-study/SharedEditorial.css'
 import './Home.css'
 
 function ProjectRow({ project, cta }) {
-  const content = (
-    <>
-      <EditorialProjectName as="span">{project.name}</EditorialProjectName>
-      <span className="v4-project-copy type-caption">
-        <span className="v4-project-description">{project.description}</span>
-        {project.to && <span className="v4-project-cta">{cta} ↗</span>}
-      </span>
-    </>
-  )
-
   return (
     <li id={project.id} className="v4-project editorial-divider">
-      {project.to ? (
-        <Link className="v4-project-row" to={project.to}>{content}</Link>
-      ) : (
-        <div className="v4-project-row">{content}</div>
-      )}
+      <Link className="v4-project-row" to={project.to} aria-label={`${project.name} — ${project.description}`}>
+        <EditorialProjectName as="span">{project.name}</EditorialProjectName>
+        <span className="v4-project-copy type-caption" aria-hidden="true">
+          <span className="v4-project-description">{project.description}</span>
+          <span className="v4-project-cta">{cta} ↗</span>
+        </span>
+      </Link>
     </li>
   )
 }
@@ -86,7 +78,7 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Portfolio" items={projects} cta="View case study" />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} cta="View case study" />
           <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} cta="View project" />
           <HomeAbout />
           <WhatIDo />

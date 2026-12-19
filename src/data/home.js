@@ -2,19 +2,19 @@ export const projects = [
   {
     id: 'robonote',
     name: 'Robonote',
-    description: 'Enterprise Analytics Platform',
+    description: 'Enterprise Analytics',
     to: '/case-study/robonote',
   },
   {
     id: 'easy',
     name: 'Easy',
-    description: 'E-Commerce App',
+    description: 'Consumer E-Commerce',
     to: '/case-study/easy',
   },
   {
     id: 'antelope',
     name: 'Antelope',
-    description: 'Branding for a SaaS Company',
+    description: 'Brand Identity',
     to: '/case-study/antelope',
   },
 ]

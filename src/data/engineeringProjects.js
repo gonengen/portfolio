@@ -9,7 +9,7 @@ export const engineeringProjects = [
   {
     id: 'design-system',
     name: 'G/ONE/N',
-    description: 'Open-Source Design System',
+    description: 'AI-Ready Design System',
     to: '/projects/gonen',
     headline: 'A design system that lives where the product is built.',
     gallery: galleryPlaceholders('gonen'),
