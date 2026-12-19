@@ -6,22 +6,23 @@ const assets = Object.values(import.meta.glob('../../assets/home-v4/cursor-trail
   query: '?url',
 }))
 const pointerDistance = 80
-const activeLimit = 7
+const placementMaxAge = 300
+const activeLimit = 9
 const outgoingLimit = 3
-const entrance = 300
+const entrance = 450
 const hold = 800
-const exit = 650
-const rotationDuration = 1000
-const stagger = 110
+const exit = 800
 const easing = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
-function fadeKeyframes(fadeStart) {
-  const duration = fadeStart + exit
+const fadeStart = entrance + hold
+const duration = fadeStart + exit
+
+function lifecycle(property, initial, resting, final) {
   return [
-    { opacity: 0, easing },
-    { opacity: 1, offset: entrance / duration },
-    { opacity: 1, offset: fadeStart / duration, easing },
-    { opacity: 0 },
+    { [property]: initial, easing },
+    { [property]: resting, offset: entrance / duration },
+    { [property]: resting, offset: fadeStart / duration, easing },
+    { [property]: final },
   ]
 }
 
@@ -59,7 +60,7 @@ export default function HeroImageTrail() {
     const layer = layerRef.current
     const canvas = layer.parentElement
     const preference = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const pool = Array.from({ length: activeLimit * 2 }, createTile)
+    const pool = Array.from({ length: activeLimit + outgoingLimit }, createTile)
     const active = []
     const outgoing = new Set()
     const samples = []
@@ -75,7 +76,7 @@ export default function HeroImageTrail() {
     let visible = false
     let enabled = false
     let disposed = false
-    let wave = false
+    let sequenceIndex = 0
 
     function resetPointer() {
       lastPosition = undefined
@@ -88,6 +89,7 @@ export default function HeroImageTrail() {
         if (!outgoing.delete(entry)) active.splice(active.indexOf(entry), 1)
         entry.anchor.remove()
         animation.cancel()
+        entry.rotation.cancel()
         if (pending.length) schedule()
       }
     }
@@ -97,14 +99,22 @@ export default function HeroImageTrail() {
       outgoing.add(oldest)
 
       // A natural exit already in flight can complete at its original pace.
-      if (oldest.rotation || oldest.animation.currentTime >= oldest.fadeStart) return
+      if (oldest.animation.currentTime >= fadeStart) return
       const { opacity } = getComputedStyle(oldest.fade)
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(oldest.rotor).transform)
+      const currentAngle = Math.min(oldest.angle, Math.max(0, Math.atan2(matrix.m31, matrix.m11) * 180 / Math.PI))
+      const timing = { duration: exit, easing, fill: 'both' }
+      oldest.rotation.cancel()
+      oldest.rotation = oldest.rotor.animate([
+        { transform: `rotateY(${currentAngle}deg)` },
+        { transform: `rotateY(-${oldest.angle}deg)` },
+      ], timing)
       oldest.animation.onfinish = null
       oldest.animation.cancel()
       observeFinish(oldest, oldest.fade.animate([
         { opacity },
         { opacity: 0 },
-      ], { duration: exit, easing, fill: 'both' }))
+      ], timing))
     }
 
     function place(position) {
@@ -116,38 +126,15 @@ export default function HeroImageTrail() {
       anchor.style.left = `${position.x}px`
       anchor.style.top = `${position.y}px`
       layer.append(anchor)
-      const entry = { ...tile, fadeStart: entrance + hold }
+      const angle = (sequenceIndex + 1) * 20
+      sequenceIndex = (sequenceIndex + 1) % activeLimit
+      const timing = { duration, fill: 'both' }
+      const rotation = tile.rotor.animate(lifecycle(
+        'transform', `rotateY(${angle}deg)`, 'rotateY(0deg)', `rotateY(-${angle}deg)`,
+      ), timing)
+      const entry = { ...tile, angle, rotation }
       active.push(entry)
-      observeFinish(entry, fade.animate(fadeKeyframes(entry.fadeStart), {
-        duration: entry.fadeStart + exit,
-        fill: 'both',
-      }))
-    }
-
-    function startWave() {
-      if (wave || active.length !== activeLimit) return
-      // Let images already fading finish before they can be part of a wave.
-      if (active.some(({ animation, fadeStart }) => animation.currentTime >= fadeStart)) return
-      wave = true
-      active.forEach((entry, index) => {
-        const delay = index * stagger
-        const { animation, rotor } = entry
-        // Extend the hold while preserving the entrance's current progress.
-        entry.fadeStart = Math.max(entry.fadeStart, (animation.currentTime ?? 0) + delay + rotationDuration)
-        animation.effect.setKeyframes(fadeKeyframes(entry.fadeStart))
-        animation.effect.updateTiming({ duration: entry.fadeStart + exit })
-
-        const rotation = rotor.animate([
-          { transform: 'rotateY(0deg)' },
-          { transform: 'rotateY(360deg)' },
-        ], { delay, duration: rotationDuration, easing })
-        entry.rotation = rotation
-        rotation.onfinish = () => {
-          entry.rotation = undefined
-          rotation.cancel()
-          if (index === activeLimit - 1) wave = false
-        }
-      })
+      observeFinish(entry, fade.animate(lifecycle('opacity', 0, 1, 0), timing))
     }
 
     function renderFrame(now) {
@@ -155,7 +142,7 @@ export default function HeroImageTrail() {
       let bounds
 
       // Expire placements that could no longer feel connected to cursor movement.
-      if (now - latestPlacement > entrance) pending.length = 0
+      if (now - latestPlacement > placementMaxAge) pending.length = 0
 
       for (const sample of samples.splice(0)) {
         if (!sample) {
@@ -184,11 +171,10 @@ export default function HeroImageTrail() {
 
       while (pending.length) {
         if (active.length === activeLimit) {
-          if (outgoing.size >= (wave ? activeLimit : outgoingLimit)) break
+          if (outgoing.size === outgoingLimit) break
           retireOldest()
         }
         place(pending.shift())
-        startWave()
       }
     }
 
@@ -227,7 +213,6 @@ export default function HeroImageTrail() {
         anchor.remove()
       }
       outgoing.clear()
-      wave = false
     }
 
     function update() {
