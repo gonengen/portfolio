@@ -2,6 +2,10 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import EditorialMedia from './EditorialMedia'
 import './EditorialScrollStack.css'
 
+const holdDistance = 20
+const entranceDistance = 75
+const stepDistance = holdDistance + entranceDistance
+
 const motionQuery = '(prefers-reduced-motion: no-preference)'
 
 function subscribeToMotion(callback) {
@@ -32,16 +36,18 @@ function AnimatedStack({ assets, rotations }) {
       const remainingTravel = section.offsetHeight - sticky.offsetHeight
       const stickyTop = parseFloat(getComputedStyle(sticky).top)
       const progress = Math.min(1, Math.max(0, (stickyTop - section.getBoundingClientRect().top) / remainingTravel)) * steps
+      let top = 0
 
       for (let index = 1; index < slides.length; index++) {
-        const fraction = Math.min(1, Math.max(0, progress - index + 1))
+        const withinStep = (progress - index + 1) * stepDistance
+        const fraction = Math.min(1, Math.max(0, (withinStep - holdDistance) / entranceDistance))
         const eased = fraction * fraction * (3 - 2 * fraction)
         const slide = slides[index]
-        slide.style.transform = `translateY(${(1 - eased) * 35}%) rotate(${rotations[index] * eased}deg)`
-        slide.style.opacity = Math.min(1, eased * 4)
+        const offset = 1 - eased
+        slide.style.transform = `translateY(calc((100% + var(--stack-clearance)) * ${offset})) rotate(${rotations[index] * eased}deg)`
+        if (fraction > 0) top = index
       }
 
-      const top = Math.ceil(progress)
       if (current !== top) {
         captions[current].removeAttribute('data-current')
         captions[top].setAttribute('data-current', '')
@@ -66,7 +72,7 @@ function AnimatedStack({ assets, rotations }) {
   }, [rotations])
 
   return (
-    <div className="editorial-scroll-stack" ref={track} style={{ '--stack-steps': assets.length - 1 }}>
+    <div className="editorial-scroll-stack" ref={track} style={{ '--stack-travel': `${(assets.length - 1) * stepDistance}svh` }}>
       <div className="editorial-scroll-stack-panel" ref={panel}>
         <div className="editorial-scroll-stack-stage">
           {assets.map((asset) => (
