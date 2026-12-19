@@ -87,3 +87,12 @@
 .v4-hero-trail img + img {
   transform: rotateY(180deg);
 }
+
+@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .v4-hero-canvas { touch-action: pan-y pinch-zoom; }
+}
+
+.v4-hero-trail-anchor[data-touch] {
+  width: 112px;
+  height: 112px;
+}

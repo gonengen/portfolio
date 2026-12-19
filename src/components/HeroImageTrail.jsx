@@ -6,6 +6,7 @@ const assets = Object.values(import.meta.glob('../../assets/home-v4/cursor-trail
   query: '?url',
 }))
 const pointerDistance = 80
+const touchDistance = 56
 const placementMaxAge = 300
 const activeLimit = 9
 const outgoingLimit = 3
@@ -59,7 +60,9 @@ export default function HeroImageTrail() {
   useEffect(() => {
     const layer = layerRef.current
     const canvas = layer.parentElement
-    const preference = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    const hover = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
+    const touch = matchMedia('(any-pointer: coarse)')
     const pool = Array.from({ length: activeLimit + outgoingLimit }, createTile)
     const active = []
     const outgoing = new Set()
@@ -77,6 +80,7 @@ export default function HeroImageTrail() {
     let enabled = false
     let disposed = false
     let sequenceIndex = 0
+    let touchPointer = null
 
     function resetPointer() {
       lastPosition = undefined
@@ -122,6 +126,7 @@ export default function HeroImageTrail() {
       lastSource = order.shift()
       const tile = pool.find(({ anchor }) => !anchor.parentNode)
       const { anchor, fade, faces } = tile
+      anchor.toggleAttribute('data-touch', position.isTouch)
       for (const face of faces) face.src = lastSource
       anchor.style.left = `${position.x}px`
       anchor.style.top = `${position.y}px`
@@ -149,22 +154,32 @@ export default function HeroImageTrail() {
           resetPointer()
           continue
         }
-        const { clientX: x, clientY: y } = sample
+        const { clientX: x, clientY: y, pointerType } = sample
+        const isTouch = pointerType === 'touch'
+        const spacing = isTouch ? touchDistance : pointerDistance
+        if (isTouch) {
+          bounds ??= canvas.getBoundingClientRect()
+          if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) {
+            resetPointer()
+            continue
+          }
+        }
         if (lastPosition) {
           const dx = x - lastPosition.x
           const dy = y - lastPosition.y
           const length = Math.hypot(dx, dy)
-          for (let step = pointerDistance - distance; step <= length; step += pointerDistance) {
+          for (let step = spacing - distance; step <= length; step += spacing) {
             bounds ??= canvas.getBoundingClientRect()
             latestPlacement = now
             pending.push({
               x: lastPosition.x + dx * step / length - bounds.left,
               y: lastPosition.y + dy * step / length - bounds.top,
+              isTouch,
             })
             // Under sustained overload, keep the newest contiguous run of positions.
             if (pending.length > activeLimit) pending.shift()
           }
-          distance = (distance + length) % pointerDistance
+          distance = (distance + length) % spacing
         }
         lastPosition = { x, y }
       }
@@ -182,25 +197,56 @@ export default function HeroImageTrail() {
       if (!frame) frame = requestAnimationFrame(renderFrame)
     }
 
+    function resetGesture() {
+      samples.length = 0
+      pending.length = 0
+      resetPointer()
+    }
+
+    function startTouch(event) {
+      if (event.pointerType !== 'touch') return
+      resetGesture()
+      touchPointer = event.isPrimary ? event.pointerId : null
+      if (touchPointer !== null) {
+        lastPosition = { x: event.clientX, y: event.clientY }
+      }
+    }
+
+    function finishTouch(event) {
+      if (event.pointerId !== touchPointer) return
+      touchPointer = null
+      resetGesture()
+    }
+
     function move(event) {
-      if (!sources.length || event.pointerType === 'touch') return
+      if (!sources.length) return
+      if (event.pointerType === 'touch' ? event.pointerId !== touchPointer : !hover.matches || touchPointer !== null) return
+
       const coalesced = event.getCoalescedEvents?.()
       if (coalesced?.length) samples.push(...coalesced)
       else samples.push(event)
       schedule()
     }
 
-    function leave() {
-      samples.push(null)
-      schedule()
+    function leave(event) {
+      if (event.pointerType === 'touch') {
+        finishTouch(event)
+        return
+      }
+      if (touchPointer === null) {
+        samples.push(null)
+        schedule()
+      }
     }
 
     function stop() {
       cancelAnimationFrame(frame)
       frame = 0
-      samples.length = 0
-      pending.length = 0
-      resetPointer()
+      touchPointer = null
+      resetGesture()
+      canvas.removeEventListener('pointerdown', startTouch)
+      window.removeEventListener('pointerup', finishTouch)
+      window.removeEventListener('pointercancel', finishTouch)
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerleave', leave)
       for (const { anchor, animation, rotation } of [...active.splice(0), ...outgoing]) {
@@ -216,7 +262,8 @@ export default function HeroImageTrail() {
     }
 
     function update() {
-      const next = visible && preference.matches && !document.hidden
+      const next = visible && !reducedMotion.matches && !document.hidden
+        && (hover.matches || touch.matches || navigator.maxTouchPoints > 0)
       if (next === enabled) return
       enabled = next
       if (!enabled) {
@@ -233,6 +280,9 @@ export default function HeroImageTrail() {
       })).then((results) => {
         if (!disposed) sources = results.flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
       })
+      canvas.addEventListener('pointerdown', startTouch, { passive: true })
+      window.addEventListener('pointerup', finishTouch, { passive: true })
+      window.addEventListener('pointercancel', finishTouch, { passive: true })
       canvas.addEventListener('pointermove', move, { passive: true })
       canvas.addEventListener('pointerleave', leave)
     }
@@ -242,13 +292,13 @@ export default function HeroImageTrail() {
       update()
     })
     observer.observe(canvas)
-    preference.addEventListener('change', update)
+    for (const query of [reducedMotion, hover, touch]) query.addEventListener('change', update)
     document.addEventListener('visibilitychange', update)
 
     return () => {
       disposed = true
       observer.disconnect()
-      preference.removeEventListener('change', update)
+      for (const query of [reducedMotion, hover, touch]) query.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', update)
       stop()
     }
