@@ -5,12 +5,12 @@ const assets = Object.values(import.meta.glob('../../assets/home-v4/cursor-trail
   import: 'default',
   query: '?url',
 }))
-const pointerDistance = 100
+const pointerDistance = 80
 const poolSize = 7
-const entrance = 200
-const hold = 1200
-const exit = 600
-const recycleExit = 150
+const entrance = 120
+const hold = 650
+const exit = 280
+const recycleExit = 90
 
 function shuffle(sources, previous) {
   const order = [...sources]
@@ -71,12 +71,12 @@ export default function HeroImageTrail() {
         if (oldest.recycling) return
         oldest.recycling = true
 
-        const { opacity, transform } = getComputedStyle(oldest.image)
+        const { opacity } = getComputedStyle(oldest.image)
         oldest.animation.onfinish = null
         oldest.animation.cancel()
         observeFinish(oldest, oldest.image.animate([
-          { opacity, transform },
-          { opacity: 0, transform: 'scale(.95)' },
+          { opacity },
+          { opacity: 0 },
         ], { duration: recycleExit, easing: 'ease-in-out' }))
         return
       }
@@ -93,23 +93,35 @@ export default function HeroImageTrail() {
       const entry = { image }
       active.push(entry)
       observeFinish(entry, image.animate([
-        { opacity: 0, transform: 'scale(.95)', easing: 'ease-out' },
-        { opacity: 1, transform: 'scale(1)', offset: entrance / duration },
-        { opacity: 1, transform: 'scale(1)', offset: (entrance + hold) / duration, easing: 'ease-in-out' },
-        { opacity: 0, transform: 'scale(.95)' },
+        { opacity: 0, easing: 'ease-out' },
+        { opacity: 1, offset: entrance / duration },
+        { opacity: 1, offset: (entrance + hold) / duration, easing: 'ease-in-out' },
+        { opacity: 0 },
       ], { duration }))
     }
 
     function move(event) {
       if (!sources.length || event.pointerType === 'touch') return
-      const position = { x: event.clientX, y: event.clientY }
-      if (lastPosition) distance += Math.hypot(position.x - lastPosition.x, position.y - lastPosition.y)
-      lastPosition = position
-      if (distance < pointerDistance) return
+      const coalesced = event.getCoalescedEvents?.()
+      const samples = coalesced?.length ? coalesced : [event]
+      let bounds
 
-      distance %= pointerDistance
-      const bounds = canvas.getBoundingClientRect()
-      place({ x: position.x - bounds.left, y: position.y - bounds.top })
+      for (const { clientX: x, clientY: y } of samples) {
+        if (lastPosition) {
+          const dx = x - lastPosition.x
+          const dy = y - lastPosition.y
+          const length = Math.hypot(dx, dy)
+          for (let step = pointerDistance - distance; step <= length; step += pointerDistance) {
+            bounds ??= canvas.getBoundingClientRect()
+            place({
+              x: lastPosition.x + dx * step / length - bounds.left,
+              y: lastPosition.y + dy * step / length - bounds.top,
+            })
+          }
+          distance = (distance + length) % pointerDistance
+        }
+        lastPosition = { x, y }
+      }
     }
 
     function stop() {

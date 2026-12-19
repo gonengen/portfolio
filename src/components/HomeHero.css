@@ -1,3 +1,6 @@
+/* Measure the page width without including a vertical scrollbar. */
+.v4-home { container-type: inline-size; }
+
 .v4-hero {
   display: grid;
   gap: var(--spacing-element-y);
@@ -5,13 +8,17 @@
 }
 
 .v4-hero-canvas {
+  --hero-inline-padding: var(--spacing-tight-x);
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
-  padding: clamp(112px, 20vw, 320px) var(--spacing-tight-x);
+  padding-block: clamp(112px, 20vw, 320px);
+  padding-inline: calc((100cqw - min(100cqw, 1440px)) / 2 + var(--v4-gutter) + var(--hero-inline-padding));
   border-radius: var(--radius-lg);
   background-color: var(--theme-surface);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--theme-content-main) 16%, transparent) .75px, transparent 1px);
@@ -19,7 +26,10 @@
 }
 
 @media (width >= 1024px) {
-  .v4-hero-canvas { padding: 320px var(--spacing-inner); }
+  .v4-hero-canvas {
+    --hero-inline-padding: var(--spacing-inner);
+    padding-block: 320px;
+  }
 }
 
 .v4-hero-canvas h1 {
