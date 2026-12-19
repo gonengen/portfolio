@@ -10,7 +10,7 @@ const placementMaxAge = 300
 const activeLimit = 9
 const outgoingLimit = 3
 const entrance = 450
-const hold = 800
+const hold = 100
 const exit = 800
 const easing = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
