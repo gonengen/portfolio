@@ -6,11 +6,13 @@ const assets = Object.values(import.meta.glob('../../assets/home-v4/cursor-trail
   query: '?url',
 }))
 const pointerDistance = 80
-const poolSize = 7
-const entrance = 120
+const activeLimit = 7
+const outgoingLimit = 3
+const entrance = 180
 const hold = 650
-const exit = 280
-const recycleExit = 90
+const exit = 400
+const duration = entrance + hold + exit
+const fadeEasing = 'cubic-bezier(0.42, 0, 0.58, 1)'
 
 function shuffle(sources, previous) {
   const order = [...sources]
@@ -31,56 +33,54 @@ export default function HeroImageTrail() {
     const layer = layerRef.current
     const canvas = layer.parentElement
     const preference = matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const pool = Array.from({ length: poolSize }, () => new Image(160, 160))
+    const pool = Array.from({ length: activeLimit + outgoingLimit }, () => new Image(160, 160))
     const active = []
+    const outgoing = new Set()
+    const samples = []
+    const pending = []
+    let frame = 0
+    let latestPlacement = -Infinity
     let preload
     let sources = []
     let order = []
     let lastSource
     let lastPosition
     let distance = 0
-    let pending
     let visible = false
     let enabled = false
     let disposed = false
 
     function resetPointer() {
       lastPosition = undefined
-      pending = undefined
       distance = 0
     }
 
     function observeFinish(entry, animation) {
       entry.animation = animation
       animation.onfinish = () => {
-        active.splice(active.indexOf(entry), 1)
+        if (!outgoing.delete(entry)) active.splice(active.indexOf(entry), 1)
         entry.image.remove()
         animation.cancel()
-        if (enabled && pending) {
-          const position = pending
-          pending = undefined
-          place(position)
-        }
+        if (pending.length) schedule()
       }
     }
 
+    function retireOldest() {
+      const oldest = active.shift()
+      outgoing.add(oldest)
+
+      // A natural exit already in flight can complete at its original pace.
+      if (oldest.animation.currentTime >= entrance + hold) return
+      const { opacity } = getComputedStyle(oldest.image)
+      oldest.animation.onfinish = null
+      oldest.animation.cancel()
+      observeFinish(oldest, oldest.image.animate([
+        { opacity },
+        { opacity: 0 },
+      ], { duration: exit, easing: fadeEasing, fill: 'both' }))
+    }
+
     function place(position) {
-      if (active.length === poolSize) {
-        pending = position
-        const oldest = active[0]
-        if (oldest.recycling) return
-        oldest.recycling = true
-
-        const { opacity } = getComputedStyle(oldest.image)
-        oldest.animation.onfinish = null
-        oldest.animation.cancel()
-        observeFinish(oldest, oldest.image.animate([
-          { opacity },
-          { opacity: 0 },
-        ], { duration: recycleExit, easing: 'ease-in-out' }))
-        return
-      }
-
       if (!order.length) order = shuffle(sources, lastSource)
       lastSource = order.shift()
       const image = pool.find((candidate) => !candidate.parentNode)
@@ -89,50 +89,88 @@ export default function HeroImageTrail() {
       image.style.left = `${position.x}px`
       image.style.top = `${position.y}px`
       layer.append(image)
-      const duration = entrance + hold + exit
       const entry = { image }
       active.push(entry)
       observeFinish(entry, image.animate([
-        { opacity: 0, easing: 'ease-out' },
+        { opacity: 0, easing: fadeEasing },
         { opacity: 1, offset: entrance / duration },
-        { opacity: 1, offset: (entrance + hold) / duration, easing: 'ease-in-out' },
+        { opacity: 1, offset: (entrance + hold) / duration, easing: fadeEasing },
         { opacity: 0 },
-      ], { duration }))
+      ], { duration, fill: 'both' }))
     }
 
-    function move(event) {
-      if (!sources.length || event.pointerType === 'touch') return
-      const coalesced = event.getCoalescedEvents?.()
-      const samples = coalesced?.length ? coalesced : [event]
+    function renderFrame(now) {
+      frame = 0
       let bounds
 
-      for (const { clientX: x, clientY: y } of samples) {
+      // Expire placements that could no longer feel connected to cursor movement.
+      if (now - latestPlacement > entrance) pending.length = 0
+
+      for (const sample of samples.splice(0)) {
+        if (!sample) {
+          resetPointer()
+          continue
+        }
+        const { clientX: x, clientY: y } = sample
         if (lastPosition) {
           const dx = x - lastPosition.x
           const dy = y - lastPosition.y
           const length = Math.hypot(dx, dy)
           for (let step = pointerDistance - distance; step <= length; step += pointerDistance) {
             bounds ??= canvas.getBoundingClientRect()
-            place({
+            latestPlacement = now
+            pending.push({
               x: lastPosition.x + dx * step / length - bounds.left,
               y: lastPosition.y + dy * step / length - bounds.top,
             })
+            // Under sustained overload, keep the newest contiguous run of positions.
+            if (pending.length > activeLimit) pending.shift()
           }
           distance = (distance + length) % pointerDistance
         }
         lastPosition = { x, y }
       }
+
+      while (pending.length) {
+        if (active.length === activeLimit) {
+          if (outgoing.size === outgoingLimit) break
+          retireOldest()
+        }
+        place(pending.shift())
+      }
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(renderFrame)
+    }
+
+    function move(event) {
+      if (!sources.length || event.pointerType === 'touch') return
+      const coalesced = event.getCoalescedEvents?.()
+      if (coalesced?.length) samples.push(...coalesced)
+      else samples.push(event)
+      schedule()
+    }
+
+    function leave() {
+      samples.push(null)
+      schedule()
     }
 
     function stop() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      samples.length = 0
+      pending.length = 0
       resetPointer()
       canvas.removeEventListener('pointermove', move)
-      canvas.removeEventListener('pointerleave', resetPointer)
-      for (const { image, animation } of active.splice(0)) {
+      canvas.removeEventListener('pointerleave', leave)
+      for (const { image, animation } of [...active.splice(0), ...outgoing]) {
         animation.onfinish = null
         animation.cancel()
         image.remove()
       }
+      outgoing.clear()
     }
 
     function update() {
@@ -154,7 +192,7 @@ export default function HeroImageTrail() {
         if (!disposed) sources = results.flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
       })
       canvas.addEventListener('pointermove', move, { passive: true })
-      canvas.addEventListener('pointerleave', resetPointer)
+      canvas.addEventListener('pointerleave', leave)
     }
 
     const observer = new IntersectionObserver(([entry]) => {
