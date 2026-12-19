@@ -19,3 +19,7 @@ export function EditorialProse({ heading, paragraphs, headingLevel: Heading = 'h
     </div>
   )
 }
+
+export function EditorialHighlight({ children }) {
+  return <p className="editorial-narrative-prose type-body-quote">{children}</p>
+}

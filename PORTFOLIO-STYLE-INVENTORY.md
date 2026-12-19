@@ -47,3 +47,11 @@ The UI fonts live in [assets/fonts](assets/fonts) with their OFL licenses. Noto 
 | Radius | Shared `--radius-lg` is 16 px and `--radius-xl` is 32 px. Antelope artwork has square corners. Homepage media and capability cards use a local 6 px radius | Same values |
 
 The homepage’s media backdrops and the legacy gallery’s modal colors are component-local values. Antelope’s brand palette exists in the artwork and is not a portfolio UI palette.
+
+## Editorial conventions for case studies
+
+Product design case studies may pair a descriptive chapter title with a literary label in the shared two-sided chapter header. Choose labels that reflect the project’s actual progression. Keep initial assumptions, research findings, competing objectives, and unresolved questions visible in the narrative. Distinguish reported feedback from measured outcomes.
+
+Use the shared `EditorialHighlight` and Body Quote style at the editorial reading width for standalone insights, consequential decisions, trade-offs, and outcomes. Give each highlight a distinct purpose. Use the shared spacing tokens and generally keep prose blocks to one or two paragraphs.
+
+Branding case studies lead with the work. Keep descriptive section titles and the conventional Prologue, numbered chapters, and Epilogue labels. Use brief supporting copy. Editorial highlights are optional.

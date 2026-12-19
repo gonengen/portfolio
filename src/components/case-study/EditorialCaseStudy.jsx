@@ -5,7 +5,7 @@ import EditorialGallery from './EditorialGallery'
 import EditorialMedia from './EditorialMedia'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
-import { EditorialProse } from './EditorialTypography'
+import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
 import './SharedEditorial.css'
@@ -57,8 +57,11 @@ function EditorialNarrative({ blocks, label }) {
           if (block.type === 'prose') {
             return <EditorialProse key={key} heading={block.heading} headingLevel={label ? 'h3' : 'h2'} paragraphs={block.paragraphs} />
           }
+          if (block.type === 'highlight') {
+            return <EditorialHighlight key={key}>{block.text}</EditorialHighlight>
+          }
           if (block.type === 'gallery') {
-            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} renderMedia={renderMedia} label={label} />
+            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} />
           }
           if (block.type === 'comparison') {
             return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} />
