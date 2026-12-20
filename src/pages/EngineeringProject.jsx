@@ -1,5 +1,6 @@
 import { Navigate, useParams } from 'react-router-dom'
 import PageShell from '../components/PageShell'
+import designSystemHero from '@assets/gonen/design-system-hero.webp'
 import EditorialSectionHeading from '../components/EditorialSectionHeading'
 import EditorialGallery from '../components/case-study/EditorialGallery'
 import { EditorialProjectHeader, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
@@ -62,6 +63,16 @@ export default function EngineeringProject() {
             )}
           />
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
+            {project.id === 'design-system' && (
+              <img
+                className="mb-[var(--spacing-element-y)] block h-auto w-full rounded-[var(--radius-lg)]"
+                src={designSystemHero}
+                alt="g{one}n design system artwork"
+                width={3584}
+                height={2240}
+                fetchPriority="high"
+              />
+            )}
             <EditorialGallery
               mode="carousel"
               assets={project.gallery}

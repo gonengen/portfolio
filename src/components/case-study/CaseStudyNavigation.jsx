@@ -10,6 +10,7 @@ export default function CaseStudyNavigation({ currentId }) {
         caption="The Anthology"
         items={projects.filter((project) => project.id !== currentId)}
         cta="Case study"
+        useHeadline
       />
     </div>
   )

@@ -5,7 +5,7 @@ import { EditorialProjectName } from './case-study/EditorialHeader'
 import EditorialSectionHeading from './EditorialSectionHeading'
 import './ProjectSection.css'
 
-function ProjectRow({ project, cta, nextColor }) {
+function ProjectRow({ project, cta, nextColor, useHeadline }) {
   return (
     <li id={project.id} className="v4-project editorial-divider">
       <Link
@@ -23,7 +23,11 @@ function ProjectRow({ project, cta, nextColor }) {
           if (event.currentTarget.matches(':focus-visible')) nextColor(event.currentTarget)
         }}
       >
-        <EditorialProjectName as="span">{project.name}</EditorialProjectName>
+        {useHeadline ? (
+          <span className="editorial-project-name type-h1 text-primary">{project.name}</span>
+        ) : (
+          <EditorialProjectName as="span">{project.name}</EditorialProjectName>
+        )}
         <span className="v4-project-copy type-caption" aria-hidden="true">
           <span className="v4-project-description">{project.description}</span>
           <span className="v4-project-cta">{cta} ↗</span>
@@ -33,7 +37,7 @@ function ProjectRow({ project, cta, nextColor }) {
   )
 }
 
-export default function ProjectSection({ id, title, caption, items, cta, className = '', sharedPreviousColor }) {
+export default function ProjectSection({ id, title, caption, items, cta, className = '', sharedPreviousColor, useHeadline = false }) {
   const localPreviousColor = useRef(null)
   const previousColor = sharedPreviousColor ?? localPreviousColor
 
@@ -47,7 +51,7 @@ export default function ProjectSection({ id, title, caption, items, cta, classNa
     <section id={id} className={`editorial-section flex flex-col ${className}`.trim()} aria-labelledby={`${id}-title`}>
       <EditorialSectionHeading id={`${id}-title`} title={title} caption={caption} />
       <ul className="v4-projects" role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} />)}
+        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} useHeadline={useHeadline} />)}
       </ul>
     </section>
   )
