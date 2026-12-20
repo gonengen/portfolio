@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN } from '../data/contact'
 import { pickInteractionColor } from '../data/interactionPalette'
+import Icon from './Icon'
+import copyIcon from '@assets/Icons/Property 1=content_copy.svg'
 import './Footer.css'
 
 const footerHeadline = 'Your move.'
@@ -52,7 +54,7 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="editorial-divider flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
+    <footer id="footer" className="flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
       <div className="flex flex-col items-start justify-between gap-[var(--spacing-element-y)] lg:flex-row">
         <p className="type-display">
           <span className="sr-only">{footerHeadline}</span>
@@ -76,10 +78,12 @@ export default function Footer() {
             ))}
           </span>
         </p>
-        <div className="type-caption flex flex-wrap gap-x-6 gap-y-3">
-          <button type="button" className="cursor-pointer text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
+        <div className="type-caption flex flex-wrap items-center gap-x-3 gap-y-3">
+          <button type="button" className="inline-flex cursor-pointer items-center gap-[var(--spacing-inner)] text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
+            <Icon src={copyIcon} className="size-[1em]" />
             {copied ? 'Copied!' : 'Copy email'}
           </button>
+          <span className="footer-contact-divider" aria-hidden="true" />
           <a className="hover:underline" href={LINKEDIN}>LinkedIn ↗</a>
         </div>
       </div>

@@ -29,6 +29,7 @@ export default function HomeHero({ trailPaused }) {
         <div className="v4-hero-introduction site-header-inset" ref={introductionRef}>
           <EditorialSectionHeading
             as="p"
+            showDivider={false}
             title="Hi, I'm Gonen Maatuk."
             caption="Senior Product Designer · Brand Designer · AI Builder"
           />

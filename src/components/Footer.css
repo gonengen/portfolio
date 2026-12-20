@@ -8,3 +8,8 @@
   .footer-headline-letter { transition: color 250ms ease-in-out; }
   .footer-headline[data-color-hover] .footer-headline-letter { transition-delay: var(--letter-delay); }
 }
+
+.footer-contact-divider {
+  height: 1em;
+  border-inline-start: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
+}

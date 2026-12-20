@@ -87,12 +87,7 @@
   transition-delay: 0s;
 }
 
-.site-work-menu section + section {
-  margin-block-start: var(--spacing-element-x);
-}
-
 .site-work-list {
-  margin-block-start: var(--spacing-element-y);
   border-bottom: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
 }
 

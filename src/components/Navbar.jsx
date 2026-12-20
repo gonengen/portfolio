@@ -3,14 +3,10 @@ import { Link, NavLink } from 'react-router-dom'
 import { engineeringProjects } from '../data/engineeringProjects'
 import { projects } from '../data/home'
 import { pickInteractionColor } from '../data/interactionPalette'
-import EditorialSectionHeading from './EditorialSectionHeading'
 import HexThemeToggle from './HexThemeToggle'
 import './Navbar.css'
 
-const sections = [
-  { id: 'work-anthology', title: 'Selected Work', caption: 'The Anthology', items: projects },
-  { id: 'work-laboratory', title: 'Design Engineering', caption: 'The Laboratory', items: engineeringProjects },
-]
+const workProjects = [...projects, ...engineeringProjects]
 
 export default function Navbar({ onWorkChange }) {
   const [open, setOpen] = useState(false)
@@ -117,28 +113,23 @@ export default function Navbar({ onWorkChange }) {
         <div className="editorial-divider" />
       </div>
       <nav id="site-work-menu" ref={menuRef} className="site-work-menu site-header-inset" aria-label="Work" inert={!open}>
-        {sections.map(({ id, title, caption, items }) => (
-          <section key={id} aria-labelledby={id}>
-            <EditorialSectionHeading id={id} title={title} caption={caption} />
-            <ul className="site-work-list">
-              {items.map((project) => (
-                <li key={project.id} className="editorial-divider">
-                  <Link
-                    className="site-work-link type-h1"
-                    to={project.to}
-                    onClick={() => setMenu(false, open)}
-                    onPointerEnter={colorProject}
-                    onFocus={(event) => {
-                      if (event.currentTarget.matches(':focus-visible')) colorProject(event)
-                    }}
-                  >
-                    {project.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <ul className="site-work-list">
+          {workProjects.map((project) => (
+            <li key={project.id} className="editorial-divider">
+              <Link
+                className="site-work-link type-h1"
+                to={project.to}
+                onClick={() => setMenu(false, open)}
+                onPointerEnter={colorProject}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(':focus-visible')) colorProject(event)
+                }}
+              >
+                {project.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   )
