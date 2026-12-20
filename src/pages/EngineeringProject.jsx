@@ -43,7 +43,14 @@ export default function EngineeringProject() {
             headline={project.headline}
             name={project.name}
             nameAside={project.repository ? (
-              <a className={`${githubClass} hover:underline`} href={project.repository}>Open in GitHub ↗</a>
+              <a
+                className={`${githubClass} hover:underline`}
+                href={project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in GitHub ↗
+              </a>
             ) : (
               <span className={githubClass} aria-disabled="true">
                 Open in GitHub ↗

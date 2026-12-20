@@ -24,6 +24,7 @@ export const engineeringProjects = [
     description: 'AI Animation Skill',
     headline: 'A reusable AI skill for creating motion and animations.',
     to: '/projects/kolko',
+    repository: 'https://github.com/gonengen/kolko',
     gallery: galleryPlaceholders('kolko'),
     paragraphs: [
       'Kolko is a dedicated AI animation skill. This section will explain why I made it and what I found challenging about producing high-quality motion with AI.',
