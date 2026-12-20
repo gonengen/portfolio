@@ -65,14 +65,9 @@ function HomeAbout() {
   return (
     <section className="v4-section editorial-section v4-about" aria-labelledby="home-about-title">
       <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
-      <div className="type-h1 grid w-full gap-[var(--spacing-element-y)] text-left">
-        <p>
-          I&apos;m a curious person by nature and a product designer by choice. I enjoy untangling complex problems, understanding what people really need, and turning that understanding into experiences that feel intuitive and beautifully crafted.
-        </p>
-        <p>
-          I care as much about the people using a product as I do about the business behind it. I bring together research, design, code, and AI to help teams make better decisions, move faster, and build products worth coming back to.
-        </p>
-      </div>
+      <p className="type-h1 w-full text-left">
+        I&apos;m curious by nature and a product designer by choice. I turn complex problems into intuitive, beautifully crafted experiences that serve both people and businesses. By combining research, design, code, and AI, I help teams make better decisions and build better products, faster.
+      </p>
     </section>
   )
 }
