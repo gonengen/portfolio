@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN } from '../data/contact'
-import { interactionColors } from '../data/interactionPalette'
+import { pickInteractionColor } from '../data/interactionPalette'
 import './Footer.css'
 
 const footerHeadline = 'Your move.'
@@ -9,7 +9,7 @@ const headlineCharacters = Array.from(footerHeadline, (character) => {
   if (/\s/.test(character)) return { character }
 
   const index = colorIndex++
-  return { character, color: interactionColors[index % interactionColors.length], delay: index * 35 }
+  return { character, delay: index * 35 }
 })
 
 const socialLinks = [
@@ -22,6 +22,21 @@ const socialLinks = [
 export default function Footer() {
   const [copied, setCopied] = useState(false)
   const resetCopy = useRef(null)
+  const previousFirstColor = useRef(null)
+
+  function colorHeadline(event) {
+    if (event.pointerType === 'touch') return
+
+    const headline = event.currentTarget
+    let previous = previousFirstColor.current
+    headline.querySelectorAll('.footer-headline-letter').forEach((letter, index) => {
+      const color = pickInteractionColor(previous)
+      if (index === 0) previousFirstColor.current = color
+      letter.style.setProperty('--letter-color', `var(--interaction-${color})`)
+      previous = color
+    })
+    headline.setAttribute('data-color-hover', '')
+  }
 
   useEffect(() => () => window.clearTimeout(resetCopy.current), [])
 
@@ -41,13 +56,19 @@ export default function Footer() {
       <div className="flex flex-col items-start justify-between gap-[var(--spacing-element-y)] lg:flex-row">
         <p className="type-display">
           <span className="sr-only">{footerHeadline}</span>
-          <span className="footer-headline" aria-hidden="true">
-            {headlineCharacters.map(({ character, color, delay }, index) => (
-              color ? (
+          <span
+            className="footer-headline"
+            aria-hidden="true"
+            onPointerEnter={colorHeadline}
+            onPointerLeave={(event) => event.currentTarget.removeAttribute('data-color-hover')}
+            onPointerCancel={(event) => event.currentTarget.removeAttribute('data-color-hover')}
+          >
+            {headlineCharacters.map(({ character, delay }, index) => (
+              delay !== undefined ? (
                 <span
                   className="footer-headline-letter"
                   key={index}
-                  style={{ '--letter-color': `var(--interaction-${color})`, '--letter-delay': `${delay}ms` }}
+                  style={{ '--letter-delay': `${delay}ms` }}
                 >
                   {character}
                 </span>

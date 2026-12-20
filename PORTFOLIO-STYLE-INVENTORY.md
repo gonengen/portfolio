@@ -16,7 +16,7 @@ Use the five styles in [src/typography.css](src/typography.css). The size tokens
 
 Choose the semantic HTML element independently of the visual style. Apply `.type-caption` to supporting text inside Body or Display. Use an available semantic Caption weight when needed and inherit its size, family, and line height. Keep Body Quote tied to the Body size token and line height.
 
-The UI fonts live in [assets/fonts](assets/fonts) with their OFL licenses. Noto Serif Medium Italic is a dedicated face. The editable hex control uses monospace with Caption sizing and line height. Funnel Display remains available for Antelope animation artwork.
+The UI fonts live in [assets/fonts](assets/fonts) with their OFL licenses. Noto Serif Medium Italic is a dedicated face. The hexadecimal theme switch uses the same Caption style as the header navigation. Funnel Display remains available for Antelope animation artwork.
 
 ## Layout and spacing
 
@@ -55,3 +55,8 @@ Product design case studies may pair a descriptive chapter title with a literary
 Use the shared `EditorialHighlight` and Body Quote style at the editorial reading width for standalone insights, consequential decisions, trade-offs, and outcomes. Give each highlight a distinct purpose. Use the shared spacing tokens and generally keep prose blocks to one or two paragraphs.
 
 Branding case studies lead with the work. Keep descriptive section titles and the conventional Prologue, numbered chapters, and Epilogue labels. Use brief supporting copy. Editorial highlights are optional.
+
+
+## Interaction colors
+
+The source palette in `src/index.css` defines Blue `#4492FF`, Green `#79DF46`, Red `#EB614C`, Lilac `#EB9BFF`, and Espresso `#33251F`. The interactive text variants mix the four active colors with the current theme’s foreground to improve contrast against the page surface. Espresso is reserved for future use.

@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
 import { EditorialProjectName } from '../components/case-study/EditorialHeader'
 import EditorialSectionHeading from '../components/EditorialSectionHeading'
-import { interactionColors } from '../data/interactionPalette'
+import { pickInteractionColor } from '../data/interactionPalette'
 import Footer from '../components/Footer'
 import { projects } from '../data/home'
 import { engineeringProjects } from '../data/engineeringProjects'
@@ -64,7 +64,7 @@ function HomeAbout() {
   return (
     <section className="v4-section editorial-section" aria-labelledby="home-about-title">
       <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
-      <p className="type-h1 mx-auto w-full max-w-[47rem]">
+      <p className="type-h1 w-full text-left">
         I care about how things work, how they look, and how they make people feel. I design products, build things with code and AI, and enjoy getting a little lost in the process.
       </p>
     </section>
@@ -90,11 +90,12 @@ function WhatIDo() {
 }
 
 export default function Home() {
-  const nextIndex = useRef(0)
+  const previousColor = useRef(null)
 
   function nextColor(row) {
-    row.style.setProperty('--project-interaction', `var(--interaction-${interactionColors[nextIndex.current]})`)
-    nextIndex.current = (nextIndex.current + 1) % interactionColors.length
+    const color = pickInteractionColor(previousColor.current)
+    row.style.setProperty('--project-interaction', `var(--interaction-${color})`)
+    previousColor.current = color
   }
 
   return (
@@ -103,8 +104,15 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="View case study" />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="View project" />
+          <div className="v4-introduction">
+            <EditorialSectionHeading
+              as="p"
+              title="Hi, I'm Gonen Maatuk."
+              caption="Senior Product Designer · Brand Designer · AI Builder"
+            />
+          </div>
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="Case study" />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="Project" />
           <HomeAbout />
           <WhatIDo />
         </main>
