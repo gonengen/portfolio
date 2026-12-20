@@ -81,22 +81,14 @@ export default function EngineeringProject() {
             />
           </div>
         </header>
-        {project.chapters ? project.chapters.map(({ id, title, caption, paragraphs }) => (
+        {project.chapters.map(({ id, title, caption, paragraphs }) => (
           <section key={id} className="editorial-section flex flex-col" aria-labelledby={id}>
             <EditorialSectionHeading id={id} title={title} caption={caption} />
             <div className="editorial-narrative-prose mx-auto">
               <EditorialProse paragraphs={paragraphs} />
             </div>
           </section>
-        )) : (
-          <section className="editorial-section flex flex-col" aria-labelledby="process-heading">
-            <EditorialSectionHeader headingId="process-heading" heading="Behind the scenes" caption="The Process" />
-            <div className="editorial-narrative-prose mx-auto">
-              <p className="type-caption mb-[var(--spacing-tight-x)]">Draft copy</p>
-              <EditorialProse paragraphs={project.paragraphs} />
-            </div>
-          </section>
-        )}
+        ))}
         <CommunityMetrics metrics={project.communityMetrics} />
       </article>
     </PageShell>

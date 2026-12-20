@@ -20,9 +20,45 @@ export const engineeringProjects = [
     to: '/projects/gonen',
     headline: 'A design system that lives where the product is built.',
     gallery: galleryPlaceholders('gonen'),
-    paragraphs: [
-      'g|one|n is a code-first design system. This section will explain why I wanted to build another design system and how I thought about customization and visual quality.',
-      'I’ll share how the work moved between design and implementation, where AI-assisted development fits into that process, and what I learned from building it.',
+    chapters: [
+      {
+        id: 'premise',
+        title: 'Beautiful by Design',
+        caption: 'The Premise',
+        paragraphs: [
+          'Consistency and scalability are essential, but somewhere along the way, beauty became optional.',
+          'I wanted to build a design system that handles the complexity of real SaaS products while leaving room for emerging trends, visual experimentation, and a little delight.',
+        ],
+      },
+      {
+        id: 'experiment',
+        title: 'Building With an Agent',
+        caption: 'The Experiment',
+        paragraphs: [
+          'Using Claude Code, I built an AI agent that researches design systems, explores UI trends, and helps develop reusable components.',
+          'The agent brings ideas and implementations back to me for review. Together, we create an ongoing cycle of research, design, and development.',
+        ],
+      },
+      {
+        id: 'next-chapter',
+        title: 'Designed to Evolve',
+        caption: 'The Next Chapter',
+        paragraphs: [
+          'My vision is a system shaped by the people using it. New icons, custom color palettes, emerging visual styles — ideas that can become part of the system over time.',
+          'A reliable foundation with plenty of room for individuality.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'About the Name',
+        caption: 'The Signature',
+        paragraphs: [
+          'My name is Gonen. Right in the middle of G-O-N-E-N is ONE.',
+          'Different components, styles, and ideas coming together as one.',
+          'The name was already there. I just added a couple of curly braces.',
+          [{ text: 'g{one}n.', emphasis: 'strong' }],
+        ],
+      },
     ],
   },
   {
