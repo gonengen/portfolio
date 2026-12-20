@@ -25,7 +25,12 @@ function HomeAbout() {
     <section className="v4-section editorial-section v4-about" aria-labelledby="home-about-title">
       <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
       <p className="type-h1 w-full text-left">
-        I&apos;m curious by nature and a product designer by choice. I turn complex problems into intuitive, beautifully crafted experiences that serve both people and businesses. By combining research, design, code, and AI, I help teams make better decisions and build better products, faster.
+        <span className="md:hidden">
+          I&apos;m curious by nature and a product designer by choice. I combine research, design, code, and AI to simplify complex products and create value for people and businesses.
+        </span>
+        <span className="max-md:hidden">
+          I&apos;m curious by nature and a product designer by choice. I turn complex problems into intuitive, beautifully crafted experiences that serve both people and businesses. By combining research, design, code, and AI, I help teams make better decisions and build better products, faster.
+        </span>
       </p>
     </section>
   )

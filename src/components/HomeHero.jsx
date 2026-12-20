@@ -30,8 +30,18 @@ export default function HomeHero({ trailPaused }) {
           <EditorialSectionHeading
             as="p"
             showDivider={false}
-            title="Hi, I'm Gonen Maatuk."
-            caption="Senior Product Designer · Brand Designer · AI Builder"
+            title={(
+              <>
+                <span className="md:hidden">Hey, I&apos;m Gonen.</span>
+                <span className="max-md:hidden">Hi, I&apos;m Gonen Maatuk.</span>
+              </>
+            )}
+            caption={(
+              <>
+                <span className="md:hidden">Senior Product Designer and AI Builder</span>
+                <span className="max-md:hidden">Senior Product Designer · Brand Designer · AI Builder</span>
+              </>
+            )}
           />
         </div>
         <HeroImageTrail paused={trailPaused} />

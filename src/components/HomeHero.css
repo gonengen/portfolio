@@ -61,6 +61,15 @@
   background: var(--theme-surface);
 }
 
+@media (width < 768px) {
+  .v4-hero-introduction > div {
+    align-items: start;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  }
+
+  .v4-hero-canvas h1 span { background: transparent; }
+}
+
 .v4-hero-trail {
   position: absolute;
   inset: 0;

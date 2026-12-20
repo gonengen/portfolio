@@ -63,7 +63,7 @@ export default function EngineeringProject() {
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
             {project.id === 'design-system' && (
               <img
-                className="mb-[var(--spacing-element-y)] block h-auto w-full rounded-[var(--radius-lg)]"
+                className="block h-auto w-full rounded-[var(--radius-lg)]"
                 src={designSystemHero}
                 alt="g{one}n design system artwork"
                 width={3584}
@@ -71,12 +71,14 @@ export default function EngineeringProject() {
                 fetchPriority="high"
               />
             )}
-            <EditorialGallery
-              mode="carousel"
-              assets={project.gallery}
-              label={`${project.name} project gallery`}
-              renderMedia={renderMedia}
-            />
+            {project.gallery?.length > 0 && (
+              <EditorialGallery
+                mode="carousel"
+                assets={project.gallery}
+                label={`${project.name} project gallery`}
+                renderMedia={renderMedia}
+              />
+            )}
           </div>
         </header>
         {project.chapters.map(({ id, title, caption, paragraphs }) => (

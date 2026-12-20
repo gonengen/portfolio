@@ -51,7 +51,7 @@
 @layer base {
   :root {
     --type-display-size: 48px;
-    --type-h1-size: 40px;
+    --type-h1-size: 32px;
     --type-body-size: 18px;
     --type-caption-size: 16px;
   }

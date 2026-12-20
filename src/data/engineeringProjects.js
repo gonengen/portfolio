@@ -5,13 +5,6 @@ import couponPoster from '@assets/kolko/kolko-coupon.png'
 import typographyVideo from '@assets/kolko/kolko-typography.webm'
 import typographyPoster from '@assets/kolko/kolko-typography.png'
 
-function galleryPlaceholders(project) {
-  return Array.from({ length: 5 }, (_, index) => ({
-    id: `${project}-visual-${index + 1}`,
-    alt: `Placeholder for project visual ${index + 1}`,
-  }))
-}
-
 export const engineeringProjects = [
   {
     id: 'design-system',
@@ -20,7 +13,6 @@ export const engineeringProjects = [
     to: '/projects/gonen',
     headline: "A Design System That Isn't Afraid to Be Beautiful",
     subtitle: 'A code-first design system for complex products, visual expression, and creative freedom.',
-    gallery: galleryPlaceholders('gonen'),
     chapters: [
       {
         id: 'premise',
