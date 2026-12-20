@@ -3,17 +3,15 @@ import PageShell from '../components/PageShell'
 import PageHero from '../components/PageHero'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
-import AboutInsightStack from '../components/AboutInsightStack'
+import DisciplineTile from '../components/DisciplineTile'
 import aboutImage from '@assets/about/about_page_gig.png'
-import basketballIcon from '@assets/about/Illustration=basketball.png'
-import lightningPickIcon from '@assets/about/Illustration=lightning-pick.png'
-import rainbowBrainIcon from '@assets/about/Illustration=rainbow-brain.png'
-import firePencilIcon from '@assets/about/Illustration=fire-pencil.png'
 import resumePdf from '@assets/cv/Gonen-Maatuk-Senior-AI-Productt-Designer_2026.pdf'
 import resumeIcon from '@assets/Icons/Property 1=mark_email_read.svg'
 import downloadIcon from '@assets/Icons/Property 1=download.svg'
 import linkedinIcon from '@assets/Icons/Property 1=linkedin.svg'
 import callMadeIcon from '@assets/Icons/Property 1=call_made.svg'
+
+import './About.css'
 
 const STYLE_PROMPT = `Transform the uploaded image into a dreamy, cinematic pastel illustration while preserving the original composition, subject, pose, perspective, framing, lighting, and all important details.
 
@@ -83,30 +81,22 @@ No fantasy effects.`
 const insights = [
   {
     id: 'basketball',
-    icon: basketballIcon,
-    iconAlt: 'Basketball illustration',
     lead: 'Playing basketball taught me that great decisions happen before the ball arrives.',
     emphasis:
       'The mix of instinct, strategy, and teamwork naturally found its way into my design work.',
   },
   {
     id: 'music',
-    icon: lightningPickIcon,
-    iconAlt: 'Guitar pick illustration',
     lead: 'Making music taught me that the smallest details often have the biggest emotional impact.',
     emphasis: 'That obsession with nuance shapes the way I design.',
   },
   {
     id: 'mentoring',
-    icon: rainbowBrainIcon,
-    iconAlt: 'Brain illustration',
     lead: 'Helping other designers through mentoring has become one of the most rewarding parts of my career.',
     emphasis: 'Great feedback starts with better questions.',
   },
   {
     id: 'writing',
-    icon: firePencilIcon,
-    iconAlt: 'Pencil illustration',
     lead: 'Writing on Medium helps me explore ideas beyond design.',
     emphasis: "I usually understand a topic best after I've tried explaining it to someone else.",
   },
@@ -158,7 +148,16 @@ export default function About() {
       </div>
 
       <section className="flex flex-col gap-[var(--spacing-section)]">
-        <AboutInsightStack insights={insights} />
+        <ul className="about-facts" role="list" aria-label="Personal facts">
+          {insights.map(({ id, lead, emphasis }) => (
+            <DisciplineTile key={id}>
+              <p className="type-body">
+                <span className="about-fact-lead">{lead}</span>{' '}
+                <em className="type-body-quote">{emphasis}</em>
+              </p>
+            </DisciplineTile>
+          ))}
+        </ul>
 
         <section className="mx-auto flex w-full max-w-[640px] flex-col gap-[var(--spacing-element-x)] sm:flex-row">
           <Button

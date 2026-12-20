@@ -1,0 +1,14 @@
+.discipline-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--spacing-element-y);
+  min-height: 200px;
+  padding: var(--spacing-element-x);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-content-main) 23%, var(--theme-surface));
+}
+
+.discipline-tile > svg {
+  flex: none;
+}

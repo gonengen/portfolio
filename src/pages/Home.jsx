@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import DisciplineTile from '../components/DisciplineTile'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
 import { EditorialProjectName } from '../components/case-study/EditorialHeader'
@@ -95,12 +96,9 @@ function WhatIDo() {
       <EditorialSectionHeading id="what-i-do-title" title="What I Do" caption="The Craft" />
       <ul className="v4-capability-list type-caption" role="list">
         {capabilities.map((capability) => (
-          <li key={capability}>
-            <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M24 5v38M7.55 14.5l32.9 19m0-19-32.9 19" />
-            </svg>
+          <DisciplineTile key={capability}>
             <span>{capability}</span>
-          </li>
+          </DisciplineTile>
         ))}
       </ul>
     </section>
