@@ -41,14 +41,19 @@
 }
 
 #site-nav {
-  position: relative;
-  z-index: 10;
-}
-
-#site-nav[data-work-open='true'] {
   position: sticky;
   inset-block-start: 0;
+  z-index: 10;
   background: var(--theme-surface);
+  transition: transform 300ms ease-in-out;
+}
+
+#site-nav[data-scroll-hidden]:not([data-work-open='true']):not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-nav { transition: none; }
 }
 
 .site-work-trigger .site-nav-label {

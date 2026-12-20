@@ -7,6 +7,7 @@ import HexThemeToggle from './HexThemeToggle'
 import './Navbar.css'
 
 const workProjects = [...projects, ...engineeringProjects]
+const hideScrollThreshold = 8
 
 export default function Navbar({ onWorkChange }) {
   const [open, setOpen] = useState(false)
@@ -29,6 +30,36 @@ export default function Navbar({ onWorkChange }) {
   }
 
   useLayoutEffect(() => {
+    const header = headerRef.current
+    header.removeAttribute('data-scroll-hidden')
+    if (open) return
+
+    let lastScroll = Math.max(0, window.scrollY)
+    let downwardStart = lastScroll
+    let hidden = false
+
+    function updateHeader() {
+      const scroll = Math.max(0, window.scrollY)
+      let nextHidden = hidden
+      if (scroll <= hideScrollThreshold || scroll < lastScroll) {
+        downwardStart = scroll
+        nextHidden = false
+      } else if (scroll - downwardStart >= hideScrollThreshold) {
+        nextHidden = true
+      }
+      lastScroll = scroll
+
+      if (nextHidden !== hidden) {
+        hidden = nextHidden
+        header.toggleAttribute('data-scroll-hidden', hidden)
+      }
+    }
+
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [open])
+
+  useLayoutEffect(() => {
     if (!open) return
     const header = headerRef.current
     const menu = menuRef.current
@@ -40,7 +71,7 @@ export default function Navbar({ onWorkChange }) {
     for (let node = header; node.parentElement && node !== document.body; node = node.parentElement) {
       for (const sibling of node.parentElement.children) {
         if (sibling === node || sibling.inert || !(sibling instanceof HTMLElement)) continue
-        sibling.inert = true
+        sibling.setAttribute('inert', '')
         inertElements.push(sibling)
       }
     }
@@ -61,7 +92,7 @@ export default function Navbar({ onWorkChange }) {
       observer.disconnect()
       scrollRoot.style.overflow = previousOverflow
       scrollRoot.style.scrollbarGutter = previousGutter
-      for (const element of inertElements) element.inert = false
+      for (const element of inertElements) element.removeAttribute('inert')
     }
   }, [open])
 
