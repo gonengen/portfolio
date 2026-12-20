@@ -8,6 +8,7 @@
 
 .v4-hero-canvas {
   --hero-inline-padding: var(--spacing-tight-x);
+  --hero-content-inset: calc((100cqw - min(100cqw, 1440px)) / 2 + var(--v4-gutter));
   width: 100cqw;
   margin-inline: calc((100% - 100cqw) / 2);
   position: relative;
@@ -17,7 +18,7 @@
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
   padding-block: clamp(112px, 20vw, 320px);
-  padding-inline: calc((100cqw - min(100cqw, 1440px)) / 2 + var(--v4-gutter) + var(--hero-inline-padding));
+  padding-inline: calc(var(--hero-content-inset) + var(--hero-inline-padding));
   border-end-start-radius: var(--radius-lg);
   border-end-end-radius: var(--radius-lg);
   background-color: var(--theme-surface);
@@ -32,8 +33,20 @@
   }
 }
 
+.v4-hero-introduction {
+  position: absolute;
+  z-index: 1;
+  inset-inline: var(--hero-content-inset);
+  inset-block-start: var(--spacing-element-y);
+}
+
+@media (width >= 1024px) {
+  .v4-hero-introduction { inset-block-start: var(--spacing-element-x); }
+}
+
 .v4-hero-canvas h1 {
   position: relative;
+  inset-block-start: var(--hero-headline-offset, 0px);
   z-index: 1;
   max-width: 100%;
   text-align: center;

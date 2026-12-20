@@ -122,13 +122,6 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <div className="v4-introduction">
-            <EditorialSectionHeading
-              as="p"
-              title="Hi, I'm Gonen Maatuk."
-              caption="Senior Product Designer · Brand Designer · AI Builder"
-            />
-          </div>
           <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="Case study" />
           <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="Project" />
           <HomeAbout />

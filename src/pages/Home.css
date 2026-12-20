@@ -29,17 +29,11 @@
   scroll-margin-top: var(--spacing-element-y);
 }
 
-.v4-introduction {
-  margin-top: var(--spacing-element-y);
-}
-
 @media (width >= 1024px) {
   .v4-home {
     --v4-about-spacing: calc(2 * var(--spacing-stack));
     --v4-project-padding: var(--spacing-page-y);
   }
-
-  .v4-introduction + .v4-section { margin-top: var(--spacing-section); }
 }
 
 @media (768px <= width < 1024px) {
