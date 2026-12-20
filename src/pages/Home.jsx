@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Asterisk from '../components/Asterisk'
 import DisciplineTile from '../components/DisciplineTile'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
@@ -66,11 +65,14 @@ function HomeAbout() {
   return (
     <section className="v4-section editorial-section v4-about" aria-labelledby="home-about-title">
       <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
-      <p className="type-h1 w-full text-left">
-        I care about how things work, how they look, and how they make people feel.{'\u00a0'}
-        <Asterisk inline />
-        {' '}I design products, build things with code and AI, and enjoy getting a little lost in the process.
-      </p>
+      <div className="type-h1 grid w-full gap-[var(--spacing-element-y)] text-left">
+        <p>
+          I&apos;m a curious person by nature and a product designer by choice. I enjoy untangling complex problems, understanding what people really need, and turning that understanding into experiences that feel intuitive and beautifully crafted.
+        </p>
+        <p>
+          I care as much about the people using a product as I do about the business behind it. I bring together research, design, code, and AI to help teams make better decisions, move faster, and build products worth coming back to.
+        </p>
+      </div>
     </section>
   )
 }
