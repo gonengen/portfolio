@@ -6,9 +6,9 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const smoothstep = (value) => value * value * (3 - 2 * value)
 
 function scrollAngle(progress) {
-  if (progress < .3) return -90 * (1 - smoothstep(progress / .3))
-  if (progress <= .7) return 0
-  return 90 * smoothstep((progress - .7) / .3)
+  if (progress < .4) return -90 * (1 - smoothstep(progress / .4))
+  if (progress <= .6) return 0
+  return 90 * smoothstep((progress - .6) / .4)
 }
 
 export default function PerspectivePortrait() {
@@ -45,7 +45,8 @@ export default function PerspectivePortrait() {
       if (!width || !height) return
 
       const distance = Math.max(1, track.offsetHeight - stage.offsetHeight)
-      const progress = clamp(-track.getBoundingClientRect().top / distance, 0, 1)
+      const stickyTop = Number.parseFloat(getComputedStyle(stage).top)
+      const progress = clamp((stickyTop - track.getBoundingClientRect().top) / distance, 0, 1)
       const target = reducedMotion.matches ? 0 : manualAngle ?? scrollAngle(progress)
       angle = snapping && Math.abs(target - angle) > .04 ? angle + (target - angle) * .22 : target
       const ratio = window.devicePixelRatio

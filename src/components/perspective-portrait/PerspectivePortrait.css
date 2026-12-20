@@ -1,22 +1,33 @@
 .perspective-portrait {
+  --portrait-canvas-height: min(62svh, 650px);
+  --portrait-scale: min(100cqi / 550, 1200px / 550, var(--portrait-canvas-height) / 570);
+  /* Vertical extents of the edge-on marks in the approved geometry. */
+  --portrait-top-extent: 251.5865;
+  --portrait-bottom-extent: 264.413;
+  --portrait-gap: 64px;
+  --portrait-start-margin: calc(var(--portrait-gap) - var(--portrait-canvas-height) / 2 + var(--portrait-scale) * var(--portrait-top-extent));
   width: 100%;
   max-width: 1200px;
+  height: calc(var(--portrait-canvas-height) + 175svh);
   margin-inline: auto;
-  height: 300svh;
+  margin-block:
+    var(--portrait-start-margin)
+    calc(var(--portrait-gap) - var(--portrait-canvas-height) / 2 + var(--portrait-scale) * var(--portrait-bottom-extent));
 }
 
 .perspective-portrait-stage {
   position: sticky;
-  top: 0;
-  display: grid;
-  align-items: center;
-  height: 100svh;
+  top: clamp(0px, var(--portrait-start-margin), calc((100svh - var(--portrait-canvas-height)) / 2));
+}
+
+@media (width >= 768px) {
+  .perspective-portrait { --portrait-gap: 128px; }
 }
 
 .perspective-portrait canvas {
   display: block;
   width: 100%;
-  height: min(62svh, 650px);
+  height: var(--portrait-canvas-height);
   touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
@@ -26,8 +37,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .perspective-portrait,
-  .perspective-portrait-stage {
+  .perspective-portrait {
+    /* The front-facing asterisk tips have slightly different extents. */
+    --portrait-top-extent: 251.1328;
+    --portrait-bottom-extent: 264.0629;
     height: auto;
   }
 

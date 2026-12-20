@@ -1,3 +1,12 @@
+.about-page .page-shell {
+  padding-block-start: 0;
+}
+
+.about-page .page-shell > main {
+  container-type: inline-size;
+  row-gap: 0;
+}
+
 .about-facts {
   display: grid;
   column-gap: var(--spacing-stack);

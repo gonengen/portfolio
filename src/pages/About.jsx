@@ -37,7 +37,7 @@ const insights = [
 
 export default function About() {
   return (
-    <PageShell>
+    <PageShell className="about-page">
       <PerspectivePortrait />
 
       <section className="flex flex-col gap-[var(--spacing-section)]">
