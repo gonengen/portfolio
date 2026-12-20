@@ -16,7 +16,7 @@ export default function AssetFrame({
 }) {
   if (variant === 'intrinsic') {
     return (
-      <div className={`overflow-hidden rounded-[var(--radius-lg)] ${className}`.trim()}>
+      <div className={`overflow-hidden rounded-xl ${className}`.trim()}>
         <img
           src={src}
           alt={alt}
@@ -29,7 +29,7 @@ export default function AssetFrame({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-[var(--radius-lg)] ${aspectClass} ${className}`.trim()}
+      className={`relative w-full overflow-hidden rounded-xl ${aspectClass} ${className}`.trim()}
     >
       <img
         src={src}

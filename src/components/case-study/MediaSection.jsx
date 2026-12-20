@@ -72,7 +72,7 @@ export default function MediaSection({
             {mockups.map((image) => (
               <div
                 key={image.src}
-                className="shrink-0 overflow-hidden rounded-[2rem] shadow-[0_26px_27px_rgba(0,0,0,0.16)]"
+                className="shrink-0 overflow-hidden rounded-xl shadow-[0_26px_27px_rgba(0,0,0,0.16)]"
               >
                 <img
                   src={image.src}
@@ -128,7 +128,7 @@ export default function MediaSection({
 
     const renderSquareUnit = (image, sectionCaption = null) => (
       <div key={image.src} className="flex w-full flex-col gap-[var(--spacing-element-x)]">
-        <div className="w-full overflow-hidden rounded-2xl">
+        <div className="w-full overflow-hidden rounded-xl">
           <img
             src={image.src}
             alt={image.alt}
@@ -172,7 +172,7 @@ export default function MediaSection({
         }
       >
         {images.map((image) => (
-          <div key={image.src} className="w-full overflow-hidden rounded-2xl">
+          <div key={image.src} className="w-full overflow-hidden rounded-xl">
             <img
               src={image.src}
               alt={image.alt}

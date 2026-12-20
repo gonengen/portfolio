@@ -31,19 +31,18 @@
   --page-transition-duration: 300ms;
 }
 
-:root,
-[data-theme='bright'] {
-  color-scheme: light;
-
+:root {
   --palette-blue: #4492FF;
   --palette-green: #79DF46;
   --palette-red: #EB614C;
   --palette-lilac: #EB9BFF;
+}
+
+:root,
+[data-theme='bright'] {
+  color-scheme: light;
+
   --palette-espresso: #33251F;
-  --interaction-blue: color-mix(in srgb, var(--palette-blue) 60%, var(--theme-content-main));
-  --interaction-green: color-mix(in srgb, var(--palette-green) 45%, var(--theme-content-main));
-  --interaction-red: color-mix(in srgb, var(--palette-red) 59%, var(--theme-content-main));
-  --interaction-lilac: color-mix(in srgb, var(--palette-lilac) 49%, var(--theme-content-main));
 
   --theme-surface: #F9F9FB;
   --theme-container: #ffffff;
@@ -55,10 +54,6 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --interaction-blue: color-mix(in srgb, var(--palette-blue) 84%, var(--theme-content-main));
-  --interaction-green: color-mix(in srgb, var(--palette-green) 84%, var(--theme-content-main));
-  --interaction-red: color-mix(in srgb, var(--palette-red) 80%, var(--theme-content-main));
-  --interaction-lilac: color-mix(in srgb, var(--palette-lilac) 84%, var(--theme-content-main));
 
   --theme-surface: #292929;
   --color-surface-primary: var(--theme-surface);

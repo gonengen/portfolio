@@ -20,7 +20,7 @@ export default function HeroSection({ title, context, heroImage, heroImageAlt, p
       </div>
 
       {heroImage && (
-        <div className="w-full overflow-hidden rounded-2xl">
+        <div className="w-full overflow-hidden rounded-xl">
           <img
             src={heroImage}
             alt={heroImageAlt || title}

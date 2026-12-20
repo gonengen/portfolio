@@ -41,9 +41,7 @@ export default function EngineeringProject() {
         <header>
           <EditorialProjectHeader
             headline={project.headline}
-            headlineAs="h1"
             name={project.name}
-            nameAs="p"
             nameAside={project.repository ? (
               <a className={`${githubClass} hover:underline`} href={project.repository}>Open in GitHub ↗</a>
             ) : (

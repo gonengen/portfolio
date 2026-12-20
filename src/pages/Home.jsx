@@ -67,7 +67,7 @@ function HomeAbout() {
     if (event.pointerType === 'touch') return
     const color = pickInteractionColor(previousColor.current)
     previousColor.current = color
-    event.currentTarget.style.setProperty('--asterisk-interaction', 'var(--interaction-' + color + ')')
+    event.currentTarget.style.setProperty('--asterisk-interaction', `var(--palette-${color})`)
     event.currentTarget.setAttribute('data-asterisk-hover', '')
   }
 
@@ -113,7 +113,7 @@ export default function Home() {
 
   function nextColor(row) {
     const color = pickInteractionColor(previousColor.current)
-    row.style.setProperty('--project-interaction', `var(--interaction-${color})`)
+    row.style.setProperty('--project-interaction', `var(--palette-${color})`)
     previousColor.current = color
   }
 

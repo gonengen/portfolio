@@ -20,17 +20,15 @@ export function EditorialProjectHeader({
   name,
   headlineAside,
   nameAside,
-  headlineAs = 'p',
-  nameAs = 'h1',
 }) {
   return (
     <>
       <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
-        <EditorialHeadline as={headlineAs}>{headline}</EditorialHeadline>
+        <EditorialHeadline as="h1">{headline}</EditorialHeadline>
         {headlineAside}
       </div>
       <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">
-        <EditorialProjectName as={nameAs}>{name}</EditorialProjectName>
+        <EditorialProjectName as="p">{name}</EditorialProjectName>
         {nameAside}
       </div>
     </>

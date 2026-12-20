@@ -333,7 +333,7 @@ export default function InteractiveGallery({ tabs = [], caption, hideTabs = true
       </p>
 
       <div
-        className={`overflow-hidden rounded-2xl ${
+        className={`overflow-hidden rounded-xl ${
           hideTabs
             ? 'shadow-[0_24px_48px_rgba(0,0,0,0.12)]'
             : 'bg-[#1a1c1e] shadow-[0_24px_48px_rgba(0,0,0,0.12)]'
@@ -357,7 +357,7 @@ export default function InteractiveGallery({ tabs = [], caption, hideTabs = true
           onClick={() => setIsExpanded(false)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-[#1a1c1e] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-[#1a1c1e] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <GalleryPanel {...panelProps} isExpanded />

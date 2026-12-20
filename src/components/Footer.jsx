@@ -32,7 +32,7 @@ export default function Footer() {
     headline.querySelectorAll('.footer-headline-letter').forEach((letter, index) => {
       const color = pickInteractionColor(previous)
       if (index === 0) previousFirstColor.current = color
-      letter.style.setProperty('--letter-color', `var(--interaction-${color})`)
+      letter.style.setProperty('--letter-color', `var(--palette-${color})`)
       previous = color
     })
     headline.setAttribute('data-color-hover', '')

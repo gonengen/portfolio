@@ -24,7 +24,7 @@ export default function CampaignCard({
         <p className="mb-0 w-full min-w-0 type-body">{description}</p>
       </div>
 
-      <div className="w-full min-w-0 overflow-hidden rounded-[21.6px] bg-surface">
+      <div className="w-full min-w-0 overflow-hidden rounded-xl bg-surface">
         <img
           src={image}
           alt={imageAlt}
