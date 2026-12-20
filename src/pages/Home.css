@@ -46,20 +46,6 @@
 .v4-about { --editorial-section-gap: var(--v4-about-spacing); }
 .v4-about + .v4-section { margin-top: var(--v4-about-spacing); }
 
-.v4-about-asterisk {
-  color: var(--theme-content-secondary);
-  font-family: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
-  font-variant-emoji: text;
-}
-
-.v4-about-asterisk[data-asterisk-hover] {
-  color: var(--asterisk-interaction);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .v4-about-asterisk { transition: color 300ms ease-in-out; }
-}
-
 .v4-project:first-child {
   border-top: 0;
 }

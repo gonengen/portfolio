@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Asterisk from '../components/Asterisk'
 import DisciplineTile from '../components/DisciplineTile'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
@@ -62,28 +63,12 @@ const capabilities = [
 ]
 
 function HomeAbout() {
-  const previousColor = useRef(null)
-
-  function colorAsterisk(event) {
-    if (event.pointerType === 'touch') return
-    const color = pickInteractionColor(previousColor.current)
-    previousColor.current = color
-    event.currentTarget.style.setProperty('--asterisk-interaction', `var(--palette-${color})`)
-    event.currentTarget.setAttribute('data-asterisk-hover', '')
-  }
-
   return (
     <section className="v4-section editorial-section v4-about" aria-labelledby="home-about-title">
       <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
       <p className="type-h1 w-full text-left">
         I care about how things work, how they look, and how they make people feel.{'\u00a0'}
-        <span
-          className="v4-about-asterisk"
-          aria-hidden="true"
-          onPointerEnter={colorAsterisk}
-          onPointerLeave={(event) => event.currentTarget.removeAttribute('data-asterisk-hover')}
-          onPointerCancel={(event) => event.currentTarget.removeAttribute('data-asterisk-hover')}
-        >{'✳\uFE0E'}</span>
+        <Asterisk inline />
         {' '}I design products, build things with code and AI, and enjoy getting a little lost in the process.
       </p>
     </section>
