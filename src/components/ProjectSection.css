@@ -1,0 +1,91 @@
+.v4-projects {
+  --v4-project-padding: var(--spacing-element-y);
+}
+
+@media (width >= 768px) {
+  .v4-projects { --v4-project-padding: var(--spacing-element-x); }
+}
+
+@media (width >= 1024px) {
+  .v4-projects { --v4-project-padding: var(--spacing-page-y); }
+}
+
+.v4-project-row:focus-visible {
+  outline: 2px solid var(--theme-content-main);
+  outline-offset: 4px;
+}
+
+.v4-project:first-child {
+  border-top: 0;
+}
+
+.v4-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-tight-x);
+  width: 100%;
+  padding-block: var(--v4-project-padding);
+}
+
+.v4-project-row .editorial-project-name {
+  margin-inline-start: -.094em;
+}
+
+/* Match the smaller left sidebearings of these two opening glyphs. */
+#antelope .editorial-project-name { margin-inline-start: -.016em; }
+#design-system .editorial-project-name { margin-inline-start: -.047em; }
+
+.v4-project-copy {
+  display: grid;
+  justify-self: end;
+  align-items: start;
+  padding-block-start: calc(var(--type-display-size) * .1 - var(--type-caption-size) * .22);
+  text-align: end;
+}
+
+.v4-project-copy > span { grid-area: 1 / 1; }
+.v4-project-description { color: color-mix(in srgb, var(--theme-content-main) 75%, var(--theme-surface)); }
+.v4-project-cta {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.v4-project-row:is([data-project-hover], :focus-visible) .v4-project-description {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.v4-project-row:is([data-project-hover], :focus-visible) .v4-project-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.v4-project-row:is([data-project-hover], :focus-visible) .editorial-project-name {
+  color: var(--project-interaction, var(--theme-content-main));
+}
+
+@media (width < 380px) {
+  .v4-project-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-inner);
+  }
+
+  .v4-project-copy { padding-block-start: 0; }
+}
+
+@media (min-width: 48rem) {
+  .v4-project-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--spacing-element-x);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v4-project-copy > span { transition: opacity 300ms ease-in-out, transform 300ms ease-in-out; }
+  .v4-project-row .editorial-project-name { transition: color 300ms ease-in-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v4-project-copy > span { transform: none !important; }
+}

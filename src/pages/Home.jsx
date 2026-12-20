@@ -1,56 +1,15 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import DisciplineTile from '../components/DisciplineTile'
+import ProjectSection from '../components/ProjectSection'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
-import { EditorialProjectName } from '../components/case-study/EditorialHeader'
 import EditorialSectionHeading from '../components/EditorialSectionHeading'
-import { pickInteractionColor } from '../data/interactionPalette'
 import Footer from '../components/Footer'
 import { projects } from '../data/home'
 import { engineeringProjects } from '../data/engineeringProjects'
 import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
-
-function ProjectRow({ project, cta, nextColor }) {
-  return (
-    <li id={project.id} className="v4-project editorial-divider">
-      <Link
-        className="v4-project-row"
-        to={project.to}
-        aria-label={`${project.name} — ${project.description}`}
-        onPointerEnter={(event) => {
-          if (event.pointerType === 'touch') return
-          nextColor(event.currentTarget)
-          event.currentTarget.setAttribute('data-project-hover', '')
-        }}
-        onPointerLeave={(event) => event.currentTarget.removeAttribute('data-project-hover')}
-        onPointerCancel={(event) => event.currentTarget.removeAttribute('data-project-hover')}
-        onFocus={(event) => {
-          if (event.currentTarget.matches(':focus-visible')) nextColor(event.currentTarget)
-        }}
-      >
-        <EditorialProjectName as="span">{project.name}</EditorialProjectName>
-        <span className="v4-project-copy type-caption" aria-hidden="true">
-          <span className="v4-project-description">{project.description}</span>
-          <span className="v4-project-cta">{cta} ↗</span>
-        </span>
-      </Link>
-    </li>
-  )
-}
-
-function ProjectSection({ id, title, caption, items, cta, nextColor }) {
-  return (
-    <section id={id} className="v4-section editorial-section" aria-labelledby={`${id}-title`}>
-      <EditorialSectionHeading id={`${id}-title`} title={title} caption={caption} />
-      <ul className="v4-projects" role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} />)}
-      </ul>
-    </section>
-  )
-}
 
 const capabilities = [
   'Product Design (UX/UI)',
@@ -91,20 +50,14 @@ export default function Home() {
   const [workOpen, setWorkOpen] = useState(false)
   const previousColor = useRef(null)
 
-  function nextColor(row) {
-    const color = pickInteractionColor(previousColor.current)
-    row.style.setProperty('--project-interaction', `var(--palette-${color})`)
-    previousColor.current = color
-  }
-
   return (
     <div className="v4-home" data-shared-editorial="">
       <Navbar onWorkChange={setWorkOpen} />
       <div className="v4-wrap">
         <main>
           <HomeHero trailPaused={workOpen} />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="Case study" />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="Project" />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} className="v4-section" sharedPreviousColor={previousColor} cta="Case study" />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} className="v4-section" sharedPreviousColor={previousColor} cta="Project" />
           <HomeAbout />
           <WhatIDo />
         </main>
