@@ -1,5 +1,6 @@
 import { Navigate, useParams } from 'react-router-dom'
 import PageShell from '../components/PageShell'
+import EditorialSectionHeading from '../components/EditorialSectionHeading'
 import EditorialGallery from '../components/case-study/EditorialGallery'
 import { EditorialProjectHeader, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
 import EditorialMedia from '../components/case-study/EditorialMedia'
@@ -7,6 +8,7 @@ import { EditorialProse } from '../components/case-study/EditorialTypography'
 import ImpactSection from '../components/case-study/ImpactSection'
 import { engineeringProjects } from '../data/engineeringProjects'
 import '../components/case-study/SharedEditorial.css'
+import './EngineeringProject.css'
 
 function renderMedia(asset) {
   return <EditorialMedia asset={asset} />
@@ -28,6 +30,7 @@ export default function EngineeringProject() {
   const project = engineeringProjects.find(({ to }) => to === `/projects/${id}`)
   if (!project) return <Navigate to="/" replace />
 
+  const githubLabel = 'Get the Repo ↗'
   const githubClass = 'type-caption ml-auto text-right max-sm:max-w-[28%]'
 
   return (
@@ -49,11 +52,11 @@ export default function EngineeringProject() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in GitHub ↗
+                {githubLabel}
               </a>
             ) : (
               <span className={githubClass} aria-disabled="true">
-                Open in GitHub ↗
+                {githubLabel}
                 <span className="block text-secondary">Coming soon</span>
               </span>
             )}
@@ -67,13 +70,22 @@ export default function EngineeringProject() {
             />
           </div>
         </header>
-        <section className="editorial-section flex flex-col" aria-labelledby="process-heading">
-          <EditorialSectionHeader headingId="process-heading" heading="Behind the scenes" caption="The Process" />
-          <div className="editorial-narrative-prose mx-auto">
-            <p className="type-caption mb-[var(--spacing-tight-x)]">Draft copy</p>
-            <EditorialProse paragraphs={project.paragraphs} />
-          </div>
-        </section>
+        {project.chapters ? project.chapters.map(({ id, title, caption, paragraphs }) => (
+          <section key={id} className="editorial-section flex flex-col" aria-labelledby={id}>
+            <EditorialSectionHeading id={id} title={title} caption={caption} />
+            <div className="editorial-narrative-prose mx-auto">
+              <EditorialProse paragraphs={paragraphs} />
+            </div>
+          </section>
+        )) : (
+          <section className="editorial-section flex flex-col" aria-labelledby="process-heading">
+            <EditorialSectionHeader headingId="process-heading" heading="Behind the scenes" caption="The Process" />
+            <div className="editorial-narrative-prose mx-auto">
+              <p className="type-caption mb-[var(--spacing-tight-x)]">Draft copy</p>
+              <EditorialProse paragraphs={project.paragraphs} />
+            </div>
+          </section>
+        )}
         <CommunityMetrics metrics={project.communityMetrics} />
       </article>
     </PageShell>
