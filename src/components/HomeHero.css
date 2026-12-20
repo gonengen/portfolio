@@ -36,7 +36,7 @@
 .v4-hero-introduction {
   position: absolute;
   z-index: 1;
-  inset-inline: var(--hero-content-inset);
+  inset-inline: 0;
   inset-block-start: var(--spacing-element-y);
 }
 

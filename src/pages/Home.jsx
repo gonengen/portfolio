@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
@@ -108,6 +108,7 @@ function WhatIDo() {
 }
 
 export default function Home() {
+  const [workOpen, setWorkOpen] = useState(false)
   const previousColor = useRef(null)
 
   function nextColor(row) {
@@ -118,10 +119,10 @@ export default function Home() {
 
   return (
     <div className="v4-home" data-shared-editorial="">
-      <Navbar />
+      <Navbar onWorkChange={setWorkOpen} />
       <div className="v4-wrap">
         <main>
-          <HomeHero />
+          <HomeHero trailPaused={workOpen} />
           <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="Case study" />
           <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="Project" />
           <HomeAbout />

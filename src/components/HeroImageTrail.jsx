@@ -54,8 +54,15 @@ function shuffle(sources, previous) {
   return order
 }
 
-export default function HeroImageTrail() {
+export default function HeroImageTrail({ paused }) {
   const layerRef = useRef(null)
+  const pausedRef = useRef(paused)
+  const updateRef = useRef(null)
+
+  useEffect(() => {
+    pausedRef.current = paused
+    updateRef.current?.()
+  }, [paused])
 
   useEffect(() => {
     const layer = layerRef.current
@@ -262,7 +269,7 @@ export default function HeroImageTrail() {
     }
 
     function update() {
-      const next = visible && !reducedMotion.matches && !document.hidden
+      const next = visible && !pausedRef.current && !reducedMotion.matches && !document.hidden
         && (hover.matches || touch.matches || navigator.maxTouchPoints > 0)
       if (next === enabled) return
       enabled = next
@@ -287,6 +294,7 @@ export default function HeroImageTrail() {
       canvas.addEventListener('pointerleave', leave)
     }
 
+    updateRef.current = update
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       update()
@@ -297,6 +305,7 @@ export default function HeroImageTrail() {
 
     return () => {
       disposed = true
+      updateRef.current = null
       observer.disconnect()
       for (const query of [reducedMotion, hover, touch]) query.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', update)

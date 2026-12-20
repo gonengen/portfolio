@@ -4,7 +4,7 @@ import HeroImageTrail from './HeroImageTrail'
 import { EditorialHeadline } from './case-study/EditorialHeader'
 import './HomeHero.css'
 
-export default function HomeHero() {
+export default function HomeHero({ trailPaused }) {
   const introductionRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -26,14 +26,14 @@ export default function HomeHero() {
   return (
     <section className="v4-hero" aria-labelledby="home-title">
       <div className="v4-hero-canvas">
-        <div className="v4-hero-introduction" ref={introductionRef}>
+        <div className="v4-hero-introduction site-header-inset" ref={introductionRef}>
           <EditorialSectionHeading
             as="p"
             title="Hi, I'm Gonen Maatuk."
             caption="Senior Product Designer · Brand Designer · AI Builder"
           />
         </div>
-        <HeroImageTrail />
+        <HeroImageTrail paused={trailPaused} />
         <EditorialHeadline as="h1" id="home-title">
           <span>I build smart and</span>
           <span>beautiful experiences. Fast.</span>
