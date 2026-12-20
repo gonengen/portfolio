@@ -57,10 +57,7 @@ export default function EngineeringProject() {
                 {githubLabel}
               </a>
             ) : (
-              <span className={githubClass} aria-disabled="true">
-                {githubLabel}
-                <span className="block text-secondary">Coming soon</span>
-              </span>
+              <span className={`${githubClass} text-secondary`}>Coming Soon</span>
             )}
           />
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
