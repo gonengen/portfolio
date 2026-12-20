@@ -4,6 +4,8 @@
   --v4-rule: color-mix(in srgb, var(--v4-ink) 23%, var(--theme-surface));
   --v4-gutter: var(--spacing-page-x);
   --v4-section-gap: var(--editorial-section-gap);
+  --v4-about-spacing: var(--spacing-stack);
+  --v4-project-padding: var(--spacing-element-y);
   color: var(--v4-ink);
   min-height: 100svh;
   background: var(--theme-surface);
@@ -32,7 +34,36 @@
 }
 
 @media (width >= 1024px) {
+  .v4-home {
+    --v4-about-spacing: calc(2 * var(--spacing-stack));
+    --v4-project-padding: var(--spacing-page-y);
+  }
+
   .v4-introduction + .v4-section { margin-top: var(--spacing-section); }
+}
+
+@media (768px <= width < 1024px) {
+  .v4-home {
+    --v4-about-spacing: var(--spacing-section);
+    --v4-project-padding: var(--spacing-element-x);
+  }
+}
+
+.v4-about { --editorial-section-gap: var(--v4-about-spacing); }
+.v4-about + .v4-section { margin-top: var(--v4-about-spacing); }
+
+.v4-about-asterisk {
+  color: var(--theme-content-secondary);
+  font-family: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+  font-variant-emoji: text;
+}
+
+.v4-about-asterisk[data-asterisk-hover] {
+  color: var(--asterisk-interaction);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v4-about-asterisk { transition: color 300ms ease-in-out; }
 }
 
 .v4-project:first-child {
@@ -45,7 +76,7 @@
   align-items: start;
   gap: var(--spacing-tight-x);
   width: 100%;
-  padding-block: var(--spacing-element-y);
+  padding-block: var(--v4-project-padding);
 }
 
 .v4-project-row .editorial-project-name {
