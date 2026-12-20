@@ -45,6 +45,7 @@ export default function EngineeringProject() {
         <header>
           <EditorialProjectHeader
             headline={project.headline}
+            subtitle={project.subtitle}
             name={project.name}
             nameAside={project.repository ? (
               <a

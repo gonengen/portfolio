@@ -18,7 +18,8 @@ export const engineeringProjects = [
     name: 'g|one|n',
     description: 'AI-Ready Design System',
     to: '/projects/gonen',
-    headline: 'A design system that lives where the product is built.',
+    headline: "A Design System That Isn't Afraid to Be Beautiful",
+    subtitle: 'A code-first design system for complex products, visual expression, and creative freedom.',
     gallery: galleryPlaceholders('gonen'),
     chapters: [
       {
