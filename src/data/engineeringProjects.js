@@ -8,13 +8,13 @@ function galleryPlaceholders(project) {
 export const engineeringProjects = [
   {
     id: 'design-system',
-    name: 'G/ONE/N',
+    name: 'g|one|n',
     description: 'AI-Ready Design System',
     to: '/projects/gonen',
     headline: 'A design system that lives where the product is built.',
     gallery: galleryPlaceholders('gonen'),
     paragraphs: [
-      'G/ONE/N is a code-first design system. This section will explain why I wanted to build another design system and how I thought about customization and visual quality.',
+      'g|one|n is a code-first design system. This section will explain why I wanted to build another design system and how I thought about customization and visual quality.',
       'I’ll share how the work moved between design and implementation, where AI-assisted development fits into that process, and what I learned from building it.',
     ],
   },

@@ -1,0 +1,29 @@
+.site-nav-label {
+  position: relative;
+}
+
+.site-nav-label::after {
+  position: absolute;
+  inset: auto 0 -.2em;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transition: transform 250ms ease-in-out;
+}
+
+.site-nav-action:focus-visible .site-nav-label::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .site-nav-action:hover .site-nav-label::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-label::after {
+    transition: none;
+  }
+}

@@ -58,15 +58,23 @@
 
 .v4-project-copy > span { grid-area: 1 / 1; }
 .v4-project-description { color: var(--v4-muted); }
-.v4-project-cta { visibility: hidden; opacity: 0; }
-
-.v4-project-row:focus-visible .v4-project-description {
-  visibility: hidden;
+.v4-project-cta {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
-.v4-project-row:focus-visible .v4-project-cta {
-  visibility: visible;
+.v4-project-row:is([data-project-hover], :focus-visible) .v4-project-description {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.v4-project-row:is([data-project-hover], :focus-visible) .v4-project-cta {
   opacity: 1;
+  transform: translateY(0);
+}
+
+.v4-project-row:is([data-project-hover], :focus-visible) .editorial-project-name {
+  color: var(--project-interaction, var(--v4-ink));
 }
 
 @media (width < 380px) {
@@ -85,31 +93,39 @@
   }
 }
 
-@media (hover: hover) {
-  .v4-project-row:hover .v4-project-description { visibility: hidden; }
-  .v4-project-row:hover .v4-project-cta { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .v4-project-copy > span { transition: opacity 300ms ease-in-out, transform 300ms ease-in-out; }
+  .v4-project-row .editorial-project-name { transition: color 300ms ease-in-out; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .v4-project-cta { transition: opacity 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .v4-project-copy > span { transform: none !important; }
 }
 
 .v4-wrap > footer { margin-top: var(--v4-section-gap); }
 
 .v4-capability-list {
   display: grid;
+  gap: var(--spacing-tight-x);
 }
 
 .v4-capability-list li {
-  padding-block: var(--spacing-tight-x);
-  border-top: 1px solid var(--v4-rule);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--spacing-element-y);
+  min-height: 200px;
+  padding: var(--spacing-element-x);
+  border: 1px solid var(--v4-rule);
+  border-radius: var(--radius-lg);
 }
 
 @media (min-width: 48rem) {
-  .v4-capability-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--spacing-element-x);
-  }
+  .v4-capability-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .v4-capability-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .v4-how-i-work h2 {

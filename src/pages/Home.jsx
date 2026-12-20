@@ -1,8 +1,10 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
-import { EditorialProjectName, EditorialSectionHeader } from '../components/case-study/EditorialHeader'
-import { EditorialProse } from '../components/case-study/EditorialTypography'
+import { EditorialProjectName } from '../components/case-study/EditorialHeader'
+import EditorialSectionHeading from '../components/EditorialSectionHeading'
+import { interactionColors } from '../data/interactionPalette'
 import Footer from '../components/Footer'
 import { projects } from '../data/home'
 import { engineeringProjects } from '../data/engineeringProjects'
@@ -10,10 +12,24 @@ import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
 
-function ProjectRow({ project, cta }) {
+function ProjectRow({ project, cta, nextColor }) {
   return (
     <li id={project.id} className="v4-project editorial-divider">
-      <Link className="v4-project-row" to={project.to} aria-label={`${project.name} — ${project.description}`}>
+      <Link
+        className="v4-project-row"
+        to={project.to}
+        aria-label={`${project.name} — ${project.description}`}
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'touch') return
+          nextColor(event.currentTarget)
+          event.currentTarget.setAttribute('data-project-hover', '')
+        }}
+        onPointerLeave={(event) => event.currentTarget.removeAttribute('data-project-hover')}
+        onPointerCancel={(event) => event.currentTarget.removeAttribute('data-project-hover')}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(':focus-visible')) nextColor(event.currentTarget)
+        }}
+      >
         <EditorialProjectName as="span">{project.name}</EditorialProjectName>
         <span className="v4-project-copy type-caption" aria-hidden="true">
           <span className="v4-project-description">{project.description}</span>
@@ -24,23 +40,16 @@ function ProjectRow({ project, cta }) {
   )
 }
 
-function ProjectSection({ id, title, caption, items, cta }) {
+function ProjectSection({ id, title, caption, items, cta, nextColor }) {
   return (
     <section id={id} className="v4-section editorial-section" aria-labelledby={`${id}-title`}>
-      <EditorialSectionHeader headingId={`${id}-title`} heading={title} caption={caption} />
+      <EditorialSectionHeading id={`${id}-title`} title={title} caption={caption} />
       <ul className="v4-projects" role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} />)}
+        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} />)}
       </ul>
     </section>
   )
 }
-
-const aboutParagraphs = [
-  'I care about how things work, how they look, and how they make people feel.',
-  'I work across product design, branding, and technology, connecting the big picture with the smallest details. I enjoy taking an idea all the way from an early conversation to a working product. AI and code are a natural part of how I work, allowing me to explore more, experiment freely, and build faster.',
-  'That same curiosity follows me outside of work. I play basketball, make music, and write. I like creating things, figuring things out, and getting a little lost in the process.',
-  [{ emphasis: 'strong', text: 'I design. I build. I play.' }],
-]
 
 const capabilities = [
   'Product Design (UX/UI)',
@@ -54,8 +63,10 @@ const capabilities = [
 function HomeAbout() {
   return (
     <section className="v4-section editorial-section" aria-labelledby="home-about-title">
-      <EditorialSectionHeader headingId="home-about-title" heading="About Me" caption="Autobiography" />
-      <EditorialProse paragraphs={aboutParagraphs} />
+      <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
+      <p className="type-h1 mx-auto w-full max-w-[47rem]">
+        I care about how things work, how they look, and how they make people feel. I design products, build things with code and AI, and enjoy getting a little lost in the process.
+      </p>
     </section>
   )
 }
@@ -63,23 +74,37 @@ function HomeAbout() {
 function WhatIDo() {
   return (
     <section className="v4-section editorial-section" aria-labelledby="what-i-do-title">
-      <EditorialSectionHeader headingId="what-i-do-title" heading="What I Do" caption="The Craft" />
+      <EditorialSectionHeading id="what-i-do-title" title="What I Do" caption="The Craft" />
       <ul className="v4-capability-list type-caption" role="list">
-        {capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+        {capabilities.map((capability) => (
+          <li key={capability}>
+            <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M24 5v38M7.55 14.5l32.9 19m0-19-32.9 19" />
+            </svg>
+            <span>{capability}</span>
+          </li>
+        ))}
       </ul>
     </section>
   )
 }
 
 export default function Home() {
+  const nextIndex = useRef(0)
+
+  function nextColor(row) {
+    row.style.setProperty('--project-interaction', `var(--interaction-${interactionColors[nextIndex.current]})`)
+    nextIndex.current = (nextIndex.current + 1) % interactionColors.length
+  }
+
   return (
     <div className="v4-home" data-shared-editorial="">
       <Navbar />
       <div className="v4-wrap">
         <main>
           <HomeHero />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} cta="View case study" />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} cta="View project" />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} nextColor={nextColor} cta="View case study" />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} nextColor={nextColor} cta="View project" />
           <HomeAbout />
           <WhatIDo />
         </main>

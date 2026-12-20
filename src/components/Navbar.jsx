@@ -1,15 +1,16 @@
 import { Link, NavLink } from 'react-router-dom'
 import HexThemeToggle from './HexThemeToggle'
+import './Navbar.css'
 
 export default function Navbar() {
   return (
-    <header id="site-nav" className="mx-auto w-full max-w-[1440px] px-[var(--spacing-page-x)] max-lg:px-6">
-      <div className="grid min-h-[74px] grid-cols-[1fr_auto_1fr] items-center gap-x-6 max-sm:grid-cols-[1fr_auto] max-sm:pt-1.5">
-        <Link to="/" className="type-caption justify-self-start font-bold hover:underline">GONEN MAATUK</Link>
-        <nav className="type-caption flex gap-x-8 max-sm:order-last max-sm:col-span-2 max-sm:justify-between" aria-label="Main navigation">
-          <NavLink to="/" end className="flex min-h-11 items-center hover:underline">Home</NavLink>
-          <NavLink to="/about" className="flex min-h-11 items-center hover:underline">About</NavLink>
-          <a href="#footer" className="flex min-h-11 items-center hover:underline">Contact</a>
+    <header id="site-nav" className="w-full px-6 md:px-8 lg:px-[var(--spacing-page-x)]">
+      <div className="grid min-h-[74px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-6 max-sm:grid-cols-[1fr_auto] max-sm:pt-1.5">
+        <Link to="/" className="site-nav-action type-caption justify-self-start font-bold"><span className="site-nav-label">GONEN MAATUK</span></Link>
+        <nav className="type-caption flex gap-x-8 max-sm:order-last max-sm:col-span-2 max-sm:justify-center" aria-label="Main navigation">
+          <NavLink to="/" end className="site-nav-action flex min-h-11 items-center"><span className="site-nav-label">Home</span></NavLink>
+          <NavLink to="/about" className="site-nav-action flex min-h-11 items-center"><span className="site-nav-label">About</span></NavLink>
+          <a href="#footer" className="site-nav-action flex min-h-11 items-center"><span className="site-nav-label">Contact</span></a>
         </nav>
         <div className="justify-self-end">
           <HexThemeToggle />

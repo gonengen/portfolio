@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN } from '../data/contact'
+import { interactionColors } from '../data/interactionPalette'
+import './Footer.css'
+
+const footerHeadline = 'Your move.'
+let colorIndex = 0
+const headlineCharacters = Array.from(footerHeadline, (character) => {
+  if (/\s/.test(character)) return { character }
+
+  const index = colorIndex++
+  return { character, color: interactionColors[index % interactionColors.length], delay: index * 35 }
+})
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/gonengen' },
@@ -28,7 +39,22 @@ export default function Footer() {
   return (
     <footer id="footer" className="editorial-divider flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
       <div className="flex flex-col items-start justify-between gap-[var(--spacing-element-y)] lg:flex-row">
-        <p className="type-display">Your move.</p>
+        <p className="type-display">
+          <span className="sr-only">{footerHeadline}</span>
+          <span className="footer-headline" aria-hidden="true">
+            {headlineCharacters.map(({ character, color, delay }, index) => (
+              color ? (
+                <span
+                  className="footer-headline-letter"
+                  key={index}
+                  style={{ '--letter-color': `var(--interaction-${color})`, '--letter-delay': `${delay}ms` }}
+                >
+                  {character}
+                </span>
+              ) : character
+            ))}
+          </span>
+        </p>
         <div className="type-caption flex flex-wrap gap-x-6 gap-y-3">
           <button type="button" className="cursor-pointer text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
             {copied ? 'Copied!' : 'Copy email'}
