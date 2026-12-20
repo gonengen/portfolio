@@ -1,0 +1,41 @@
+.perspective-portrait {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  height: 300svh;
+}
+
+.perspective-portrait-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+}
+
+.perspective-portrait canvas {
+  display: block;
+  width: 100%;
+  height: min(62svh, 650px);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+.perspective-portrait canvas:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspective-portrait,
+  .perspective-portrait-stage {
+    height: auto;
+  }
+
+  .perspective-portrait-stage {
+    position: static;
+  }
+
+  .perspective-portrait canvas {
+    cursor: auto;
+  }
+}
