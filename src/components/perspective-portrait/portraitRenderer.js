@@ -37,11 +37,15 @@ export function createPortraitRenderer(canvas) {
     context.scale(scale, scale)
 
     for (const [index, group] of particles.entries()) {
+      // Keep the bolt legible at mobile density and return to the original
+      // particle size by the time those same marks reach the basketball.
+      const sizeScale = stage === 0 && index === 0 ? 1 + .35 * (1 - progress) : 1
       context.fillStyle = colors[index]
       context.beginPath()
       for (const particle of group) {
         if (compact && particle.index % 2) continue
-        const { positions, depth, drift, radius } = particle
+        const { positions, depth, drift } = particle
+        const radius = particle.radius * sizeScale
         const x = positions[from] + (positions[to] - positions[from]) * progress + depth * wave
         const y = positions[from + 1] + (positions[to + 1] - positions[from + 1]) * progress + drift * wave
         context.moveTo(x + radius, y)

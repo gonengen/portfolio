@@ -5,7 +5,7 @@ const artworkLabels = [
   'Guitar pick with a lightning bolt',
   'Basketball',
   'Heart',
-  'Brain',
+  'Bookmark',
   'Portrait of Gonen Maatuk',
 ]
 const finalStage = artworkLabels.length - 1
@@ -145,7 +145,7 @@ export default function PerspectivePortrait({ insights }) {
   return (
     <section className="perspective-story" ref={trackRef} aria-label="Experiences that shaped me">
       <div className="perspective-story-stage" ref={stageRef}>
-        <canvas className="perspective-story-art" ref={artRef} role="img" aria-label="A guitar pick, basketball, heart and brain transform into a portrait of Gonen Maatuk" />
+        <canvas className="perspective-story-art" ref={artRef} role="img" aria-label="A guitar pick, basketball, heart and bookmark transform into a portrait of Gonen Maatuk" />
         <div className="perspective-story-copy">
           {insights.map(({ id, lead, emphasis }, index) => (
             <div className="perspective-story-panel" key={id}>
