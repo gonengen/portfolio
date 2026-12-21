@@ -61,8 +61,8 @@ export default function Home() {
       <div className="v4-wrap">
         <main>
           <HomeHero trailPaused={workOpen} />
-          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} className="v4-section" sharedPreviousColor={previousColor} mobileLayout cta="Case study" />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} className="v4-section" sharedPreviousColor={previousColor} mobileLayout cta="Project" />
+          <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} className="v4-section" sharedPreviousColor={previousColor} cta="Case study" />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} className="v4-section" sharedPreviousColor={previousColor} cta="Project" />
           <HomeAbout />
           <WhatIDo />
         </main>

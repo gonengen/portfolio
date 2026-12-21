@@ -7,7 +7,7 @@ import Icon from './Icon'
 import outwardArrow from '@assets/Icons/Property 1=call_made.svg'
 import './ProjectSection.css'
 
-function ProjectRow({ project, cta, nextColor, useHeadline, mobileLayout }) {
+function ProjectRow({ project, cta, nextColor, useHeadline }) {
   return (
     <li id={project.id} className="v4-project editorial-divider">
       <Link
@@ -30,7 +30,7 @@ function ProjectRow({ project, cta, nextColor, useHeadline, mobileLayout }) {
         ) : (
           <EditorialProjectName as="span">{project.name}</EditorialProjectName>
         )}
-        {mobileLayout && <Icon src={outwardArrow} className="v4-project-mobile-arrow size-[1em]" />}
+        <Icon src={outwardArrow} className="v4-project-mobile-arrow size-[1em]" />
         <span className="v4-project-copy type-caption" aria-hidden="true">
           <span className="v4-project-description">{project.description}</span>
           <span className="v4-project-cta">{cta} ↗</span>
@@ -40,7 +40,7 @@ function ProjectRow({ project, cta, nextColor, useHeadline, mobileLayout }) {
   )
 }
 
-export default function ProjectSection({ id, title, caption, items, cta, className = '', sharedPreviousColor, useHeadline = false, mobileLayout = false }) {
+export default function ProjectSection({ id, title, caption, items, cta, className = '', sharedPreviousColor, useHeadline = false }) {
   const localPreviousColor = useRef(null)
   const previousColor = sharedPreviousColor ?? localPreviousColor
 
@@ -53,8 +53,8 @@ export default function ProjectSection({ id, title, caption, items, cta, classNa
   return (
     <section id={id} className={`editorial-section flex flex-col ${className}`.trim()} aria-labelledby={`${id}-title`}>
       <EditorialSectionHeading id={`${id}-title`} title={title} caption={caption} />
-      <ul className={mobileLayout ? 'v4-projects v4-projects--mobile' : 'v4-projects'} role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} useHeadline={useHeadline} mobileLayout={mobileLayout} />)}
+      <ul className="v4-projects" role="list">
+        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} useHeadline={useHeadline} />)}
       </ul>
     </section>
   )
