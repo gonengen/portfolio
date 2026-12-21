@@ -1,54 +1,96 @@
-.perspective-portrait {
-  --portrait-canvas-height: min(62svh, 650px);
-  --portrait-scale: min(100cqi / 550, 1200px / 550, var(--portrait-canvas-height) / 570);
-  /* Vertical extents of the edge-on marks in the approved geometry. */
-  --portrait-top-extent: 251.5865;
-  --portrait-bottom-extent: 264.413;
-  --portrait-gap: 64px;
-  --portrait-start-margin: calc(var(--portrait-gap) - var(--portrait-canvas-height) / 2 + var(--portrait-scale) * var(--portrait-top-extent));
-  width: 100%;
-  max-width: 1200px;
-  height: calc(var(--portrait-canvas-height) + 175svh);
-  margin-inline: auto;
-  margin-block:
-    var(--portrait-start-margin)
-    calc(var(--portrait-gap) - var(--portrait-canvas-height) / 2 + var(--portrait-scale) * var(--portrait-bottom-extent));
+.perspective-story {
+  --story-travel: 410svh;
+  margin-block: 128px;
+  min-width: 0;
+  height: calc(100svh + var(--story-travel));
 }
 
-.perspective-portrait-stage {
+.perspective-story-stage {
   position: sticky;
-  top: clamp(0px, var(--portrait-start-margin), calc((100svh - var(--portrait-canvas-height)) / 2));
+  inset-block-start: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--spacing-element-y);
+  height: 100svh;
 }
 
-@media (width >= 768px) {
-  .perspective-portrait { --portrait-gap: 128px; }
-}
-
-.perspective-portrait canvas {
+.perspective-story canvas {
   display: block;
   width: 100%;
-  height: var(--portrait-canvas-height);
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
+  height: min(68svh, 650px);
 }
 
-.perspective-portrait canvas:active {
-  cursor: grabbing;
+.perspective-story .perspective-story-still { display: none; }
+
+.perspective-story-copy {
+  display: grid;
+  min-width: 0;
+  overflow: clip;
 }
+
+.perspective-story-panel {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.perspective-story-panel:first-child {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.perspective-story-lead {
+  color: color-mix(in srgb, var(--theme-content-main) 80%, var(--theme-surface));
+}
+
+@media (width < 768px) {
+  .perspective-story {
+    --story-travel: 460svh;
+    margin-block: 64px;
+  }
+
+  .perspective-story-stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: var(--spacing-tight-x);
+  }
+
+  .perspective-story canvas { height: min(40svh, 24rem); }
+  .perspective-story-panel { align-self: start; }
+}
+
+.perspective-story[data-static] {
+  height: auto;
+}
+
+.perspective-story[data-static] :is(.perspective-story-stage, .perspective-story-copy) {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--spacing-stack);
+  height: auto;
+  overflow: visible;
+}
+
+.perspective-story[data-static] .perspective-story-panel {
+  display: grid;
+  grid-area: auto;
+  gap: var(--spacing-tight-x);
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+
+.perspective-story[data-static] .perspective-story-art { display: none; }
+.perspective-story[data-static] .perspective-story-still { display: block; }
+.perspective-story[data-static] .perspective-story-panel p { width: min(100%, 47rem); margin-inline: auto; }
+.perspective-story[data-static] .perspective-story-final { grid-row: 2; }
 
 @media (prefers-reduced-motion: reduce) {
-  .perspective-portrait {
-    /* The front-facing asterisk tips have slightly different extents. */
-    --portrait-top-extent: 251.1328;
-    --portrait-bottom-extent: 264.0629;
+  .perspective-story:not([data-static]) {
     height: auto;
-  }
-
-  .perspective-portrait-stage {
-    position: static;
-  }
-
-  .perspective-portrait canvas {
-    cursor: auto;
   }
 }

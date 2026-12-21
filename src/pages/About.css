@@ -1,21 +1,4 @@
 .about-page .page-shell {
   padding-block-start: 0;
-}
-
-.about-page .page-shell > main {
-  container-type: inline-size;
   row-gap: 0;
-}
-
-.about-facts {
-  display: grid;
-  column-gap: var(--spacing-stack);
-}
-
-.about-fact-lead {
-  color: color-mix(in srgb, var(--theme-content-main) 80%, var(--theme-surface));
-}
-
-@media (min-width: 48rem) {
-  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

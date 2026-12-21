@@ -1,162 +1,164 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import './PerspectivePortrait.css'
 
-const snapAngles = [-90, 0, 90]
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const smoothstep = (value) => value * value * (3 - 2 * value)
+const artworkLabels = [
+  'Guitar pick with a lightning bolt',
+  'Basketball',
+  'Heart',
+  'Brain',
+  'Portrait of Gonen Maatuk',
+]
+const finalStage = artworkLabels.length - 1
+const readingHold = .68
+const finalHold = 1.08
+const clamp = (value) => Math.max(0, Math.min(1, value))
+const ease = (value) => value * value * (3 - 2 * value)
 
-function scrollAngle(progress) {
-  if (progress < .4) return -90 * (1 - smoothstep(progress / .4))
-  if (progress <= .6) return 0
-  return 90 * smoothstep((progress - .6) / .4)
+function storyFrame(progress) {
+  const elapsed = progress * (finalStage + finalHold)
+  const stage = Math.min(finalStage, Math.floor(elapsed))
+  const transition = stage === finalStage ? 0 : clamp((elapsed - stage - readingHold) / (1 - readingHold))
+  return { stage, transition }
 }
 
-export default function PerspectivePortrait() {
+export default function PerspectivePortrait({ insights }) {
   const trackRef = useRef(null)
   const stageRef = useRef(null)
-  const canvasRef = useRef(null)
+  const artRef = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const track = trackRef.current
-    const stage = stageRef.current
-    const canvas = canvasRef.current
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-    let render, loading
-    let visible = false
+    const stageElement = stageRef.current
+    const art = artRef.current
+    const panels = [...stageElement.querySelectorAll('.perspective-story-panel')]
+    const stills = [...stageElement.querySelectorAll('.perspective-story-still')]
+    const staticPreference = matchMedia('(prefers-reduced-motion: reduce), (max-height: 520px)')
+    const mobile = matchMedia('(width < 768px)')
+    const visible = new Set()
+    const renders = new Map()
+    const lastFrames = new Map()
+    let rendererModule
+    let loading
     let disposed = false
     let frame = 0
-    let pointer = null
-    let position = 0
-    let manualAngle = null
-    let angle = -90
-    let snapping = false
-    let renderedAngle, renderedWidth, renderedHeight, renderedRatio
-    let scrollPosition = window.scrollY
 
-    function schedule() {
-      if (visible && !document.hidden && render && !frame) frame = requestAnimationFrame(draw)
+    function paint(canvas, stage, progress) {
+      const width = canvas.clientWidth
+      const height = canvas.clientHeight
+      if (!width || !height) return
+      const key = [stage, progress, width, height, window.devicePixelRatio].join(':')
+      if (lastFrames.get(canvas) === key) return
+      if (!renders.has(canvas)) renders.set(canvas, rendererModule.createPortraitRenderer(canvas))
+      renders.get(canvas)(stage, progress, width, height)
+      lastFrames.set(canvas, key)
     }
 
     function draw() {
       frame = 0
-      if (!visible || document.hidden) return
-      const width = canvas.clientWidth
-      const height = canvas.clientHeight
-      if (!width || !height) return
-
-      const distance = Math.max(1, track.offsetHeight - stage.offsetHeight)
-      const stickyTop = Number.parseFloat(getComputedStyle(stage).top)
-      const progress = clamp((stickyTop - track.getBoundingClientRect().top) / distance, 0, 1)
-      const target = reducedMotion.matches ? 0 : manualAngle ?? scrollAngle(progress)
-      angle = snapping && Math.abs(target - angle) > .04 ? angle + (target - angle) * .22 : target
-      const ratio = window.devicePixelRatio
-      if (angle !== renderedAngle || width !== renderedWidth || height !== renderedHeight || ratio !== renderedRatio) {
-        render(angle, width, height)
-        renderedAngle = angle
-        renderedWidth = width
-        renderedHeight = height
-        renderedRatio = ratio
-      }
-      snapping = angle !== target
-      if (snapping) schedule()
-    }
-
-    function scroll() {
-      if (window.scrollY === scrollPosition) return
-      scrollPosition = window.scrollY
-      if (pointer === null) {
-        manualAngle = null
-        snapping = false
-      }
-      schedule()
-    }
-
-    function start(event) {
-      if (reducedMotion.matches || pointer !== null || event.button !== 0 || !render) return
-      pointer = event.pointerId
-      position = event.clientX
-      manualAngle = angle
-      snapping = false
-      canvas.setPointerCapture(pointer)
-    }
-
-    function move(event) {
-      if (event.pointerId !== pointer) return
-      manualAngle = clamp(manualAngle + (event.clientX - position) * .5, -90, 90)
-      position = event.clientX
-      schedule()
-    }
-
-    function stop(event) {
-      if (event.pointerId !== pointer) return
-      pointer = null
-      const snap = snapAngles.find((point) => Math.abs(point - manualAngle) <= 9)
-      if (snap !== undefined) {
-        manualAngle = snap
-        snapping = true
-        schedule()
-      }
-    }
-
-    function preferenceChanged() {
-      if (pointer !== null && canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer)
-      pointer = null
-      manualAngle = null
-      snapping = false
-      schedule()
-    }
-
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (!visible) {
-        cancelAnimationFrame(frame)
-        frame = 0
+      if (document.hidden) return
+      if (staticPreference.matches) {
+        stills.forEach((canvas, index) => {
+          if (visible.has(canvas)) paint(canvas, index, 0)
+        })
         return
       }
-      loading ??= import('./portraitRenderer').then(({ createPortraitRenderer }) => {
-        if (disposed) return
-        render = createPortraitRenderer(canvas)
-        schedule()
-      }).catch((error) => {
-        loading = null
-        console.error('Could not load the portrait artwork.', error)
+      if (!visible.has(stageElement)) return
+
+      const travel = Math.max(1, track.offsetHeight - stageElement.offsetHeight)
+      const { stage, transition } = storyFrame(clamp(-track.getBoundingClientRect().top / travel))
+      const amount = ease(transition)
+      paint(art, stage, amount)
+      const center = stage === finalStage ? 1 : stage === finalStage - 1 ? amount : 0
+      const dx = (stageElement.clientWidth - art.clientWidth) / 2 - art.offsetLeft
+      const dy = (stageElement.clientHeight - art.clientHeight) / 2 - art.offsetTop
+      art.style.translate = `${center * dx}px ${center * dy}px`
+      track.dataset.stage = String(stage)
+
+      panels.forEach((panel, index) => {
+        const outgoing = index === stage
+        const incoming = index === stage + 1
+        const opacity = outgoing ? 1 - ease(clamp(transition / .52)) : incoming ? ease(clamp((transition - .48) / .52)) : 0
+        const movement = outgoing ? -18 * amount : incoming ? 18 * (1 - amount) : 0
+        panel.style.opacity = opacity
+        panel.style.pointerEvents = opacity > .5 ? 'auto' : 'none'
+        panel.style.transform = mobile.matches ? `translateX(${movement}%)` : ''
       })
+    }
+
+    function schedule() {
+      if (!visible.size || document.hidden) return
+      if (!rendererModule) {
+        loading ??= import('./portraitRenderer').then((module) => {
+          if (disposed) return
+          rendererModule = module
+          schedule()
+        }).catch((error) => {
+          if (!disposed) console.error('Unable to load About artwork.', error)
+        })
+      } else if (!frame) {
+        frame = requestAnimationFrame(draw)
+      }
+    }
+
+    const intersection = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
       schedule()
     })
+
+    function updateLayout() {
+      track.toggleAttribute('data-static', staticPreference.matches)
+      intersection.disconnect()
+      visible.clear()
+      if (staticPreference.matches) {
+        window.removeEventListener('scroll', schedule)
+        stills.forEach((canvas) => intersection.observe(canvas))
+      } else {
+        window.addEventListener('scroll', schedule, { passive: true })
+        intersection.observe(stageElement)
+      }
+    }
+
     const resize = new ResizeObserver(schedule)
-    intersection.observe(canvas)
-    resize.observe(canvas)
-    window.addEventListener('scroll', scroll, { passive: true })
+    resize.observe(stageElement)
+    resize.observe(art)
+    staticPreference.addEventListener('change', updateLayout)
+    mobile.addEventListener('change', schedule)
     window.addEventListener('resize', schedule, { passive: true })
     document.addEventListener('visibilitychange', schedule)
-    reducedMotion.addEventListener('change', preferenceChanged)
-    canvas.addEventListener('pointerdown', start)
-    canvas.addEventListener('pointermove', move)
-    canvas.addEventListener('pointerup', stop)
-    canvas.addEventListener('pointercancel', stop)
-    canvas.addEventListener('lostpointercapture', stop)
+    updateLayout()
 
     return () => {
       disposed = true
       cancelAnimationFrame(frame)
       intersection.disconnect()
       resize.disconnect()
-      window.removeEventListener('scroll', scroll)
+      staticPreference.removeEventListener('change', updateLayout)
+      mobile.removeEventListener('change', schedule)
+      window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       document.removeEventListener('visibilitychange', schedule)
-      reducedMotion.removeEventListener('change', preferenceChanged)
-      canvas.removeEventListener('pointerdown', start)
-      canvas.removeEventListener('pointermove', move)
-      canvas.removeEventListener('pointerup', stop)
-      canvas.removeEventListener('pointercancel', stop)
-      canvas.removeEventListener('lostpointercapture', stop)
     }
   }, [])
 
   return (
-    <section className="perspective-portrait" ref={trackRef} aria-label="Portrait artwork">
-      <div className="perspective-portrait-stage" ref={stageRef}>
-        <canvas ref={canvasRef} role="img" aria-label="Portrait of Gonen Maatuk formed from colored asterisks" />
+    <section className="perspective-story" ref={trackRef} aria-label="Experiences that shaped me">
+      <div className="perspective-story-stage" ref={stageRef}>
+        <canvas className="perspective-story-art" ref={artRef} role="img" aria-label="A guitar pick, basketball, heart and brain transform into a portrait of Gonen Maatuk" />
+        <div className="perspective-story-copy">
+          {insights.map(({ id, lead, emphasis }, index) => (
+            <div className="perspective-story-panel" key={id}>
+              <canvas className="perspective-story-still" role="img" aria-label={artworkLabels[index]} />
+              <p className="type-body">
+                <span className="perspective-story-lead">{lead}</span>{' '}
+                <em className="type-body-quote">{emphasis}</em>
+              </p>
+            </div>
+          ))}
+        </div>
+        <canvas className="perspective-story-still perspective-story-final" role="img" aria-label={artworkLabels[finalStage]} />
       </div>
     </section>
   )
