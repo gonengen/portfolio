@@ -12,11 +12,6 @@
   column-gap: var(--spacing-stack);
 }
 
-.about-facts .discipline-tile {
-  justify-content: start;
-  padding: var(--spacing-page-y) 0;
-}
-
 .about-fact-lead {
   color: color-mix(in srgb, var(--theme-content-main) 80%, var(--theme-surface));
 }
