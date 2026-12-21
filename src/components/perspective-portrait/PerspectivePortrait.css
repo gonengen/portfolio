@@ -9,7 +9,8 @@
   position: sticky;
   inset-block-start: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --story-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-columns: var(--story-columns);
   align-items: center;
   gap: var(--spacing-element-y);
   height: 100svh;
@@ -21,20 +22,37 @@
   height: min(68svh, 650px);
 }
 
+.perspective-story-art {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 .perspective-story .perspective-story-still { display: none; }
 
 .perspective-story-copy {
   display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: var(--story-columns);
+  column-gap: var(--spacing-element-y);
   min-width: 0;
   overflow: clip;
+  pointer-events: none;
 }
 
 .perspective-story-panel {
-  grid-area: 1 / 1;
+  grid-column: 3;
+  grid-row: 1;
   align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 20rem;
+  min-width: 0;
   opacity: 0;
   pointer-events: none;
 }
+
+.perspective-story-panel:nth-child(even) { grid-column: 1; }
 
 .perspective-story-panel:first-child {
   opacity: 1;
@@ -52,13 +70,19 @@
   }
 
   .perspective-story-stage {
-    grid-template-columns: minmax(0, 1fr);
+    --story-columns: minmax(0, 1fr);
     align-content: center;
     gap: var(--spacing-tight-x);
   }
 
   .perspective-story canvas { height: min(40svh, 24rem); }
-  .perspective-story-panel { align-self: start; }
+  .perspective-story-art { grid-column: 1; }
+  .perspective-story-copy { grid-row: 2; }
+  .perspective-story-panel {
+    grid-column: 1;
+    align-self: start;
+    max-width: none;
+  }
 }
 
 .perspective-story[data-static] {
@@ -78,12 +102,14 @@
 .perspective-story[data-static] .perspective-story-panel {
   display: grid;
   grid-area: auto;
+  max-width: none;
   gap: var(--spacing-tight-x);
   opacity: 1 !important;
   transform: none !important;
-  pointer-events: auto;
+  pointer-events: auto !important;
 }
 
+.perspective-story[data-static] .perspective-story-copy { grid-area: auto; }
 .perspective-story[data-static] .perspective-story-art { display: none; }
 .perspective-story[data-static] .perspective-story-still { display: block; }
 .perspective-story[data-static] .perspective-story-panel p { width: min(100%, 47rem); margin-inline: auto; }

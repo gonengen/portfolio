@@ -68,20 +68,19 @@ export default function PerspectivePortrait({ insights }) {
       const { stage, transition } = storyFrame(clamp(-track.getBoundingClientRect().top / travel))
       const amount = ease(transition)
       paint(art, stage, amount)
-      const center = stage === finalStage ? 1 : stage === finalStage - 1 ? amount : 0
-      const dx = (stageElement.clientWidth - art.clientWidth) / 2 - art.offsetLeft
-      const dy = (stageElement.clientHeight - art.clientHeight) / 2 - art.offsetTop
-      art.style.translate = `${center * dx}px ${center * dy}px`
       track.dataset.stage = String(stage)
 
       panels.forEach((panel, index) => {
         const outgoing = index === stage
         const incoming = index === stage + 1
         const opacity = outgoing ? 1 - ease(clamp(transition / .52)) : incoming ? ease(clamp((transition - .48) / .52)) : 0
-        const movement = outgoing ? -18 * amount : incoming ? 18 * (1 - amount) : 0
+        const side = index % 2 === 0 ? 1 : -1
+        const movement = mobile.matches
+          ? outgoing ? -18 * amount : incoming ? 18 * (1 - amount) : 0
+          : side * (outgoing ? 12 * amount : incoming ? 12 * (1 - amount) : 0)
         panel.style.opacity = opacity
         panel.style.pointerEvents = opacity > .5 ? 'auto' : 'none'
-        panel.style.transform = mobile.matches ? `translateX(${movement}%)` : ''
+        panel.style.transform = `translateX(${movement}%)`
       })
     }
 
