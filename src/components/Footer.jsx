@@ -6,6 +6,7 @@ import copyIcon from '@assets/Icons/Property 1=content_copy.svg'
 import './Footer.css'
 
 const footerHeadline = 'Your move.'
+const mobileScrollQuery = '(width < 768px) and (hover: none)'
 let colorIndex = 0
 const headlineCharacters = Array.from(footerHeadline, (character) => {
   if (/\s/.test(character)) return { character }
@@ -21,24 +22,60 @@ const socialLinks = [
   { label: 'Dribbble', href: 'https://dribbble.com/gonen-maatuk' },
 ]
 
+function applyHeadlineColors(headline, previousFirstColor) {
+  let previous = previousFirstColor
+  let firstColor
+  headline.querySelectorAll('.footer-headline-letter').forEach((letter, index) => {
+    const color = pickInteractionColor(previous)
+    if (index === 0) firstColor = color
+    letter.style.setProperty('--letter-color', `var(--palette-${color})`)
+    previous = color
+  })
+  return firstColor
+}
+
 export default function Footer() {
   const [copied, setCopied] = useState(false)
   const resetCopy = useRef(null)
+  const headingRef = useRef(null)
+  const headlineRef = useRef(null)
   const previousFirstColor = useRef(null)
 
   function colorHeadline(event) {
     if (event.pointerType === 'touch') return
 
     const headline = event.currentTarget
-    let previous = previousFirstColor.current
-    headline.querySelectorAll('.footer-headline-letter').forEach((letter, index) => {
-      const color = pickInteractionColor(previous)
-      if (index === 0) previousFirstColor.current = color
-      letter.style.setProperty('--letter-color', `var(--palette-${color})`)
-      previous = color
-    })
+    previousFirstColor.current = applyHeadlineColors(headline, previousFirstColor.current)
     headline.setAttribute('data-color-hover', '')
   }
+
+  useEffect(() => {
+    const heading = headingRef.current
+    const headline = headlineRef.current
+    const mobile = window.matchMedia(mobileScrollQuery)
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!mobile.matches) return
+      if (entry.intersectionRatio === 1 && !headline.hasAttribute('data-color-scroll')) {
+        previousFirstColor.current = applyHeadlineColors(headline, previousFirstColor.current)
+        headline.setAttribute('data-color-scroll', '')
+      } else if (entry.intersectionRatio === 0) {
+        headline.removeAttribute('data-color-scroll')
+      }
+    }, { threshold: [0, 1] })
+
+    function updateObservation() {
+      observer.disconnect()
+      if (mobile.matches) observer.observe(heading)
+      else headline.removeAttribute('data-color-scroll')
+    }
+
+    updateObservation()
+    mobile.addEventListener('change', updateObservation)
+    return () => {
+      mobile.removeEventListener('change', updateObservation)
+      observer.disconnect()
+    }
+  }, [])
 
   useEffect(() => () => window.clearTimeout(resetCopy.current), [])
 
@@ -56,9 +93,10 @@ export default function Footer() {
   return (
     <footer id="footer" className="flex flex-col gap-[var(--spacing-element-x)] py-[var(--spacing-stack)]">
       <div className="flex flex-col items-start justify-between gap-[var(--spacing-element-y)] lg:flex-row">
-        <p className="type-display">
+        <p ref={headingRef} className="type-display">
           <span className="sr-only">{footerHeadline}</span>
           <span
+            ref={headlineRef}
             className="footer-headline"
             aria-hidden="true"
             onPointerEnter={colorHeadline}

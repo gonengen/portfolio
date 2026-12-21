@@ -9,6 +9,17 @@
   .footer-headline[data-color-hover] .footer-headline-letter { transition-delay: var(--letter-delay); }
 }
 
+@media (width < 768px) and (hover: none) {
+  .footer-headline[data-color-scroll] .footer-headline-letter {
+    color: var(--letter-color);
+  }
+}
+
+@media (width < 768px) and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .footer-headline-letter { transition: color 250ms ease-in-out; }
+  .footer-headline[data-color-scroll] .footer-headline-letter { transition-delay: var(--letter-delay); }
+}
+
 .footer-contact-divider {
   height: 1em;
   border-inline-start: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
