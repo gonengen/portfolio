@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { projects } from '../data/home'
 import { pickInteractionColor } from '../data/interactionPalette'
 import HexThemeToggle from './HexThemeToggle'
+import './SiteActionUnderline.css'
 import './Navbar.css'
 
 const hideScrollThreshold = 8

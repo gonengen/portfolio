@@ -3,6 +3,7 @@ import { EMAIL, LINKEDIN } from '../data/contact'
 import { pickInteractionColor } from '../data/interactionPalette'
 import Icon from './Icon'
 import copyIcon from '@assets/Icons/Property 1=content_copy.svg'
+import './SiteActionUnderline.css'
 import './Footer.css'
 
 const footerHeadline = 'Your move.'
@@ -117,16 +118,18 @@ export default function Footer() {
           </span>
         </p>
         <div className="type-caption flex flex-wrap items-center gap-x-3 gap-y-3">
-          <button type="button" className="inline-flex cursor-pointer items-center gap-[var(--spacing-inner)] text-left hover:underline" onClick={handleCopyEmail} aria-live="polite">
+          <button type="button" className="inline-flex cursor-pointer items-center gap-[var(--spacing-inner)] text-left site-nav-action" onClick={handleCopyEmail} aria-live="polite">
             <Icon src={copyIcon} className="size-[1em]" />
-            {copied ? 'Copied!' : 'Copy email'}
+            <span className="site-nav-label">{copied ? 'Copied!' : 'Copy email'}</span>
           </button>
           <span className="footer-contact-divider" aria-hidden="true" />
-          <a className="hover:underline" href={LINKEDIN}>LinkedIn ↗</a>
+          <a className="site-nav-action" href={LINKEDIN}><span className="site-nav-label">LinkedIn ↗</span></a>
         </div>
       </div>
       <nav className="type-caption editorial-divider flex flex-wrap gap-x-6 gap-y-3 pt-[var(--spacing-element-y)]" aria-label="Social links">
-        {socialLinks.map(({ label, href }) => <a key={label} className="hover:underline" href={href}>{label} ↗</a>)}
+        {socialLinks.map(({ label, href }) => (
+          <a key={label} className="site-nav-action" href={href}><span className="site-nav-label">{label} ↗</span></a>
+        ))}
       </nav>
     </footer>
   )
