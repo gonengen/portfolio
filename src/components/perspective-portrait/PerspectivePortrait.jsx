@@ -11,12 +11,13 @@ const artworkLabels = [
 const finalStage = artworkLabels.length - 1
 const readingHold = .68
 const finalHold = 1.08
-const previousMorphDistance = .32
-const morphDistance = previousMorphDistance * 1.7
+const originalMorphDistance = .32
+const previewMorphDistance = originalMorphDistance * 1.7
+const morphDistance = previewMorphDistance * 1.7
 const stageDistance = readingHold + morphDistance
 const storyDistance = finalStage * stageDistance + finalHold
 // Extend the sticky track by the added morph distance only.
-const travelScale = storyDistance / (finalStage * (readingHold + previousMorphDistance) + finalHold)
+const travelScale = storyDistance / (finalStage * (readingHold + originalMorphDistance) + finalHold)
 const clamp = (value) => Math.max(0, Math.min(1, value))
 const ease = (value) => value * value * (3 - 2 * value)
 
@@ -48,6 +49,14 @@ export default function PerspectivePortrait({ insights }) {
     let disposed = false
     let frame = 0
 
+    function readColors() {
+      const style = getComputedStyle(track)
+      return ['--theme-content-main', '--palette-red', '--palette-blue', '--palette-lilac', '--palette-green']
+        .map((token) => style.getPropertyValue(token).trim())
+    }
+
+    let colors = readColors()
+
     function paint(canvas, stage, progress) {
       const width = canvas.clientWidth
       const height = canvas.clientHeight
@@ -55,7 +64,7 @@ export default function PerspectivePortrait({ insights }) {
       const key = [stage, progress, width, height, window.devicePixelRatio].join(':')
       if (lastFrames.get(canvas) === key) return
       if (!renders.has(canvas)) renders.set(canvas, rendererModule.createPortraitRenderer(canvas))
-      renders.get(canvas)(stage, progress, width, height)
+      renders.get(canvas)(stage, progress, width, height, colors)
       lastFrames.set(canvas, key)
     }
 
@@ -127,6 +136,13 @@ export default function PerspectivePortrait({ insights }) {
       }
     }
 
+    const theme = new MutationObserver(() => {
+      colors = readColors()
+      lastFrames.clear()
+      schedule()
+    })
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
     const resize = new ResizeObserver(schedule)
     resize.observe(stageElement)
     resize.observe(art)
@@ -141,6 +157,7 @@ export default function PerspectivePortrait({ insights }) {
       cancelAnimationFrame(frame)
       intersection.disconnect()
       resize.disconnect()
+      theme.disconnect()
       staticPreference.removeEventListener('change', updateLayout)
       mobile.removeEventListener('change', schedule)
       window.removeEventListener('scroll', schedule)
