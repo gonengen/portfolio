@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN } from '../data/contact'
 import { pickInteractionColor } from '../data/interactionPalette'
-import Icon from './Icon'
-import copyIcon from '@assets/Icons/Property 1=content_copy.svg'
 import './SiteActionUnderline.css'
 import './Footer.css'
 
@@ -119,7 +117,9 @@ export default function Footer() {
         </p>
         <div className="type-caption flex flex-wrap items-center gap-x-3 gap-y-3">
           <button type="button" className="inline-flex cursor-pointer items-center gap-[var(--spacing-inner)] text-left site-nav-action" onClick={handleCopyEmail} aria-live="polite">
-            <Icon src={copyIcon} className="size-[1em]" />
+            <svg aria-hidden="true" className="size-[1em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M12 2.5v19M3.77 7.25l16.46 9.5m0-9.5-16.46 9.5" />
+            </svg>
             <span className="site-nav-label">{copied ? 'Copied!' : 'Copy email'}</span>
           </button>
           <span className="footer-contact-divider" aria-hidden="true" />

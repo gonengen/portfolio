@@ -30,6 +30,7 @@ export default function HomeHero({ trailPaused }) {
           <EditorialSectionHeading
             as="p"
             showDivider={false}
+            tone="primary"
             title={(
               <>
                 <span className="md:hidden">Hey, I&apos;m Gonen.</span>

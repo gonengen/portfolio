@@ -44,8 +44,8 @@ export function EditorialProjectHeader({
 export function EditorialSectionHeader({ heading, headingId, caption, children }) {
   return (
     <div className="editorial-section-header editorial-divider grid gap-[var(--spacing-inner)] pt-[var(--spacing-element-y)] md:grid-cols-3 md:gap-[var(--spacing-element-x)]">
-      <h2 id={headingId} className="type-caption">{heading}</h2>
-      {caption && <p className="type-caption md:col-span-2 md:text-right">{caption}</p>}
+      <h2 id={headingId} className="type-caption text-secondary">{heading}</h2>
+      {caption && <p className="type-caption text-secondary md:col-span-2 md:text-right">{caption}</p>}
       {children}
     </div>
   )

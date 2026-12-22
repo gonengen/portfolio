@@ -9,10 +9,6 @@
   gap: var(--spacing-inner);
 }
 
-.editorial-header-meta img {
-  flex: none;
-}
-
 [data-shared-editorial] {
   --editorial-section-gap: 2rem;
   gap: var(--editorial-section-gap);

@@ -6,6 +6,7 @@ import EditorialScrollStack from './EditorialScrollStack'
 import EditorialMedia from './EditorialMedia'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
+import Icon from '../Icon'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
@@ -146,7 +147,7 @@ export default function EditorialCaseStudy({ data }) {
           nameAside={sharedEditorial ? (
             <div className="editorial-header-meta type-caption">
               <span>{data.category}</span>
-              <img src={faceIcon} width="24" height="24" alt="" />
+              <Icon src={faceIcon} />
               <span>{data.role}</span>
             </div>
           ) : categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
