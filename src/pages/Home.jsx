@@ -42,7 +42,7 @@ function WhatIDo() {
       <EditorialSectionHeading id="what-i-do-title" title="What I Do" caption="The Craft" />
       <ul className="v4-capability-list type-caption" role="list">
         {capabilities.map((capability) => (
-          <DisciplineTile key={capability}>
+          <DisciplineTile key={capability} asteriskVariant="playful">
             <span>{capability}</span>
           </DisciplineTile>
         ))}
