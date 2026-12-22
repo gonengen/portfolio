@@ -5,6 +5,8 @@ import './Asterisk.css'
 const maximumSpeed = 180
 const acceleration = maximumSpeed / 3
 const braking = maximumSpeed / 1.6
+const restDuration = .28
+const armSpacing = 60
 
 export default function Asterisk({ variant = 'simple', hoverTarget }) {
   const mark = useRef(null)
@@ -23,6 +25,7 @@ export default function Asterisk({ variant = 'simple', hoverTarget }) {
     let previousTime = 0
     let frame = 0
     let interval = 0
+    let settling = null
 
     function changeColor() {
       const color = pickInteractionColor(previousColor.current)
@@ -33,6 +36,21 @@ export default function Asterisk({ variant = 'simple', hoverTarget }) {
     function spin(now) {
       const elapsed = Math.min((now - previousTime) / 1000, .1)
       previousTime = now
+      if (!hovered && settling) {
+        settling.elapsed = Math.min(restDuration, settling.elapsed + elapsed)
+        const progress = settling.elapsed / restDuration
+        const eased = progress * progress * (3 - 2 * progress)
+        angle = settling.start + settling.distance * eased
+        velocity = settling.distance * 6 * progress * (1 - progress) / restDuration
+        if (progress === 1) {
+          resetOrientation()
+          return
+        }
+        shape.style.rotate = `${angle}deg`
+        frame = requestAnimationFrame(spin)
+        return
+      }
+
       const target = hovered ? maximumSpeed : 0
       const rate = hovered ? acceleration : braking
       const rampTime = Math.min(elapsed, Math.abs(target - velocity) / rate)
@@ -40,7 +58,20 @@ export default function Asterisk({ variant = 'simple', hoverTarget }) {
       angle = (angle + (velocity + nextVelocity) * rampTime / 2 + target * (elapsed - rampTime)) % 360
       velocity = nextVelocity
       shape.style.rotate = `${angle}deg`
-      frame = hovered || velocity > 0 ? requestAnimationFrame(spin) : 0
+      if (!hovered && velocity === 0) {
+        // The six arms look identical at each 60-degree interval.
+        const distance = Math.round(angle / armSpacing) * armSpacing - angle
+        settling = { start: angle, distance, elapsed: 0 }
+      }
+      frame = requestAnimationFrame(spin)
+    }
+
+    function resetOrientation() {
+      settling = null
+      angle = 0
+      velocity = 0
+      frame = 0
+      shape.style.removeProperty('rotate')
     }
 
     function syncMotion() {
@@ -51,8 +82,7 @@ export default function Asterisk({ variant = 'simple', hoverTarget }) {
       }
       if (preference.matches) {
         cancelAnimationFrame(frame)
-        frame = 0
-        velocity = 0
+        resetOrientation()
         return
       }
       if (!hovered) return
@@ -66,6 +96,7 @@ export default function Asterisk({ variant = 'simple', hoverTarget }) {
     function enter(event) {
       if (event.pointerType === 'touch' || hovered) return
       hovered = true
+      settling = null
       changeColor()
       icon.setAttribute('data-asterisk-hover', '')
       syncMotion()
