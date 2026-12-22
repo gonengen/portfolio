@@ -11,13 +11,19 @@ const artworkLabels = [
 const finalStage = artworkLabels.length - 1
 const readingHold = .68
 const finalHold = 1.08
+const previousMorphDistance = .32
+const morphDistance = previousMorphDistance * 1.7
+const stageDistance = readingHold + morphDistance
+const storyDistance = finalStage * stageDistance + finalHold
+// Extend the sticky track by the added morph distance only.
+const travelScale = storyDistance / (finalStage * (readingHold + previousMorphDistance) + finalHold)
 const clamp = (value) => Math.max(0, Math.min(1, value))
 const ease = (value) => value * value * (3 - 2 * value)
 
 function storyFrame(progress) {
-  const elapsed = progress * (finalStage + finalHold)
-  const stage = Math.min(finalStage, Math.floor(elapsed))
-  const transition = stage === finalStage ? 0 : clamp((elapsed - stage - readingHold) / (1 - readingHold))
+  const elapsed = progress * storyDistance
+  const stage = Math.min(finalStage, Math.floor(elapsed / stageDistance))
+  const transition = stage === finalStage ? 0 : clamp((elapsed - stage * stageDistance - readingHold) / morphDistance)
   return { stage, transition }
 }
 
@@ -64,8 +70,9 @@ export default function PerspectivePortrait({ insights }) {
       }
       if (!visible.has(stageElement)) return
 
-      const travel = Math.max(1, track.offsetHeight - stageElement.offsetHeight)
-      const { stage, transition } = storyFrame(clamp(-track.getBoundingClientRect().top / travel))
+      const trackBounds = track.getBoundingClientRect()
+      const travel = Math.max(1, trackBounds.height - stageElement.getBoundingClientRect().height)
+      const { stage, transition } = storyFrame(clamp(-trackBounds.top / travel))
       const amount = ease(transition)
       paint(art, stage, amount)
       track.dataset.stage = String(stage)
@@ -143,7 +150,7 @@ export default function PerspectivePortrait({ insights }) {
   }, [])
 
   return (
-    <section className="perspective-story" ref={trackRef} aria-label="Experiences that shaped me">
+    <section className="perspective-story" ref={trackRef} style={{ '--story-travel-scale': travelScale }} aria-label="Experiences that shaped me">
       <div className="perspective-story-stage" ref={stageRef}>
         <canvas className="perspective-story-art" ref={artRef} role="img" aria-label="A guitar pick, basketball, heart and bookmark transform into a portrait of Gonen Maatuk" />
         <div className="perspective-story-copy">

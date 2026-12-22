@@ -2,7 +2,7 @@
   --story-travel: 410svh;
   margin-block: 128px;
   min-width: 0;
-  height: calc(100svh + var(--story-travel));
+  height: calc(100svh + var(--story-travel) * var(--story-travel-scale));
 }
 
 .perspective-story-stage {
