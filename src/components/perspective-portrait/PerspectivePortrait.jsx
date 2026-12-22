@@ -9,15 +9,17 @@ const artworkLabels = [
   'Portrait of Gonen Maatuk',
 ]
 const finalStage = artworkLabels.length - 1
-const readingHold = .68
-const finalHold = 1.08
+const originalReadingHold = .68
+const originalFinalHold = 1.08
+const readingHold = originalReadingHold * 3
+const finalHold = originalFinalHold * 4
 const originalMorphDistance = .32
 const previewMorphDistance = originalMorphDistance * 1.7
-const morphDistance = previewMorphDistance * 1.7
+const morphDistance = previewMorphDistance * 1.7 * 3
 const stageDistance = readingHold + morphDistance
 const storyDistance = finalStage * stageDistance + finalHold
-// Extend the sticky track by the added morph distance only.
-const travelScale = storyDistance / (finalStage * (readingHold + originalMorphDistance) + finalHold)
+// Keep the original CSS travel as the unit for all holds and morphs.
+const travelScale = storyDistance / (finalStage * (originalReadingHold + originalMorphDistance) + originalFinalHold)
 const clamp = (value) => Math.max(0, Math.min(1, value))
 const ease = (value) => value * value * (3 - 2 * value)
 
@@ -64,7 +66,7 @@ export default function PerspectivePortrait({ insights }) {
       const key = [stage, progress, width, height, window.devicePixelRatio].join(':')
       if (lastFrames.get(canvas) === key) return
       if (!renders.has(canvas)) renders.set(canvas, rendererModule.createPortraitRenderer(canvas))
-      renders.get(canvas)(stage, progress, width, height, colors)
+      renders.get(canvas)(stage, progress, width, height, colors, document.documentElement.dataset.theme === 'dark')
       lastFrames.set(canvas, key)
     }
 

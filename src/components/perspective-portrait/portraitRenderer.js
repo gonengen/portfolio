@@ -11,6 +11,7 @@ const particles = groups.flatMap((group, originalColor) => group.map(([index, la
   depth: (layer - 14.5) * 4,
   drift: Math.sin(index * 2.39) * 18,
   radius: size * .8,
+  originalColor,
   isBolt: originalColor === 0,
   positions,
 })))
@@ -25,21 +26,57 @@ function colorOrder(index) {
 // subset keeps the same balance and color assignments as the full artwork.
 const compactGroups = Array.from({ length: 5 }, () => [])
 const fullGroups = Array.from({ length: 5 }, () => [])
+const compactPortraitPairs = Array.from({ length: 25 }, () => [])
+const fullPortraitPairs = Array.from({ length: 25 }, () => [])
 for (const parity of [0, 1]) {
   const tier = particles.filter(({ index }) => index % 2 === parity)
     .sort((a, b) => colorOrder(a.index) - colorOrder(b.index))
+  // Rank the existing front-facing coordinates without altering geometry.
+  // Preserve the original dark detail group around the eyes and brows.
+  const regions = tier.map((particle) => {
+    const [x, y] = particle.positions.slice(8)
+    const detail = particle.originalColor === 1 && y >= -155 && y < 65
+    return { particle, x: Math.abs(x), y, detail, scatter: colorOrder(particle.index) / 0x100000000 }
+  })
+  const portraitColors = new Map()
+  function assign(color, fraction, score) {
+    regions.filter(({ particle }) => !portraitColors.has(particle))
+      .map((region) => ({ particle: region.particle, rank: score(region) }))
+      .sort((a, b) => b.rank - a.rank)
+      .slice(0, Math.round(tier.length * fraction))
+      .forEach(({ particle }) => portraitColors.set(particle, color))
+  }
+  assign(2, .08, ({ y, scatter }) => -y + scatter * 115)
+  assign(1, .20, ({ x, y, detail, scatter }) =>
+    -Math.abs(y - 48) - x * .65 - (detail ? 160 : 0) + scatter * 120)
+  assign(3, .25, ({ x, y, detail, scatter }) =>
+    -Math.abs(y + 18) + x * .38 - (detail ? 160 : 0) + scatter * 220)
+  assign(4, .02, ({ particle, detail }) =>
+    colorOrder(particle.index + particles.length) / 0x100000000 - (detail ? 1 : 0))
   tier.forEach((particle, index) => {
     const color = index < tier.length / 5 ? 1 + index % 4 : 0
     fullGroups[color].push(particle)
     if (parity === 0) compactGroups[color].push(particle)
+    const pair = color * 5 + (portraitColors.get(particle) ?? 0)
+    fullPortraitPairs[pair].push(particle)
+    if (parity === 0) compactPortraitPairs[pair].push(particle)
   })
+}
+
+function blendColors(from, to, amount) {
+  const channels = [1, 3, 5].map((offset) => {
+    const start = parseInt(from.slice(offset, offset + 2), 16)
+    const end = parseInt(to.slice(offset, offset + 2), 16)
+    return Math.round(start + (end - start) * amount)
+  })
+  return `rgb(${channels.join(', ')})`
 }
 
 export function createPortraitRenderer(canvas) {
   const context = canvas.getContext('2d')
   if (!context) return () => {}
 
-  return (stage, progress, width, height, colors) => {
+  return (stage, progress, width, height, colors, dark) => {
     const compact = width < 550
     const ratio = Math.min(compact ? 1.25 : 1.5, window.devicePixelRatio || 1)
     const pixelWidth = Math.round(width * ratio)
@@ -56,10 +93,16 @@ export function createPortraitRenderer(canvas) {
     context.translate(width / 2, height / 2)
     context.scale(scale, scale)
 
-    const colorGroups = compact ? compactGroups : fullGroups
+    const portraitAmount = dark ? stage === 4 ? 1 : stage === 3 ? progress : 0 : 0
+    const colorGroups = portraitAmount
+      ? compact ? compactPortraitPairs : fullPortraitPairs
+      : compact ? compactGroups : fullGroups
     const boltScale = stage === 0 ? 1 + .35 * (1 - progress) : 1
     for (const [index, group] of colorGroups.entries()) {
-      context.fillStyle = colors[index]
+      if (!group.length) continue
+      context.fillStyle = portraitAmount
+        ? blendColors(colors[Math.floor(index / 5)], colors[index % 5], portraitAmount)
+        : colors[index]
       context.beginPath()
       for (const particle of group) {
         const { positions, depth, drift, radius: baseRadius, isBolt } = particle
