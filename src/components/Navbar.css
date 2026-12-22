@@ -63,7 +63,7 @@
 }
 
 .site-work-list {
-  border-bottom: 1px solid var(--theme-content-secondary);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
 }
 
 .site-work-link {

@@ -22,5 +22,5 @@
 
 .footer-contact-divider {
   height: 1em;
-  border-inline-start: 1px solid var(--theme-content-secondary);
+  border-inline-start: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
 }

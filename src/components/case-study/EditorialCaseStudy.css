@@ -3,7 +3,7 @@
 }
 
 .editorial-divider {
-  border-top: 1px solid var(--theme-content-secondary);
+  border-top: 1px solid color-mix(in srgb, var(--theme-content-main) 18%, transparent);
 }
 
 .editorial-placeholder {

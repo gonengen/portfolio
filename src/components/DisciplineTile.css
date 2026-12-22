@@ -4,7 +4,7 @@
   align-items: start;
   gap: var(--spacing-element-y);
   padding: var(--spacing-page-y) 0;
-  border-bottom: 1px solid var(--theme-content-secondary);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-content-main) 23%, var(--theme-surface));
 }
 
 .discipline-tile > svg {
