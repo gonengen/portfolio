@@ -16,6 +16,10 @@ const particles = groups.flatMap((group, originalColor) => group.map(([index, la
   positions,
 })))
 
+function isPortraitHair(x, y) {
+  return y < -176 || (y < -95 && Math.abs(x) > 107)
+}
+
 function colorOrder(index) {
   let bits = Math.imul(index ^ 0x9e3779b9, 0x45d9f3b)
   bits = Math.imul(bits ^ (bits >>> 16), 0x45d9f3b)
@@ -35,8 +39,11 @@ for (const parity of [0, 1]) {
   // Preserve the original dark detail group around the eyes and brows.
   const regions = tier.map((particle) => {
     const [x, y] = particle.positions.slice(8)
-    const detail = particle.originalColor === 1 && y >= -155 && y < 65
-    return { particle, x: Math.abs(x), y, detail, scatter: colorOrder(particle.index) / 0x100000000 }
+    const hair = isPortraitHair(x, y)
+    const detail = particle.originalColor === 1 && !hair && (
+      (y >= -96 && y < -35 && Math.abs(x) > 20) || (y >= 107 && y < 160 && Math.abs(x) < 65)
+    )
+    return { particle, x: Math.abs(x), y, hair, detail, scatter: colorOrder(particle.index) / 0x100000000 }
   })
   const portraitColors = new Map()
   function assign(color, fraction, score) {
@@ -46,13 +53,13 @@ for (const parity of [0, 1]) {
       .slice(0, Math.round(tier.length * fraction))
       .forEach(({ particle }) => portraitColors.set(particle, color))
   }
-  assign(2, .08, ({ y, scatter }) => -y + scatter * 115)
-  assign(1, .20, ({ x, y, detail, scatter }) =>
-    -Math.abs(y - 48) - x * .65 - (detail ? 160 : 0) + scatter * 120)
-  assign(3, .25, ({ x, y, detail, scatter }) =>
-    -Math.abs(y + 18) + x * .38 - (detail ? 160 : 0) + scatter * 220)
-  assign(4, .02, ({ particle, detail }) =>
-    colorOrder(particle.index + particles.length) / 0x100000000 - (detail ? 1 : 0))
+  assign(2, .25, ({ hair, y, scatter }) => (hair ? 160 : 0) - y * .25 + scatter * 100)
+  assign(1, .04, ({ x, y, hair, detail, scatter }) =>
+    -Math.abs(y - 44) - Math.abs(x - 66) - (hair || detail ? 200 : 0) + scatter * 82)
+  assign(4, .01, ({ particle, hair, detail }) =>
+    colorOrder(particle.index + particles.length) / 0x100000000 - (hair || detail ? 1 : 0))
+  assign(3, .40, ({ y, hair, detail, scatter }) =>
+    -Math.abs(y - 5) * .18 - (hair || detail ? 115 : 0) + scatter * 125)
   tier.forEach((particle, index) => {
     const color = index < tier.length / 5 ? 1 + index % 4 : 0
     fullGroups[color].push(particle)
@@ -61,6 +68,30 @@ for (const parity of [0, 1]) {
     fullPortraitPairs[pair].push(particle)
     if (parity === 0) compactPortraitPairs[pair].push(particle)
   })
+}
+
+// Small, deterministic accents fill the forehead, nose and cheeks while
+// leaving the eye sockets and mouth drawn entirely by the original particles.
+const facialAccents = [
+  [0, -127, 84, 25, 36],
+  [-72, 32, 32, 35, 24],
+  [76, 31, 32, 35, 24],
+  [0, -14, 19, 45, 24],
+].flatMap(([centerX, centerY, width, height, count], region) =>
+  Array.from({ length: count }, (_, index) => {
+    const sample = Math.sqrt((index + .5) / count)
+    const angle = index * Math.PI * (3 - Math.sqrt(5)) + region
+    return [centerX + Math.cos(angle) * width * sample, centerY + Math.sin(angle) * height * sample]
+  })
+)
+
+function traceStar(context, x, y, radius) {
+  context.moveTo(x + radius, y)
+  for (let vertex = 1; vertex < star.length; vertex++) {
+    const [dx, dy] = star[vertex]
+    context.lineTo(x + dx * radius, y + dy * radius)
+  }
+  context.closePath()
 }
 
 function blendColors(from, to, amount) {
@@ -106,17 +137,28 @@ export function createPortraitRenderer(canvas) {
       context.beginPath()
       for (const particle of group) {
         const { positions, depth, drift, radius: baseRadius, isBolt } = particle
-        const radius = baseRadius * (isBolt ? boltScale : 1)
+        const hairScale = portraitAmount && isPortraitHair(positions[8], positions[9])
+          ? 1 - .27 * portraitAmount
+          : 1
+        const radius = baseRadius * (isBolt ? boltScale : 1) * hairScale
         const x = positions[from] + (positions[to] - positions[from]) * progress + depth * wave
         const y = positions[from + 1] + (positions[to + 1] - positions[from + 1]) * progress + drift * wave
-        context.moveTo(x + radius, y)
-        for (let vertex = 1; vertex < star.length; vertex++) {
-          const [dx, dy] = star[vertex]
-          context.lineTo(x + dx * radius, y + dy * radius)
-        }
-        context.closePath()
+        traceStar(context, x, y, radius)
       }
       context.fill()
+    }
+
+    const accentOpacity = Math.max(0, (portraitAmount - .65) / .35) * .46
+    if (accentOpacity) {
+      context.fillStyle = colors[3]
+      context.globalAlpha = accentOpacity
+      context.beginPath()
+      for (let index = 0; index < facialAccents.length; index += compact ? 2 : 1) {
+        const [x, y] = facialAccents[index]
+        traceStar(context, x, y, 1.65)
+      }
+      context.fill()
+      context.globalAlpha = 1
     }
   }
 }
