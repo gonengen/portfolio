@@ -6,24 +6,23 @@ import './About.css'
 const insights = [
   {
     id: 'music',
-    lead: 'Making music taught me that the smallest details often have the biggest emotional impact.',
-    emphasis: 'That obsession with nuance shapes the way I design.',
+    lead: 'I used to be the lead singer of a band called The Chandler Bings.',
+    emphasis: 'These days, I spend more time designing than making music, but I still get ridiculously excited about a good bassline.',
   },
   {
     id: 'basketball',
-    lead: 'Playing basketball taught me that great decisions happen before the ball arrives.',
-    emphasis:
-      'The mix of instinct, strategy, and teamwork naturally found its way into my design work.',
+    lead: 'I love playing basketball.',
+    emphasis: "There's something refreshing about spending an hour solving problems without opening Figma.",
   },
   {
     id: 'mentoring',
-    lead: 'Helping other designers through mentoring has become one of the most rewarding parts of my career.',
-    emphasis: 'Great feedback starts with better questions.',
+    lead: "I've spent over 100 hours mentoring designers on ADPList.",
+    emphasis: 'My favorite sessions are the ones where I end up learning something myself. Which happens quite often, actually.',
   },
   {
     id: 'writing',
-    lead: 'Writing on Medium helps me explore ideas beyond design.',
-    emphasis: "I usually understand a topic best after I've tried explaining it to someone else.",
+    lead: 'I write on Medium because having an opinion and being able to explain it are two very different things.',
+    emphasis: 'Writing is usually how I discover the holes in my own arguments.',
   },
 ]
 
