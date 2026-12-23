@@ -65,7 +65,7 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialHighlight key={key}>{block.text}</EditorialHighlight>
           }
           if (block.type === 'gallery') {
-            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} />
+            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} caption={block.caption} />
           }
           if (block.type === 'scroll-stack') {
             return <EditorialScrollStack key={key} assets={block.assets} rotations={block.rotations} />
@@ -74,6 +74,11 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} caption={block.caption} />
           }
           if (block.type === 'questions') {
+            if (block.numbered) {
+              return <ol key={key} className="editorial-prose editorial-narrative-prose type-body list-[decimal-leading-zero] pl-8">
+                {block.items.map((item) => <li key={item}>{item}</li>)}
+              </ol>
+            }
             return <ul key={key} className="editorial-prose editorial-narrative-prose type-body list-disc pl-5">
               {block.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
@@ -144,11 +149,11 @@ function EditorialDefinitions({ items, className }) {
   )
 }
 
-function EditorialSynopsis({ anchor, heading, caption, items }) {
+function EditorialSynopsis({ anchor, heading, caption, items, blocks }) {
   return (
     <section id={anchor} className="editorial-synopsis flex flex-col gap-[var(--spacing-element-y)]">
       <EditorialSectionHeading title={heading} caption={caption} focusable />
-      <EditorialDefinitions items={items} className="lg:grid-cols-3 lg:gap-[var(--spacing-element-x)]" />
+      {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : <EditorialDefinitions items={items} className="lg:grid-cols-3 lg:gap-[var(--spacing-element-x)]" />}
     </section>
   )
 }
@@ -171,7 +176,7 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <EditorialProjectHeader
-          headline={<CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
+          headline={data.headlineLines ? <>{data.headlineLines[0]}<br />{data.headlineLines[1]}</> : <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
           name={data.name}
           headlineAside={!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
           nameAside={sharedEditorial ? (
@@ -194,9 +199,9 @@ export default function EditorialCaseStudy({ data }) {
             : <EditorialMedia asset={data.hero} wide />}
         </div>
       </header>
-      {data.openingMetrics && <ImpactSection metrics={data.openingMetrics} />}
+      {data.openingMetrics && <ImpactSection metrics={data.openingMetrics} outlined={data.outlinedMetrics} />}
       {data.synopsis && <EditorialSynopsis {...data.synopsis} />}
-      {data.contents ? <EditorialContents items={data.contents}>{narrative}</EditorialContents> : narrative}
+      {data.contents ? <EditorialContents items={data.contents} scrollTriggered={data.scrollTriggeredContents}>{narrative}</EditorialContents> : narrative}
       <ProjectDetails metadata={data.metadata} />
     </div>
   )

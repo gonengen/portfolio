@@ -1,5 +1,3 @@
-import { caseStudyTitles } from './caseStudyTitles'
-
 const files = import.meta.glob('../../assets/robonote/final/*', {
   eager: true,
   import: 'default',
@@ -25,13 +23,14 @@ const chapter = (anchor, heading, caption, blocks) => ({ anchor, heading, captio
 export const robonoteData = {
   layout: 'editorial',
   name: 'Robonote',
-  ...caseStudyTitles.robonote,
+  headlineLines: ["How I reduced churn by 8%", "by changing the entry point."],
   category: 'Enterprise SaaS',
   editorialStyle: 'product',
   role: 'Product Design Lead',
+  outlinedMetrics: true,
   openingMetrics: [
     { value: '−8%', suffix: '', label: 'Churn', detail: 'Over two quarters' },
-    { value: '−6%', suffix: '', label: 'Post-Demo Drop-Off', detail: 'Over two quarters' },
+    { value: '−6%', suffix: '', label: 'Post-demo drop-off', detail: 'Over two quarters' },
   ],
   mediaCornerRadius: 16,
   hideGalleryScrollIndicators: true,
@@ -40,152 +39,102 @@ export const robonoteData = {
     anchor: 'synopsis',
     heading: 'The Synopsis',
     caption: 'Overview',
-    items: [
-      ["What I did", "I redesigned Robonote's starting point to help managers discover problems before they had to search for them."],
-      ["Why I did it", "Customers struggled to extract value and weren't returning often enough. Through research I designed with our Customer Success team, I identified a gap between how managers made decisions and how the product presented information."],
-      ["Impact", "Dashboard-first entry increased by 22%. Over two quarters, churn decreased by 8% and post-demo drop-off decreased by 6%."],
+    blocks: [
+      highlight("The story in under 100 words."),
+      prose(["I wanted to understand why customers weren't returning to Robonote. Research revealed that managers needed to identify a problem elsewhere before our product became relevant."]),
+      highlight("I redesigned the entry point around discovery, giving managers a reason to return before they had a specific question."),
     ],
   },
   contents: [
     ['Overview', 'synopsis'],
-    ['Problem', 'prologue'],
-    ['Research', 'the-revelation'],
-    ['Strategy', 'the-turning-point'],
-    ['Design', 'the-dilemma'],
-    ['Validation', 'the-plot-twist'],
-    ['Results', 'epilogue'],
+    ['Challenge', 'prologue'],
+    ['Discovery', 'the-revelation', 'the-discovery'],
+    ['Direction', 'the-turning-point'],
+    ['Craft', 'the-dilemma', 'the-anatomy', 'the-investigation'],
+    ['Iteration', 'the-plot-twist'],
+    ['Impact', 'epilogue'],
   ],
+  scrollTriggeredContents: true,
   sections: [
     chapter("prologue", "Prologue", null, [
-      prose([
-        "We had a powerful product. Robonote analyzed business conversations, helping managers understand what was happening in their teams' interactions with customers.",
-        "But customers purchased the product, completed onboarding, and weren't returning often enough.",
-        "The prevailing assumption was that customers had bought the product and left it on the shelf. I thought that anyone investing in its purchase and implementation probably had a real problem they were trying to solve.",
-      ]),
-      highlight("My hypothesis was that customers were trying to use the product but struggling to extract value from it."),
-      prose([
-        "Reaching busy managers for direct user research proved difficult. Our Customer Success team, however, already had personal relationships with them.",
-        "I defined the research objectives and formulated the questions, working with Customer Success to reach customers through those existing relationships.",
-      ]),
-      { type: 'scroll-stack', rotations: [0, 2, -2, 1], assets: [
-          { ...image("robonote-legacy-dashboard-wide", "Original dashboard"), caption: "The original dashboard was one way into a workspace organized around events." },
-          { ...image("robonote-legacy-table-wide", "Original reports table"), caption: "The reports table was where most investigations began." },
-          { ...image("robonote-legacy-filters-wide", "Original report filters"), caption: "Filters narrowed the results once managers knew what to look for." },
-          { ...image("robonote-legacy-conversation-wide", "Original conversation detail"), caption: "Opening a report row revealed the underlying conversation." },
+      prose(["I was working on a powerful conversation analytics product with a growing engagement problem. The assumption was that customers had bought Robonote and left it on the shelf. I suspected something else."]),
+      highlight("I suspected customers weren't returning because they struggled to extract value from the product."),
+      { type: 'gallery', mode: 'wide', assets: [
+          image("robonote-legacy-dashboard-wide", "Original dashboard"),
+          image("robonote-legacy-table-wide", "Original reports table"),
+          image("robonote-legacy-filters-wide", "Original report filters"),
+          image("robonote-legacy-conversation-wide", "Original conversation detail"),
         ] },
     ]),
     chapter("the-revelation", "The Revelation", "Chapter 01", [
-      prose([
-        "I designed the research around three open-ended questions:",
-      ]),
-      { type: 'questions', items: [
-        'How do managers identify a problem?',
-        'How do they determine whether it is significant?',
-        'What do they check before taking action?',
+      prose(["Reaching busy managers directly proved difficult. Our Customer Success team already had personal relationships with them, so I formulated three open-ended questions for them to ask."]),
+      { type: 'questions', numbered: true, items: [
+        "How do managers identify a problem?",
+        "How do they determine whether it's significant?",
+        "What do they check before taking action?",
       ] },
-      prose([
-        "I wanted to understand whether managers could extract enough value from Robonote to make it worth returning to.",
-        "The responses revealed three recurring needs:",
-      ]),
-      { type: 'definitions', items: [
-        ['Discovery', 'Identifying anomalies.'],
-        ['Context', 'Understanding their significance through comparison.'],
-        ['Trust', 'Accessing the underlying evidence.'],
-      ] },
-      prose([
-        "But what surprised me was where the process began.",
-        "Managers identified anomalies in their CRM systems. When they suspected a connection to customer interactions, Robonote became relevant as an investigation tool.",
-      ]),
-      highlight("I realized that the reason to enter our product often originated in another product."),
-      prose([
-        "Robonote was already analyzing conversations continuously. We had information that could help managers discover problems, but they needed to know what to look for before accessing it.",
-      ]),
+      highlight("I designed the research and partnered with Customer Success to reach managers I couldn't access directly."),
     ]),
-    chapter("the-turning-point", "The Turning Point", "Chapter 02", [
-      prose([
-        "I considered improving the existing investigation experience through better tables, filters, and access to information.",
-        "But making investigations more efficient wouldn't necessarily give managers more reasons to initiate them.",
-      ]),
-      highlight("I decided to help managers discover the question before asking them to search for an answer."),
-      prose([
-        "I proposed making the dashboard the primary entry point, bringing anomalies, comparisons, and access to evidence into the beginning of the experience.",
-        "Working with leadership and engineering, I explored how to achieve this using the platform's existing capabilities.",
-        "The reports and conversation views remained valuable. I chose to preserve them and change where they appeared in the experience.",
-      ]),
+    chapter("the-discovery", "The Discovery", "Chapter 02", [
+      prose(["Managers looked for anomalies, used comparisons to assess their significance, and relied on evidence to build trust. They identified those anomalies in their CRM systems and turned to Robonote when they suspected a connection to customer interactions."]),
+      highlight("I discovered that managers needed to identify a problem elsewhere before Robonote became relevant."),
       { type: 'gallery', mode: "grid", assets: [
           image("robonote-flow-before-wide", "Original search-driven user flow", "1760 / 2142"),
           image("robonote-flow-after-wide", "Redesigned discovery-driven user flow", "1760 / 2142"),
         ] },
-      { type: 'comparison', caption: 'From defining a search to discovering a meaningful signal.', assets: [
+    ]),
+    chapter("the-turning-point", "The Turning Point", "Chapter 03", [
+      prose(["I considered improving the existing investigation tools. But making investigations more efficient wouldn't necessarily give managers more reasons to start one. I discussed a different approach with leadership and engineering, using capabilities we already had."]),
+      highlight("I changed the entry point from searching for answers to discovering questions."),
+      { type: 'comparison', assets: [
           image("robonote-comparison-slider-before-wide", "Original search-driven reports experience"),
           image("robonote-comparison-slider-after-wide", "Redesigned discovery-driven dashboard"),
         ] },
     ]),
-    chapter("the-dilemma", "The Dilemma", "Chapter 03", [
-      prose([
-        "The research also revealed that managers shared the same decision-making needs, but looked at the business from different perspectives.",
-        "I considered a single dashboard with role filters. It offered flexibility, but required managers to configure their view before extracting value.",
-      ]),
-      highlight("I chose three role-specific starting points built around a shared structure."),
-      prose([
-        "A CEO could identify business-wide risks, a VP could compare departments, and a team manager could investigate individual performance.",
-        "I worked with engineering to maintain consistency across all three experiences.",
-      ]),
+    chapter("the-dilemma", "The Dilemma", "Chapter 04", [
+      prose(["The research also revealed that each management level looked at the business differently. A single configurable dashboard would still require managers to define their view before extracting value."]),
+      highlight("I chose three role-specific starting points rather than asking managers to configure their own."),
       { type: 'gallery', mode: "carousel", assets: [
-          { ...image("robonote-decision-level-ceo", "CEO decision level", "1 / 1"), caption: "CEO · Spot risks across the business." },
-          { ...image("robonote-decision-level-vp", "VP decision level", "1 / 1"), caption: "VP · Compare performance across departments." },
-          { ...image("robonote-decision-level-team-manager", "Team manager decision level", "1 / 1"), caption: "Team manager · Find examples to discuss with individual agents." },
+          image("robonote-decision-level-ceo", "CEO decision level", "1 / 1"),
+          image("robonote-decision-level-vp", "VP decision level", "1 / 1"),
+          image("robonote-decision-level-team-manager", "Team manager decision level", "1 / 1"),
         ] },
+    ]),
+    chapter("the-anatomy", "The Anatomy", "Chapter 05", [
+      highlight("I worked with engineering to build all three experiences around a shared structure."),
       { type: 'gallery', mode: "wide", assets: [
           video("robonote-ceo-dashboard-wide", "CEO dashboard"),
           video("robonote-vp-dashboard-wide", "VP dashboard"),
           video("robonote-team-lead-dashboard-wide", "Team manager dashboard"),
         ] },
+      prose(["Each dashboard follows the same decision-making principles: identify a change, understand its significance, and investigate the evidence. What changes is the information relevant to each manager's responsibilities."]),
       { type: 'gallery', mode: "stack", assets: [
           image("robonote-dashboard-structure-wide", "Annotated dashboard structure"),
         ] },
     ]),
-    chapter("the-investigation", "The Investigation", "Chapter 04", [
-      prose([
-        "Consider a sales manager who notices an increase in pricing objections.",
-        "I designed the experience to help the manager identify the change, compare it with previous performance, and reach the conversations behind it.",
-        "A customer questioning the price and a customer misunderstanding the offer may require very different managerial responses.",
-      ]),
+    chapter("the-investigation", "The Investigation", "Chapter 06", [
+      prose(["Consider a sales manager who notices an increase in pricing objections. Comparing performance helps establish whether the change is significant, while the actual conversations reveal what customers are reacting to."]),
       { type: 'gallery', mode: "wide", assets: [
-          { ...image("robonote-evidence-dashboard-wide", "Pricing Concern signal in the dashboard"), caption: "Discovery — Identify a meaningful change." },
-          { ...image("robonote-evidence-table-wide", "Relevant reports table rows"), caption: "Context — Investigate the pattern and compare results." },
-          { ...image("robonote-evidence-conversation-wide", "Conversation and contextual evidence"), caption: "Trust — Examine the evidence behind the signal." },
+          image("robonote-evidence-dashboard-wide", "Pricing Concern signal in the dashboard"),
+          image("robonote-evidence-table-wide", "Relevant reports table rows"),
+          image("robonote-evidence-conversation-wide", "Conversation and contextual evidence"),
         ] },
-      highlight("I connected the moment of discovery to the evidence managers needed to take action."),
-      prose([
-        "The investigation tools already existed. My contribution was to connect them to a new starting point.",
-      ]),
+      highlight("I connected the discovery of a problem to the evidence managers needed to act."),
       { type: 'gallery', mode: "stack", assets: [
           video("robonote-evidence-drill-down-motion", "From the Pricing Concern signal to the report and conversation evidence"),
         ] },
     ]),
-    chapter("the-plot-twist", "The Plot Twist", "Chapter 05", [
-      prose([
-        "In my first iteration, I removed the familiar event categories from the original product.",
-        "I was focused on creating a clearer starting point and underestimated the role those categories played in existing workflows.",
-        "Stakeholders raised concerns. During usability testing, users understood the new dashboard but still looked for the categories they recognized.",
-      ]),
-      highlight("I had removed something that helped users find their bearings and interpret the new information."),
-      prose([
-        "I restored the categories within a Trending panel, preserving the discovery-driven strategy alongside a familiar way to investigate.",
-      ]),
-      { type: 'gallery', mode: "grid", assets: [
-          { ...image("robonote-iteration-before-wide", "First dashboard iteration without the familiar event categories", "1 / 1"), caption: "My initial design removed the familiar event categories." },
-          { ...image("robonote-iteration-after-wide", "Refined dashboard with trending events restored", "1 / 1"), caption: "I restored them within a Trending panel following usability testing." },
+    chapter("the-plot-twist", "The Plot Twist", "Chapter 07", [
+      prose(["In my first iteration, I removed the familiar event categories. Stakeholder feedback and usability testing revealed that users still relied on them."]),
+      highlight("Usability testing revealed that I had underestimated the value of familiarity. I brought back the categories I had removed."),
+      { type: 'gallery', mode: "grid", caption: "I restored the familiar categories within the new Trending panel.", assets: [
+          image("robonote-iteration-before-wide", "First dashboard iteration without the familiar event categories", "1 / 1"),
+          image("robonote-iteration-after-wide", "Refined dashboard with trending events restored", "1 / 1"),
         ] },
     ]),
     chapter("epilogue", "Epilogue", null, [
-      prose([
-        "After launch, dashboard-first entry increased by 22%. Over two quarters, churn decreased by 8% and post-demo drop-off decreased by 6%.",
-        "These results reflect what we observed after the redesign, rather than the isolated impact of any individual design decision.",
-        "The project reinforced the importance of questioning the original definition of a problem and understanding which parts of an existing experience are worth preserving.",
-      ]),
-      highlight("I began by investigating why managers weren't returning. I ended up changing the moment the product became relevant to them."),
+      prose(["After launch, dashboard-first entry increased by 22%. Over two quarters, churn decreased by 8% and post-demo drop-off decreased by 6%."]),
+      highlight("By changing when the product became relevant, I gave managers a new reason to return."),
     ]),
   ],
   metadata: [

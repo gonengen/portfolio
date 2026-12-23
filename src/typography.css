@@ -101,7 +101,11 @@
     font-style: italic;
   }
 
-  :where(body, .type-display, .type-body, .type-body-quote, .type-caption) {
+  .type-media-caption {
+    font: italic 500 var(--type-caption-size) / 1.2 'Noto Serif', Georgia, serif;
+  }
+
+  :where(.type-media-caption, body, .type-display, .type-body, .type-body-quote, .type-caption) {
     letter-spacing: normal;
     font-synthesis: none;
   }

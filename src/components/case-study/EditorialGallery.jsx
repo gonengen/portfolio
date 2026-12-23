@@ -257,18 +257,27 @@ function ScrollGallery({ assets, renderMedia, label, cardAspectRatio }) {
   )
 }
 
-export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, cardAspectRatio }) {
+export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, cardAspectRatio, caption }) {
   const pinned = useSyncExternalStore(subscribeToPinnedPreference, canPin, () => false)
+  const renderItem = caption ? (asset, active) => renderMedia(asset?.caption ? { ...asset, caption: undefined } : asset, active) : renderMedia
+  let gallery
   if (mode === 'scroll' && pinned) {
-    return <ScrollGallery assets={assets} renderMedia={renderMedia} label={label} cardAspectRatio={cardAspectRatio} />
-  }
-  if (['carousel', 'scroll', 'wide', 'trio'].includes(mode)) {
-    return <ControlledGallery assets={assets} renderMedia={renderMedia} label={label} layout={mode} />
+    gallery = <ScrollGallery assets={assets} renderMedia={renderItem} label={label} cardAspectRatio={cardAspectRatio} />
+  } else if (['carousel', 'scroll', 'wide', 'trio'].includes(mode)) {
+    gallery = <ControlledGallery assets={assets} renderMedia={renderItem} label={label} layout={mode} />
+  } else {
+    gallery = (
+      <div className={`grid gap-[var(--spacing-tight-x)] ${mode === 'stack' ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+        {assets.map((asset, slot) => <div className="min-w-0" key={asset?.id ?? slot}>{renderItem(asset)}</div>)}
+      </div>
+    )
   }
 
+  if (!caption) return gallery
   return (
-    <div className={`grid gap-[var(--spacing-tight-x)] ${mode === 'stack' ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
-      {assets.map((asset, slot) => <div className="min-w-0" key={asset?.id ?? slot}>{renderMedia(asset)}</div>)}
-    </div>
+    <figure>
+      {gallery}
+      <figcaption className="mt-2 type-media-caption text-primary">{caption}</figcaption>
+    </figure>
   )
 }

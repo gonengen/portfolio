@@ -62,3 +62,21 @@
     transition: none;
   }
 }
+
+.editorial-with-contents[data-scroll-triggered] .editorial-contents {
+  /* Place the trigger in the preceding space without adding a row to the flow. */
+  margin-block-start: calc(-1 * (var(--contents-height, 0px) + 24px));
+  margin-block-end: calc(24px - var(--editorial-section-gap, var(--spacing-stack)));
+  transition: top 300ms ease-in-out, opacity 160ms ease-out;
+}
+
+.editorial-with-contents[data-scroll-triggered] .editorial-contents:not([data-visible]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-with-contents[data-scroll-triggered] .editorial-contents {
+    transition: none;
+  }
+}

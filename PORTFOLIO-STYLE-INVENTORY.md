@@ -13,6 +13,7 @@ Use the five styles in [src/typography.css](src/typography.css). The size tokens
 | Body · `.type-body` | Noto Serif | 300 | 24px | 22px | 18px | 160% | Running editorial and personal narrative |
 | Body Quote · `.type-body-quote` | Noto Serif | 500 italic | 24px | 22px | 18px | 160% | Genuine quotations and intentionally emphasized editorial statements |
 | Caption · `.type-caption` and the inherited site default | Plus Jakarta Sans | 400 | 20px | 18px | 16px | 120% | Supporting headings, metadata, captions, links, controls, and placeholders |
+| Media Caption · `.type-media-caption` | Noto Serif | 500 italic | 20px | 18px | 16px | 120% | Editorial media and shared gallery captions |
 
 Choose the semantic HTML element independently of the visual style. Apply `.type-caption` to supporting text inside Body or Display. Use an available semantic Caption weight when needed and inherit its size, family, and line height. Keep Body Quote tied to the Body size token and line height.
 

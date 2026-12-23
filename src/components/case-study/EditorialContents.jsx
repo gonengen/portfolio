@@ -2,25 +2,32 @@ import { useEffect, useRef, useState } from 'react'
 import '../SiteActionUnderline.css'
 import './EditorialContents.css'
 
-export default function EditorialContents({ items, children }) {
+export default function EditorialContents({ items, children, scrollTriggered = false }) {
   const narrative = useRef(null)
   const navigation = useRef(null)
   const links = useRef(null)
+  const [visible, setVisible] = useState(!scrollTriggered)
   const [active, setActive] = useState(items[0][1])
 
   useEffect(() => {
     const container = narrative.current
     const nav = navigation.current
     const header = document.getElementById('site-nav')
-    const targets = items.map(([, anchor]) => document.getElementById(anchor))
+    const targets = items.flatMap(([, anchor, ...group]) =>
+      [anchor, ...group].map((id) => [document.getElementById(id), anchor]))
     let frame = 0
 
     function update() {
       frame = 0
-      const readingEdge = Math.max(0, header?.getBoundingClientRect().bottom ?? 0) + nav.offsetHeight + 28
+      const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 0)
+      const readingEdge = headerBottom + nav.offsetHeight + 28
+      if (scrollTriggered) {
+        const bounds = container.getBoundingClientRect()
+        setVisible(bounds.top <= readingEdge && bounds.bottom > headerBottom + nav.offsetHeight)
+      }
       let current = items[0][1]
-      targets.forEach((target, index) => {
-        if (target?.getBoundingClientRect().top <= readingEdge) current = items[index][1]
+      targets.forEach(([target, anchor]) => {
+        if (target?.getBoundingClientRect().top <= readingEdge) current = anchor
       })
       setActive(current)
     }
@@ -46,7 +53,7 @@ export default function EditorialContents({ items, children }) {
     // The route mounts after the browser's initial fragment lookup.
     const initialAnchor = window.location.hash.slice(1)
     const initialTarget = document.getElementById(initialAnchor)
-    const fragmentFrame = initialTarget && (container.contains(initialTarget) || targets.includes(initialTarget))
+    const fragmentFrame = initialTarget && (container.contains(initialTarget) || targets.some(([target]) => target === initialTarget))
       ? requestAnimationFrame(() => {
         const top = initialTarget.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 24
         window.scrollTo({ top, behavior: 'instant' })
@@ -60,7 +67,7 @@ export default function EditorialContents({ items, children }) {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(fragmentFrame)
     }
-  }, [items])
+  }, [items, scrollTriggered])
 
   useEffect(() => {
     const row = links.current
@@ -71,7 +78,7 @@ export default function EditorialContents({ items, children }) {
     if (link.left < bounds.left || link.right > bounds.right) {
       row.scrollBy({ left: (link.left + link.right - bounds.left - bounds.right) / 2, behavior: 'instant' })
     }
-  }, [active])
+  }, [active, visible])
 
   function navigate(event, anchor) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -90,8 +97,8 @@ export default function EditorialContents({ items, children }) {
   }
 
   return (
-    <div className="editorial-with-contents" ref={narrative}>
-      <nav className="editorial-contents editorial-divider" aria-label="Case study contents" ref={navigation}>
+    <div className="editorial-with-contents" ref={narrative} data-scroll-triggered={scrollTriggered ? '' : undefined}>
+      <nav className="editorial-contents editorial-divider" aria-label="Case study contents" ref={navigation} inert={!visible} data-visible={visible ? '' : undefined}>
         <ul className="editorial-contents-links type-caption" ref={links}>
           {items.map(([label, anchor]) => (
             <li key={anchor}>
