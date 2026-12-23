@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function EditorialComparison({ before, after }) {
+export default function EditorialComparison({ before, after, caption }) {
   const [position, setPosition] = useState(50)
 
   function moveDivider(event) {
@@ -39,6 +39,7 @@ export default function EditorialComparison({ before, after }) {
           }}
         />
       </div>
+      {caption && <figcaption className="mt-2 type-caption text-primary">{caption}</figcaption>}
     </figure>
   )
 }

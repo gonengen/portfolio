@@ -7,6 +7,8 @@ import EditorialMedia from './EditorialMedia'
 import EditorialComparison from './EditorialComparison'
 import ImpactSection from './ImpactSection'
 import Icon from '../Icon'
+import EditorialSectionHeading from '../EditorialSectionHeading'
+import EditorialContents from './EditorialContents'
 import { EditorialHighlight, EditorialProse } from './EditorialTypography'
 import './EditorialCaseStudy.css'
 import faceIcon from '@assets/Icons/Property 1=face_5.svg'
@@ -16,11 +18,11 @@ function renderMedia(asset, active) {
   return <EditorialMedia asset={asset} active={active} />
 }
 
-function EditorialSection({ id, heading, caption, body = [], media, galleries, index, chapter, blocks }) {
+function EditorialSection({ id, anchor, heading, caption, body = [], media, galleries, index, chapter, blocks }) {
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
-    <section className="editorial-section flex flex-col gap-[var(--spacing-element-y)]">
-      <EditorialSectionHeader
+    <section id={anchor} className="editorial-section flex flex-col gap-[var(--spacing-element-y)]">
+      {anchor ? <EditorialSectionHeading title={heading} caption={caption} focusable /> : <EditorialSectionHeader
         heading={chapter ? heading : (
           <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
         )}
@@ -31,7 +33,7 @@ function EditorialSection({ id, heading, caption, body = [], media, galleries, i
             {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
-      </EditorialSectionHeader>
+      </EditorialSectionHeader>}
       {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : chapter && <EditorialProse paragraphs={body} />}
       {groups.map(({ mode, assets, cardAspectRatio, introduction, reflection }, group) => (
         <Fragment key={group}>
@@ -69,12 +71,15 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialScrollStack key={key} assets={block.assets} rotations={block.rotations} />
           }
           if (block.type === 'comparison') {
-            return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} />
+            return <EditorialComparison key={key} before={block.assets[0]} after={block.assets[1]} caption={block.caption} />
           }
           if (block.type === 'questions') {
             return <ul key={key} className="editorial-prose editorial-narrative-prose type-body list-disc pl-5">
               {block.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
+          }
+          if (block.type === 'definitions') {
+            return <EditorialDefinitions key={key} items={block.items} className="editorial-prose editorial-narrative-prose" />
           }
           if (block.type === 'metrics') {
             return <ImpactSection key={key} metrics={block.metrics} compact />
@@ -126,9 +131,34 @@ function ProjectDetails({ metadata }) {
   )
 }
 
+function EditorialDefinitions({ items, className }) {
+  return (
+    <dl className={`grid gap-[var(--spacing-element-y)] ${className}`}>
+      {items.map(([label, description]) => (
+        <div key={label}>
+          <dt className="type-caption">{label}</dt>
+          <dd className="type-body">{description}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function EditorialSynopsis({ anchor, heading, caption, items }) {
+  return (
+    <section id={anchor} className="editorial-synopsis flex flex-col gap-[var(--spacing-element-y)]">
+      <EditorialSectionHeading title={heading} caption={caption} focusable />
+      <EditorialDefinitions items={items} className="lg:grid-cols-3 lg:gap-[var(--spacing-element-x)]" />
+    </section>
+  )
+}
+
 export default function EditorialCaseStudy({ data }) {
   const sharedEditorial = data.editorialStyle === 'product' || data.editorialStyle === 'branding'
   const categoryBesideName = sharedEditorial || data.categoryBesideName
+  const narrative = data.narrative
+    ? <EditorialNarrative blocks={data.narrative} />
+    : data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
 
   return (
     <div
@@ -165,11 +195,8 @@ export default function EditorialCaseStudy({ data }) {
         </div>
       </header>
       {data.openingMetrics && <ImpactSection metrics={data.openingMetrics} />}
-      {data.narrative ? (
-        <EditorialNarrative blocks={data.narrative} />
-      ) : (
-        data.sections.map((section, index) => <EditorialSection key={section.heading} {...section} index={index} />)
-      )}
+      {data.synopsis && <EditorialSynopsis {...data.synopsis} />}
+      {data.contents ? <EditorialContents items={data.contents}>{narrative}</EditorialContents> : narrative}
       <ProjectDetails metadata={data.metadata} />
     </div>
   )

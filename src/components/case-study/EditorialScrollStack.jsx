@@ -77,7 +77,7 @@ function AnimatedStack({ assets, rotations }) {
         <div className="editorial-scroll-stack-stage">
           {assets.map((asset) => (
             <div className="editorial-scroll-stack-slide" key={asset.id}>
-              <EditorialMedia asset={asset} />
+              <EditorialMedia asset={{ ...asset, caption: undefined }} />
             </div>
           ))}
         </div>
