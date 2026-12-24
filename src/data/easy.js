@@ -28,7 +28,7 @@ const editorialHeadline = (text) => ({ ...highlight(text), heading: true })
 export const easyData = {
   layout: 'editorial',
   name: 'Easy',
-  title: "How I turned an overlooked feature into an in-app commerce experience with 6% user adoption.",
+  title: "How I turned discounts into commerce.",
   category: 'Consumer App',
   editorialStyle: 'product',
   role: 'Product Design Lead',
@@ -45,10 +45,10 @@ export const easyData = {
     heading: 'Synopsis',
     caption: 'Overview',
     blocks: [
-      editorialHeadline("I turned an unreliable discount feature into a measurable commerce experience by prioritizing customer confidence over a shorter checkout."),
+      editorialHeadline("I turned an unreliable discount feature into a measurable commerce experience. Customer confidence came before conversion."),
       prose([
-        "Easy's coupons lacked a reliable commitment between customers and businesses. I led the design of a new purchase experience, introducing payments, verification, redemption, and support.",
-        "Along the way, I learned that removing friction wasn't always the right way to help customers complete a purchase.",
+        "I led the design of Easy's first in-app coupon purchase experience, introducing payments, verification, redemption, and support.",
+        "Along the way, I discovered that a shorter purchase journey wasn't necessarily a better one.",
       ]),
     ],
   },
