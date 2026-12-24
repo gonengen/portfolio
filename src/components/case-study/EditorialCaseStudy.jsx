@@ -22,7 +22,7 @@ function EditorialSection({ id, anchor, heading, caption, body = [], media, gall
   const groups = galleries ?? (media?.length ? [{ mode: 'grid', assets: media }] : [])
   return (
     <section id={anchor} className="editorial-section flex flex-col gap-[var(--spacing-element-y)]">
-      {anchor ? <EditorialSectionHeading title={heading} caption={caption} focusable /> : <EditorialSectionHeader
+      {anchor ? <EditorialSectionHeading title={heading} caption={caption} focusable muted /> : <EditorialSectionHeader
         heading={chapter ? heading : (
           <><span className="tabular-nums">{id ?? String(index).padStart(2, '0')}</span>{' / '}{heading}</>
         )}
@@ -62,7 +62,7 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialProse key={key} heading={block.heading} headingLevel={label ? 'h3' : 'h2'} paragraphs={block.paragraphs} />
           }
           if (block.type === 'highlight') {
-            return <EditorialHighlight key={key}>{block.text}</EditorialHighlight>
+            return <EditorialHighlight key={key} as={block.heading ? 'h3' : 'p'}>{block.text}</EditorialHighlight>
           }
           if (block.type === 'gallery') {
             return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} caption={block.caption} />
@@ -152,7 +152,7 @@ function EditorialDefinitions({ items, className }) {
 function EditorialSynopsis({ anchor, heading, caption, items, blocks }) {
   return (
     <section id={anchor} className="editorial-synopsis flex flex-col gap-[var(--spacing-element-y)]">
-      <EditorialSectionHeading title={heading} caption={caption} focusable />
+      <EditorialSectionHeading title={heading} caption={caption} focusable muted />
       {blocks ? <EditorialNarrative blocks={blocks} label={heading} /> : <EditorialDefinitions items={items} className="lg:grid-cols-3 lg:gap-[var(--spacing-element-x)]" />}
     </section>
   )
@@ -176,7 +176,7 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <EditorialProjectHeader
-          headline={data.headlineLines ? <>{data.headlineLines[0]}<br />{data.headlineLines[1]}</> : <CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
+          headline={<CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
           name={data.name}
           headlineAside={!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}
           nameAside={sharedEditorial ? (

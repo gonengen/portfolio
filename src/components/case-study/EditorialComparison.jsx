@@ -39,7 +39,7 @@ export default function EditorialComparison({ before, after, caption }) {
           }}
         />
       </div>
-      {caption && <figcaption className="mt-2 type-caption text-primary">{caption}</figcaption>}
+      {caption && <figcaption className="mt-4 md:mt-6 type-media-caption text-primary">{caption}</figcaption>}
     </figure>
   )
 }

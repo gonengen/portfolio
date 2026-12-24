@@ -20,6 +20,6 @@ export function EditorialProse({ heading, paragraphs, headingLevel: Heading = 'h
   )
 }
 
-export function EditorialHighlight({ children }) {
-  return <p className="editorial-narrative-prose type-body-quote">{children}</p>
+export function EditorialHighlight({ children, as: Tag = 'p' }) {
+  return <Tag className="editorial-narrative-prose type-body-quote">{children}</Tag>
 }

@@ -277,7 +277,7 @@ export default function EditorialGallery({ mode = 'grid', assets, renderMedia, l
   return (
     <figure>
       {gallery}
-      <figcaption className="mt-2 type-media-caption text-primary">{caption}</figcaption>
+      <figcaption className="mt-4 md:mt-6 type-media-caption text-primary">{caption}</figcaption>
     </figure>
   )
 }

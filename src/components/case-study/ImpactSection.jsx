@@ -1,6 +1,6 @@
 function ImpactCard({ value, suffix = '%', label, detail, outlined }) {
   return (
-    <div className={`flex min-w-0 flex-col items-start gap-[var(--spacing-inner)] ${outlined ? 'rounded-[16px] border border-primary p-[var(--spacing-element-x)]' : ''}`}>
+    <div className={`flex min-w-0 flex-col items-start gap-[var(--spacing-inner)] ${outlined ? 'editorial-kpi-card rounded-[16px] border p-[var(--spacing-element-x)]' : ''}`}>
       <p className="type-display text-primary">{value}{suffix}</p>
       {outlined ? <p className="type-caption text-primary">{label}{detail && ` · ${detail}`}</p> : <div>
         <p className="impact-caption type-caption text-secondary">{label}</p>
