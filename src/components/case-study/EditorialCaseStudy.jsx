@@ -65,7 +65,7 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialHighlight key={key} as={block.heading ? 'h3' : 'p'}>{block.text}</EditorialHighlight>
           }
           if (block.type === 'gallery') {
-            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} caption={block.caption} />
+            return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} caption={block.caption} labels={block.labels} />
           }
           if (block.type === 'scroll-stack') {
             return <EditorialScrollStack key={key} assets={block.assets} rotations={block.rotations} />
@@ -201,7 +201,7 @@ export default function EditorialCaseStudy({ data }) {
       </header>
       {data.openingMetrics && <ImpactSection metrics={data.openingMetrics} outlined={data.outlinedMetrics} />}
       {data.synopsis && <EditorialSynopsis {...data.synopsis} />}
-      {data.contents ? <EditorialContents items={data.contents} scrollTriggered={data.scrollTriggeredContents}>{narrative}</EditorialContents> : narrative}
+      {data.contents ? <EditorialContents items={data.contents} scrollTriggered={data.scrollTriggeredContents} smooth={data.smoothContents}>{narrative}</EditorialContents> : narrative}
       <ProjectDetails metadata={data.metadata} />
     </div>
   )

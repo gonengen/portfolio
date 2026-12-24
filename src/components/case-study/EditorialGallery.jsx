@@ -257,7 +257,7 @@ function ScrollGallery({ assets, renderMedia, label, cardAspectRatio }) {
   )
 }
 
-export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, cardAspectRatio, caption }) {
+export default function EditorialGallery({ mode = 'grid', assets, renderMedia, label, cardAspectRatio, caption, labels }) {
   const pinned = useSyncExternalStore(subscribeToPinnedPreference, canPin, () => false)
   const renderItem = caption ? (asset, active) => renderMedia(asset?.caption ? { ...asset, caption: undefined } : asset, active) : renderMedia
   let gallery
@@ -268,7 +268,12 @@ export default function EditorialGallery({ mode = 'grid', assets, renderMedia, l
   } else {
     gallery = (
       <div className={`grid gap-[var(--spacing-tight-x)] ${mode === 'stack' ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
-        {assets.map((asset, slot) => <div className="min-w-0" key={asset?.id ?? slot}>{renderItem(asset)}</div>)}
+        {assets.map((asset, slot) => (
+          <div className="min-w-0" key={asset?.id ?? slot}>
+            {labels?.[slot] && <p className="mb-2 type-caption">{labels[slot]}</p>}
+            {renderItem(asset)}
+          </div>
+        ))}
       </div>
     )
   }

@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import '../SiteActionUnderline.css'
 import './EditorialContents.css'
 
-export default function EditorialContents({ items, children, scrollTriggered = false }) {
+export default function EditorialContents({ items, children, scrollTriggered = false, smooth = false }) {
   const narrative = useRef(null)
   const navigation = useRef(null)
   const links = useRef(null)
+  const scrollTarget = useRef(null)
   const [visible, setVisible] = useState(!scrollTriggered)
   const [active, setActive] = useState(items[0][1])
 
@@ -29,7 +30,7 @@ export default function EditorialContents({ items, children, scrollTriggered = f
       targets.forEach(([target, anchor]) => {
         if (target?.getBoundingClientRect().top <= readingEdge) current = anchor
       })
-      setActive(current)
+      setActive(scrollTarget.current ?? current)
     }
 
     function schedule() {
@@ -46,7 +47,13 @@ export default function EditorialContents({ items, children, scrollTriggered = f
     resize.observe(nav)
     resize.observe(container)
     if (header) resize.observe(header)
+    function finishScroll() {
+      scrollTarget.current = null
+      schedule()
+    }
+
     window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('scrollend', finishScroll)
     header?.addEventListener('transitionend', schedule)
     measure()
 
@@ -63,6 +70,7 @@ export default function EditorialContents({ items, children, scrollTriggered = f
     return () => {
       resize.disconnect()
       window.removeEventListener('scroll', schedule)
+      window.removeEventListener('scrollend', finishScroll)
       header?.removeEventListener('transitionend', schedule)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(fragmentFrame)
@@ -89,10 +97,13 @@ export default function EditorialContents({ items, children, scrollTriggered = f
     const top = target.getBoundingClientRect().top + window.scrollY
     const heading = target.querySelector('h2')
     heading?.focus({ preventScroll: true })
-    // An immediate anchor jump keeps the scroll spy from highlighting intervening chapters.
     const offset = (top < window.scrollY ? header?.offsetHeight ?? 0 : 0) + navigation.current.offsetHeight + 24
     if (window.location.hash !== `#${anchor}`) history.pushState(null, '', `#${anchor}`)
-    window.scrollTo({ top: top - offset, behavior: 'instant' })
+    const destination = Math.max(0, top - offset)
+    const animate = smooth && 'onscrollend' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      && Math.abs(window.scrollY - destination) > 1
+    scrollTarget.current = animate ? anchor : null
+    window.scrollTo({ top: destination, behavior: animate ? 'smooth' : 'instant' })
     setActive(anchor)
   }
 
