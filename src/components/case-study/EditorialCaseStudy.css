@@ -1,3 +1,23 @@
+/* Keep the full case-study gutter and scale only when that space is narrow. */
+.case-study-headline-row {
+  container-type: inline-size;
+}
+
+.case-study-headline {
+  width: 100%;
+  font-size: min(var(--type-h1-size), 6.1cqi);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.case-study-headline--legacy {
+  font-size: min(var(--type-h1-size), 4.65cqi);
+}
+
+.case-study-headline--legacy .type-display {
+  font-size: min(var(--type-display-size), 7cqi);
+}
+
 .page-transition:has(.case-study-editorial) {
   animation: none;
 }
@@ -32,7 +52,6 @@
   min-width: 0;
 }
 
-.editorial-reading-column,
 .editorial-narrative-prose {
   width: 100%;
   margin-inline: auto;

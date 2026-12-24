@@ -1,13 +1,13 @@
 import { CrossTitle } from './splitDotTitle'
 import { parseHighlight } from './parseHighlight'
 
-export default function HeroSection({ title, context, heroImage, heroImageAlt, projectName = false, alignToReadingColumn = false }) {
+export default function HeroSection({ title, context, heroImage, heroImageAlt, projectName = false, caseStudy = false }) {
   const { label, body } = parseHighlight(context)
 
   return (
     <section className="flex w-full flex-col gap-[var(--spacing-stack)]">
-      <div className="flex w-full flex-col gap-[var(--spacing-element-x)]">
-        <h1 className={alignToReadingColumn ? 'mx-auto w-full max-w-[960px]' : 'w-full'}>
+      <div className={`flex w-full flex-col gap-[var(--spacing-element-x)] ${caseStudy ? 'case-study-headline-row' : ''}`}>
+        <h1 className={caseStudy ? 'case-study-headline case-study-headline--legacy' : 'w-full'}>
           <CrossTitle text={title} projectName={projectName} />
         </h1>
 
