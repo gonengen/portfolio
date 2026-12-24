@@ -1,6 +1,6 @@
-export function EditorialHeadline({ as: Tag = 'p', id, children }) {
+export function EditorialHeadline({ as: Tag = 'p', id, children, readingColumn = false }) {
   return (
-    <Tag id={id} className="type-h1 max-w-[36ch]"
+    <Tag id={id} className={readingColumn ? 'type-h1 w-full text-left' : 'type-h1 max-w-[36ch]'}
     >
       {children}
     </Tag>
@@ -21,16 +21,17 @@ export function EditorialProjectHeader({
   name,
   headlineAside,
   nameAside,
+  readingColumn = false,
 }) {
   return (
     <>
-      <div className="flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)]">
+      <div className={`flex items-baseline justify-between gap-[var(--spacing-tight-x)] pb-[var(--spacing-element-y)] ${readingColumn ? 'editorial-reading-column type-body' : ''}`}>
         {subtitle ? (
           <div className="flex flex-col gap-[var(--spacing-element-y)]">
-            <EditorialHeadline as="h1">{headline}</EditorialHeadline>
+            <EditorialHeadline as="h1" readingColumn={readingColumn}>{headline}</EditorialHeadline>
             <p className="type-caption">{subtitle}</p>
           </div>
-        ) : <EditorialHeadline as="h1">{headline}</EditorialHeadline>}
+        ) : <EditorialHeadline as="h1" readingColumn={readingColumn}>{headline}</EditorialHeadline>}
         {headlineAside}
       </div>
       <div className="editorial-name-row editorial-divider flex items-baseline justify-between gap-[var(--spacing-tight-x)] py-[var(--spacing-element-y)]">

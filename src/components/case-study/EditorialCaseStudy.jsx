@@ -176,6 +176,7 @@ export default function EditorialCaseStudy({ data }) {
     >
       <header>
         <EditorialProjectHeader
+          readingColumn
           headline={<CaseStudyTitleText title={data.title} impact={data.impact} separateImpact={sharedEditorial} />}
           name={data.name}
           headlineAside={!categoryBesideName && <p className="shrink-0 text-right type-caption">{data.category}</p>}

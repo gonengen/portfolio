@@ -69,6 +69,7 @@ export default function CaseStudyPage({ data, caseStudyId }) {
         ) : (
           <>
             <HeroSection
+              alignToReadingColumn
               title={data.title}
               projectName={caseStudyId === 'secure-stay'}
               context={data.context}

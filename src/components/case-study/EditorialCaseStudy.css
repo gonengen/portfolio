@@ -32,10 +32,14 @@
   min-width: 0;
 }
 
+.editorial-reading-column,
 .editorial-narrative-prose {
   width: 100%;
   margin-inline: auto;
-  max-width: 65ch;
+  max-width: var(--editorial-reading-width, 65ch);
+}
+
+.editorial-narrative-prose {
   gap: 0.9em;
 }
 

@@ -11,6 +11,7 @@
 
 [data-shared-editorial] {
   --editorial-section-gap: 2rem;
+  --editorial-reading-width: min(65ch, 42rem);
   gap: var(--editorial-section-gap);
 }
 
@@ -24,10 +25,6 @@
 
 [data-shared-editorial] .editorial-narrative-prose + .editorial-narrative-prose {
   margin-top: 0;
-}
-
-[data-shared-editorial] .editorial-narrative-prose {
-  max-width: min(65ch, 42rem);
 }
 
 [data-shared-editorial] .impact-section {
@@ -51,9 +48,6 @@
 @media (min-width: 64rem) {
   [data-shared-editorial] {
     --editorial-section-gap: var(--spacing-stack);
-  }
-
-  [data-shared-editorial] .editorial-narrative-prose {
-    max-width: 47rem;
+    --editorial-reading-width: 47rem;
   }
 }
