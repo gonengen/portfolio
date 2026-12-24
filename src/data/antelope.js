@@ -24,7 +24,6 @@ export const antelopeData = {
   category: 'Brand Identity',
   editorialStyle: 'branding',
   role: 'Brand Designer',
-  mediaCornerRadius: 16,
   openingMetrics: [
     { value: '~17%', suffix: '', label: 'Increase in Social Media Clicks', detail: 'Within one quarter' },
     { value: '~20%', suffix: '', label: 'Increase in Sales Team Hires', detail: 'Within one quarter' },

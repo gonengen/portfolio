@@ -66,7 +66,7 @@ export default function MediaSection({
     const mockups = images.slice(0, 3)
 
     return (
-      <section className="rounded-3xl bg-[#1a1c1e] p-12 max-md:p-6">
+      <section className="rounded-xl bg-[#1a1c1e] p-12 max-md:p-6">
         {mockups.length > 0 && (
           <div className="flex flex-row flex-wrap items-end justify-center gap-12 max-lg:flex-col max-lg:items-center">
             {mockups.map((image) => (

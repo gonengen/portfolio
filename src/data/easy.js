@@ -32,7 +32,6 @@ export const easyData = {
   category: 'Consumer App',
   editorialStyle: 'product',
   role: 'Product Design Lead',
-  mediaCornerRadius: 16,
   outlinedMetrics: true,
   openingMetrics: [
     { value: '6%', suffix: '', label: 'Feature adoption', detail: 'First month' },

@@ -18,7 +18,7 @@ export default function DesignPrinciplesSection({ intro, principles = [], hideIn
         {principles.map((principle) => (
           <article
             key={principle.title}
-            className="flex min-w-0 flex-col items-center gap-4 rounded-[var(--radius-lg)] border border-secondary/25 bg-container p-6 text-center"
+            className="flex min-w-0 flex-col items-center gap-4 rounded-xl border border-secondary/25 bg-container p-6 text-center"
           >
             {principle.icon && (
               <div className="flex w-full items-center justify-center">

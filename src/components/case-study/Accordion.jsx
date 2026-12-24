@@ -28,7 +28,7 @@ export default function Accordion({ title, children, defaultOpen = false }) {
 
   return (
     <div
-      className={`flex w-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-container px-[var(--spacing-element-x)] motion-reduce:transition-none ${
+      className={`flex w-full flex-col overflow-hidden rounded-xl bg-container px-[var(--spacing-element-x)] motion-reduce:transition-none ${
         isOpen ? 'gap-[var(--spacing-element-y)]' : ''
       }`}
       style={{ transition: `gap ${ACCORDION_TRANSITION}` }}

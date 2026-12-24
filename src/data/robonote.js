@@ -33,7 +33,6 @@ export const robonoteData = {
     { value: '−8%', suffix: '', label: 'Churn', detail: 'Over two quarters' },
     { value: '−6%', suffix: '', label: 'Post-demo drop-off', detail: 'Over two quarters' },
   ],
-  mediaCornerRadius: 16,
   hideGalleryScrollIndicators: true,
   hero: video('robonote-hero-desktop-motion', 'Robonote dashboard in motion'),
   synopsis: {

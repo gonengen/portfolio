@@ -16,7 +16,7 @@
 }
 
 [data-media-id] > :first-child {
-  border-radius: var(--editorial-media-corner-radius, var(--radius-xl));
+  border-radius: var(--radius-xl);
   overflow: hidden;
 }
 

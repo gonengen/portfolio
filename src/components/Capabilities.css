@@ -22,7 +22,7 @@
   aspect-ratio: 3 / 4;
   padding: 1.25rem .55rem .75rem;
   border: 1px solid var(--v4-rule);
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: var(--theme-container);
   text-align: center;
 }

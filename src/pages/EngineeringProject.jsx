@@ -39,8 +39,6 @@ export default function EngineeringProject() {
       <article
         className="flex min-w-0 flex-col"
         data-shared-editorial=""
-        data-rounded-media=""
-        style={{ '--editorial-media-corner-radius': 'var(--radius-lg)' }}
       >
         <header>
           <EditorialProjectHeader
@@ -63,7 +61,7 @@ export default function EngineeringProject() {
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
             {project.id === 'design-system' && (
               <img
-                className="block h-auto w-full rounded-[var(--radius-lg)]"
+                className="block h-auto w-full rounded-xl"
                 src={designSystemHero}
                 alt="g{one}n design system artwork"
                 width={3584}

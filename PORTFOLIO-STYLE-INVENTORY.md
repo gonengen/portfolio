@@ -45,7 +45,7 @@ The UI fonts live in [assets/fonts](assets/fonts) with their OFL licenses. Noto 
 | `.editorial-divider` | 1 px, main content color mixed at 18% over transparent | Editorial pages force the light theme |
 | `.v4-home` rules and muted text | Rule is 23% ink mixed with surface. Muted text is 75% ink mixed with surface | Same formulas with dark values |
 | Legacy borders | Shared Footer uses secondary color. Related-case divider uses secondary at 30%, cards and principle borders at 25% | Same utilities with dark values |
-| Radius | Shared `--radius-lg` is 16 px and `--radius-xl` is 32 px. Antelope artwork has square corners. Homepage media and capability cards use a local 6 px radius | Same values |
+| Radius | Shared `--radius-xl` is 32 px for rounded media, cards, and content containers. Pills, circles, and intentionally square surfaces keep their shapes. | Same value |
 
 The homepage’s media backdrops and the legacy gallery’s modal colors are component-local values. Antelope’s brand palette exists in the artwork and is not a portfolio UI palette.
 

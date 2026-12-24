@@ -169,10 +169,8 @@ export default function EditorialCaseStudy({ data }) {
     <div
       className="flex flex-col gap-[var(--spacing-stack)]"
       data-hide-gallery-scroll-indicators={data.hideGalleryScrollIndicators ? '' : undefined}
-      data-rounded-media={data.mediaCornerRadius ? '' : undefined}
       data-editorial-style={data.editorialStyle}
       data-shared-editorial={sharedEditorial ? '' : undefined}
-      style={data.mediaCornerRadius ? { '--editorial-media-corner-radius': `${data.mediaCornerRadius}px` } : undefined}
     >
       <header>
         <EditorialProjectHeader
