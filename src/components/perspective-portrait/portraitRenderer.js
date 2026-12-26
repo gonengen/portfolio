@@ -1,16 +1,15 @@
 import groups from './portraitGeometry.json'
 
-const star = Array.from({ length: 12 }, (_, index) => {
-  const angle = index * Math.PI / 6
-  const radius = index % 2 ? .28 : 1
-  return [Math.cos(angle) * radius, Math.sin(angle) * radius]
-})
+// The old star covered about 27% of its outer circle. Smaller filled
+// dots keep the ink coverage close while preserving the fine outlines.
+const dotRadii = [1, 1.4, 1.8].map((ratio) => 1.2 * ratio)
+const fullCircle = Math.PI * 2
 
 const particles = groups.flatMap((group, originalColor) => group.map(([index, layer, size, ...positions]) => ({
   index,
   depth: (layer - 14.5) * 4,
   drift: Math.sin(index * 2.39) * 18,
-  radius: size * .8,
+  radius: dotRadii[size < 3.5 ? 0 : size < 4.65 ? 1 : 2],
   originalColor,
   isBolt: originalColor === 0,
   positions,
@@ -85,13 +84,9 @@ const facialAccents = [
   })
 )
 
-function traceStar(context, x, y, radius) {
+function traceDot(context, x, y, radius) {
   context.moveTo(x + radius, y)
-  for (let vertex = 1; vertex < star.length; vertex++) {
-    const [dx, dy] = star[vertex]
-    context.lineTo(x + dx * radius, y + dy * radius)
-  }
-  context.closePath()
+  context.arc(x, y, radius, 0, fullCircle)
 }
 
 function blendColors(from, to, amount) {
@@ -143,7 +138,7 @@ export function createPortraitRenderer(canvas) {
         const radius = baseRadius * (isBolt ? boltScale : 1) * hairScale
         const x = positions[from] + (positions[to] - positions[from]) * progress + depth * wave
         const y = positions[from + 1] + (positions[to + 1] - positions[from + 1]) * progress + drift * wave
-        traceStar(context, x, y, radius)
+        traceDot(context, x, y, radius)
       }
       context.fill()
     }
@@ -155,7 +150,7 @@ export function createPortraitRenderer(canvas) {
       context.beginPath()
       for (let index = 0; index < facialAccents.length; index += compact ? 2 : 1) {
         const [x, y] = facialAccents[index]
-        traceStar(context, x, y, 1.65)
+        traceDot(context, x, y, dotRadii[0])
       }
       context.fill()
       context.globalAlpha = 1
