@@ -70,51 +70,10 @@
   .v4-hero-canvas h1 span { background: transparent; }
 }
 
-.v4-hero-trail {
+.v4-hidden-gallery {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-}
-
-.v4-hero-trail-anchor {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  translate: -50% -50%;
-}
-
-.v4-hero-trail-fade {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  perspective: 1000px;
-}
-
-.v4-hero-trail-rotor {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-
-.v4-hero-trail img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-xl);
-  backface-visibility: hidden;
-}
-
-.v4-hero-trail img + img {
-  transform: rotateY(180deg);
-}
-
-@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .v4-hero-canvas { touch-action: pan-y pinch-zoom; }
-}
-
-.v4-hero-trail-anchor[data-touch] {
-  width: 112px;
-  height: 112px;
 }

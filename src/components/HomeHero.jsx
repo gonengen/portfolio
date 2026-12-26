@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
 import EditorialSectionHeading from './EditorialSectionHeading'
-import HeroImageTrail from './HeroImageTrail'
+import HiddenGallery from './hidden-gallery/HiddenGallery'
 import { EditorialHeadline } from './case-study/EditorialHeader'
 import './HomeHero.css'
 
-export default function HomeHero({ trailPaused }) {
+export default function HomeHero({ galleryPaused }) {
   const introductionRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -44,7 +44,7 @@ export default function HomeHero({ trailPaused }) {
             )}
           />
         </div>
-        <HeroImageTrail paused={trailPaused} />
+        <HiddenGallery paused={galleryPaused} />
         <EditorialHeadline as="h1" id="home-title">
           <span>I build smart and</span>
           <span>beautiful experiences. Fast.</span>
