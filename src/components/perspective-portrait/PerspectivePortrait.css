@@ -1,8 +1,9 @@
 .perspective-story {
   --story-travel: 410svh;
+  --story-opening-hold: var(--story-initial-hold);
   margin-block: 128px;
   min-width: 0;
-  height: calc(100svh + var(--story-travel) * var(--story-travel-scale));
+  height: calc(100svh + var(--story-travel) * var(--story-travel-scale) + var(--story-opening-hold));
 }
 
 .perspective-story-stage {
@@ -66,6 +67,7 @@
 @media (width < 768px) {
   .perspective-story {
     --story-travel: 460svh;
+    --story-opening-hold: var(--story-initial-hold-mobile);
     margin-block: 64px;
   }
 

@@ -9,6 +9,8 @@ const artworkLabels = [
   'Portrait of Gonen Maatuk',
 ]
 const finalStage = artworkLabels.length - 1
+const initialHoldDesktop = 40
+const initialHoldMobile = 24
 const originalReadingHold = .68
 const originalFinalHold = 1.08
 const readingHold = originalReadingHold * 3
@@ -17,14 +19,14 @@ const originalMorphDistance = .32
 const previewMorphDistance = originalMorphDistance * 1.7
 const morphDistance = previewMorphDistance * 1.7 * 3
 const stageDistance = readingHold + morphDistance
-const storyDistance = finalStage * stageDistance + finalHold
+const storyDistance = finalStage * stageDistance + finalHold - readingHold
 // Keep the original CSS travel as the unit for all holds and morphs.
 const travelScale = storyDistance / (finalStage * (originalReadingHold + originalMorphDistance) + originalFinalHold)
 const clamp = (value) => Math.max(0, Math.min(1, value))
 const ease = (value) => value * value * (3 - 2 * value)
 
 function storyFrame(progress) {
-  const elapsed = progress * storyDistance
+  const elapsed = readingHold + progress * storyDistance
   const stage = Math.min(finalStage, Math.floor(elapsed / stageDistance))
   const transition = stage === finalStage ? 0 : clamp((elapsed - stage * stageDistance - readingHold) / morphDistance)
   return { stage, transition }
@@ -83,8 +85,10 @@ export default function PerspectivePortrait({ insights }) {
 
       const trackBounds = track.getBoundingClientRect()
       const travel = Math.max(1, trackBounds.height - stageElement.getBoundingClientRect().height)
-      const { stage, transition } = storyFrame(clamp(-trackBounds.top / travel))
-      const amount = ease(transition)
+      const initialHold = mobile.matches ? initialHoldMobile : initialHoldDesktop
+      const { stage, transition } = storyFrame(clamp((-trackBounds.top - initialHold) / Math.max(1, travel - initialHold)))
+      // Give the first morph a gentle initial slope so small scrolls are visible.
+      const amount = ease(transition) + (stage === 0 ? .35 * transition * (1 - transition) ** 2 : 0)
       paint(art, stage, amount)
       track.dataset.stage = String(stage)
 
@@ -169,7 +173,7 @@ export default function PerspectivePortrait({ insights }) {
   }, [])
 
   return (
-    <section className="perspective-story" ref={trackRef} style={{ '--story-travel-scale': travelScale }} aria-label="Experiences that shaped me">
+    <section className="perspective-story" ref={trackRef} style={{ '--story-travel-scale': travelScale, '--story-initial-hold': `${initialHoldDesktop}px`, '--story-initial-hold-mobile': `${initialHoldMobile}px` }} aria-label="Experiences that shaped me">
       <div className="perspective-story-stage" ref={stageRef}>
         <canvas className="perspective-story-art" ref={artRef} role="img" aria-label="A guitar pick, basketball, heart and bookmark transform into a portrait of Gonen Maatuk" />
         <div className="perspective-story-copy">
