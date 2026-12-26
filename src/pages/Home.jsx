@@ -1,24 +1,17 @@
 import { useRef, useState } from 'react'
-import DisciplineTile from '../components/DisciplineTile'
+import CapabilityIcon from '../components/CapabilityIcon'
+import '../components/DisciplineTile.css'
 import ProjectSection from '../components/ProjectSection'
 import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
 import EditorialSectionHeading from '../components/EditorialSectionHeading'
 import Footer from '../components/Footer'
+import { capabilityGlyphs } from '../data/capabilityGlyphs'
 import { projects } from '../data/home'
 import { engineeringProjects } from '../data/engineeringProjects'
 import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
-
-const capabilities = [
-  'Product Design (UX/UI)',
-  'Brand Identity',
-  'Web Design',
-  'Motion & Illustration',
-  'AI & Code',
-  'Design Systems',
-]
 
 function HomeAbout() {
   return (
@@ -41,10 +34,10 @@ function WhatIDo() {
     <section className="v4-section editorial-section" aria-labelledby="what-i-do-title">
       <EditorialSectionHeading id="what-i-do-title" title="What I Do" caption="The Craft" />
       <ul className="v4-capability-list type-caption" role="list">
-        {capabilities.map((capability) => (
-          <DisciplineTile key={capability} asteriskVariant="playful">
-            <span>{capability}</span>
-          </DisciplineTile>
+        {capabilityGlyphs.map((definition, index) => (
+          <li className="discipline-tile" key={definition.id}>
+            <CapabilityIcon definition={definition} index={index} />
+          </li>
         ))}
       </ul>
     </section>

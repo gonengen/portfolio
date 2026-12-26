@@ -90,3 +90,26 @@
 @media (width < 64rem) {
   .v4-home { --v4-gutter: var(--spacing-element-y); }
 }
+
+.v4-capability-list .discipline-tile {
+  padding-block: 0;
+}
+
+.v4-capability-trigger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: inherit;
+  width: 100%;
+  padding-block: var(--spacing-page-y);
+  text-align: left;
+}
+
+.v4-capability-trigger > svg {
+  flex: none;
+}
+
+.v4-capability-trigger:focus-visible {
+  outline-offset: -2px;
+}
