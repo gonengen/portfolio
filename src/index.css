@@ -46,7 +46,7 @@
   --theme-surface: #F9F9FB;
   --theme-container: #ffffff;
   --theme-container-hover: #f0eeea;
-  --theme-content-main: #292929;
+  --theme-content-main: #202020;
   --theme-content-secondary: #9f9fa8;
 }
 
@@ -54,7 +54,7 @@
   color-scheme: dark;
 
 
-  --theme-surface: #292929;
+  --theme-surface: #202020;
   --color-surface-primary: var(--theme-surface);
   --theme-container: #1a1a1a;
   --theme-container-hover: #2e2e2e;
