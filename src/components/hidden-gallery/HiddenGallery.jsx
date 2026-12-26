@@ -2,8 +2,22 @@ import { useEffect, useRef } from 'react'
 import { createField, drawReveal } from './hiddenGalleryField'
 
 const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
-const desktopRadius = 184 / 2
-const mobileRadius = 64 / 2
+const desktopReveal = {
+  radius: 120,
+  magnification: .60,
+  ripple: .22,
+  dotLimit: .82,
+  energyGain: 2.6,
+  energyRise: 30,
+}
+const mobileReveal = {
+  radius: 32,
+  magnification: .30,
+  ripple: .11,
+  dotLimit: .55,
+  energyGain: 1.8,
+  energyRise: 45,
+}
 let artworkRequest
 
 function getArtworkMaps() {
@@ -36,7 +50,7 @@ export default function HiddenGallery({ paused }) {
     let width = 0
     let height = 0
     let dpr = 1
-    let radius = desktopRadius
+    let reveal = desktopReveal
     let ink = ''
     let frame = 0
     let lastFrame = 0
@@ -95,15 +109,15 @@ export default function HiddenGallery({ paused }) {
       y += dy
       const targetOpacity = Number(active)
       opacity += (targetOpacity - opacity) * fade
-      const targetEnergy = active && !reduced ? Math.min(1, Math.hypot(dx, dy) / Math.max(dt, 1) * 1.8) : 0
-      energy += (targetEnergy - energy) * (1 - Math.exp(-dt / (targetEnergy > energy ? 45 : 230)))
+      const targetEnergy = active && !reduced ? Math.min(1, Math.hypot(dx, dy) / Math.max(dt, 1) * reveal.energyGain) : 0
+      energy += (targetEnergy - energy) * (1 - Math.exp(-dt / (targetEnergy > energy ? reveal.energyRise : 230)))
       phase += dt / 1000
       clear()
       if (opacity > .003 && width && height && maps) {
         field ??= createField(width, height, order.length)
         context.setTransform(dpr, 0, 0, dpr, 0, 0)
         context.fillStyle = ink
-        drawReveal(context, field, maps, order, x, y, radius, phase, energy, opacity, reduced)
+        drawReveal(context, field, maps, order, x, y, reveal, phase, energy, opacity, reduced)
       }
       if (Math.abs(x - targetX) + Math.abs(y - targetY) > .12 ||
         Math.abs(opacity - targetOpacity) > .003 || (!reduced && active && energy > .015)) {
@@ -131,7 +145,7 @@ export default function HiddenGallery({ paused }) {
     }
 
     function begin(point, isTouch) {
-      radius = isTouch || compact.matches ? mobileRadius : desktopRadius
+      reveal = isTouch || compact.matches ? mobileReveal : desktopReveal
       if (order) shuffle()
       const colorCount = accentTokens.length + 1
       lastColor.current = lastColor.current < 0

@@ -49,7 +49,8 @@ function smooth(t) {
   return value * value * (3 - 2 * value)
 }
 
-export function drawReveal(context, field, maps, order, x, y, radius, phase, energy, opacity, reduced) {
+export function drawReveal(context, field, maps, order, x, y, reveal, phase, energy, opacity, reduced) {
+  const { radius, magnification, ripple: rippleAmplitude, dotLimit } = reveal
   const levels = 32
   const paths = Array.from({ length: levels + 1 }, () => new Path2D())
   const left = Math.max(0, Math.ceil((x - radius) / dotStep - .5))
@@ -78,8 +79,8 @@ export function drawReveal(context, field, maps, order, x, y, radius, phase, ene
       const index = row * field.columns + column
       const base = radii[maps[order[field.tiles[index]]][field.samples[index]] ?? 0]
       const ripple = reduced ? 0 : Math.sin((distance * 1.42 - phase * 2.15) * Math.PI * 2)
-      const enlargement = reduced ? 1 : 1 + .30 * (1 - smooth(distance)) + .11 * energy * Math.sin(Math.PI * distance) * ripple
-      const dot = Math.min(dotStep * .55, base * enlargement)
+      const enlargement = reduced ? 1 : 1 + magnification * (1 - smooth(distance)) + rippleAmplitude * energy * Math.sin(Math.PI * distance) * ripple
+      const dot = Math.min(dotStep * dotLimit, base * enlargement)
       paths[level].moveTo(px + dot, py)
       paths[level].arc(px, py, dot, 0, Math.PI * 2)
     }
