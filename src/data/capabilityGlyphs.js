@@ -10,7 +10,7 @@ const line=(a,b)=>poly([a,b]);
 const bez=q=>`M${q[0]} C${q[1]} ${q[2]} ${q[3]} C${q[4]} ${q[5]} ${q[6]}`;
 const arc=(x,y,r)=>`M${x} ${y-r} A${r} ${r} 0 1 1 ${x} ${y+r} A${r} ${r} 0 1 1 ${x} ${y-r}`;
 export const capabilityGlyphs = [
-  {id:'product',name:'Product Design (UX/UI)',draw:t=>{
+  {id:'product',name:'Product Design',draw:t=>{
     // Outer layer turns into the interface; the divider only emerges after the shell reads as a UI.
     const vertical=stage(t,.57,.98);
     return [
@@ -25,7 +25,7 @@ export const capabilityGlyphs = [
     const b=[[32,4],[36,18],[40,24],[60,32],[40,40],[36,46],[32,60],[28,46],[24,40],[4,32],[24,24],[28,18],[32,4]];
     return [[morph(a,b,t),1]];
   }},
-  {id:'web',name:'Web Design',draw:t=>{
+  {id:'web',name:'Digital Experiences',draw:t=>{
     // Left edge never moves. Home indicator follows the phone's horizontal center.
     const x=4,y=mix(12,4,t),w=mix(56,30,t),h=mix(40,56,t);
     const header=1-stage(t,.1,.72),home=stage(t,.50,.95);
@@ -36,13 +36,13 @@ export const capabilityGlyphs = [
       [line([x+w/2-5,y+h-5],[x+w/2+5,y+h-5]),home]
     ];
   }},
-  {id:'motion',name:'Motion & Illustration',draw:t=>{
+  {id:'motion',name:'Motion Design',draw:t=>{
     const a=[[32,4],[41.33,13.33],[50.66,22.66],[60,32],[50.66,41.33],[41.33,50.66],[32,60],[22.66,50.66],[13.33,41.33],[4,32],[13.33,22.66],[22.66,13.33],[32,4]];
     const b=[[4,52],[14,52],[21,51],[27,40],[34,27],[36,12],[49,12],[53,12],[57,12],[60,12],[60,12],[60,12],[60,12]];
     const q=a.map((v,i)=>point(v,b[i],t));
     return [[`M${q[0]} C${q[1]} ${q[2]} ${q[3]} C${q[4]} ${q[5]} ${q[6]} C${q[7]} ${q[8]} ${q[9]} C${q[10]} ${q[11]} ${q[12]}`,1]];
   }},
-  {id:'code',name:'AI & Code',draw:t=>{
+  {id:'code',name:'Design Engineering',draw:t=>{
     const a1=[[21,14],[15.33,20],[9.66,26],[4,32],[9.66,38],[15.33,44],[21,50]];
     const b1=[[32,4],[29,20],[20,29],[4,32],[20,35],[29,44],[32,60]];
     const a2=[[43,14],[48.66,20],[54.33,26],[60,32],[54.33,38],[48.66,44],[43,50]];
