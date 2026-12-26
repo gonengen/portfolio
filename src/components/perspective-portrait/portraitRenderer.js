@@ -78,6 +78,13 @@ for (const parity of [0, 1]) {
     // more weight, with a softer treatment for the lit dark-mode portrait.
     particle.lightPortraitRadius = particle.portraitRadius * (1.03 + .29 * detail)
     particle.darkPortraitRadius = particle.portraitRadius * (1 + .19 * detail)
+    // Ease the overlapping foreground marks in the subject's left nostril.
+    const nostrilDistance = ((x + 7) / 16) ** 2 + ((y - 26) / 13) ** 2
+    const nostrilWeight = Math.max(0, 1 - nostrilDistance)
+    if (color === 0 && nostrilWeight > 0) {
+      const crowded = nostrilWeight > .55 && colorOrder(particle.index + particles.length) % 3 === 0
+      particle.lightPortraitRadius *= crowded ? 0 : 1 - .48 * nostrilWeight
+    }
     fullGroups[color].push(particle)
     if (parity === 0) compactGroups[color].push(particle)
     const pair = color * 5 + (portraitColors.get(particle) ?? 0)
@@ -159,7 +166,7 @@ export function createPortraitRenderer(canvas) {
         const entryScale = compact && particle.mobileFacialDetail ? portraitProgress : 1
         const x = positions[from] + (positions[to] - positions[from]) * progress + depth * wave
         const y = positions[from + 1] + (positions[to + 1] - positions[from + 1]) * progress + drift * wave
-        traceDot(context, x, y, radius * entryScale)
+        if (radius > 0) traceDot(context, x, y, radius * entryScale)
       }
       context.fill()
     }

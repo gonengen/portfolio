@@ -13,11 +13,12 @@ const initialHoldDesktop = 40
 const initialHoldMobile = 24
 const originalReadingHold = .68
 const originalFinalHold = 1.08
-const readingHold = originalReadingHold * 1.5
+const symbolicScrollScale = .6
+const readingHold = originalReadingHold * 1.5 * symbolicScrollScale
 const finalHold = originalFinalHold * 4
 const originalMorphDistance = .32
 const previewMorphDistance = originalMorphDistance * 1.7
-const morphDistance = previewMorphDistance * 1.7 * 3 * 1.25
+const morphDistance = previewMorphDistance * 1.7 * 3 * 1.25 * symbolicScrollScale
 const stageDistance = readingHold + morphDistance
 const storyDistance = finalStage * stageDistance + finalHold - readingHold
 // Keep the original CSS travel as the unit for all holds and morphs.
