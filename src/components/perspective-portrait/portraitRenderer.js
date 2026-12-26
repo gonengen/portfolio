@@ -83,7 +83,7 @@ for (const parity of [0, 1]) {
     const nostrilWeight = Math.max(0, 1 - nostrilDistance)
     if (color === 0 && nostrilWeight > 0) {
       const crowded = nostrilWeight > .55 && colorOrder(particle.index + particles.length) % 3 === 0
-      particle.lightPortraitRadius *= crowded ? 0 : 1 - .48 * nostrilWeight
+      particle.lightPortraitRadius *= crowded ? 0 : (1 - .48 * nostrilWeight) * Math.sqrt(1 - .04 * nostrilWeight)
     }
     fullGroups[color].push(particle)
     if (parity === 0) compactGroups[color].push(particle)
