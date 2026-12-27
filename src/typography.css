@@ -54,6 +54,7 @@
     --type-display-small-size: 32px;
     --type-h1-size: 38px;
     --type-body-size: 18px;
+    --type-case-study-highlight-size: 24px;
     --type-caption-size: 16px;
   }
 
@@ -63,6 +64,7 @@
       --type-display-small-size: 48px;
       --type-h1-size: 48px;
       --type-body-size: 22px;
+      --type-case-study-highlight-size: 28px;
       --type-caption-size: 18px;
     }
   }
@@ -73,6 +75,7 @@
       --type-display-small-size: 56px;
       --type-h1-size: 56px;
       --type-body-size: 24px;
+      --type-case-study-highlight-size: 32px;
       --type-caption-size: 20px;
     }
   }
@@ -107,6 +110,10 @@
   .type-body-quote {
     font-weight: 500;
     font-style: italic;
+  }
+
+  .type-case-study-highlight {
+    font: italic 500 var(--type-case-study-highlight-size) / 1.375 'Noto Serif', Georgia, serif;
   }
 
   .type-media-caption {

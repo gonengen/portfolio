@@ -62,7 +62,7 @@ function EditorialNarrative({ blocks, label }) {
             return <EditorialProse key={key} heading={block.heading} headingLevel={label ? 'h3' : 'h2'} paragraphs={block.paragraphs} />
           }
           if (block.type === 'highlight') {
-            return <EditorialHighlight key={key} as={block.heading ? 'h3' : 'p'}>{block.text}</EditorialHighlight>
+            return <EditorialHighlight key={key} as={block.heading ? 'h3' : 'p'} size={block.size}>{block.text}</EditorialHighlight>
           }
           if (block.type === 'gallery') {
             return <EditorialGallery key={key} mode={block.mode} assets={block.assets} cardAspectRatio={block.cardAspectRatio} renderMedia={renderMedia} label={label} caption={block.caption} labels={block.labels} />
