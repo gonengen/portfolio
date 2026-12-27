@@ -65,6 +65,13 @@
     align-items: start;
     grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   }
+
+  .v4-hero-canvas h1 { font-size: min(var(--type-h1-size), calc(10vw - 4px)); }
+
+  .v4-hero-canvas h1 span {
+    display: inline;
+    padding-inline: 0;
+  }
 }
 
 .v4-hidden-gallery {

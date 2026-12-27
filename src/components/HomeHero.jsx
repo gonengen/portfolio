@@ -46,7 +46,7 @@ export default function HomeHero({ galleryPaused }) {
         </div>
         <HiddenGallery paused={galleryPaused} />
         <EditorialHeadline as="h1" id="home-title">
-          <span>I build smart and</span>
+          <span>I build smart and</span>{' '}
           <span>beautiful experiences. Fast.</span>
         </EditorialHeadline>
       </div>
