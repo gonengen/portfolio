@@ -15,7 +15,7 @@ function appendSvg(parent, tag, attributes) {
   return element
 }
 
-function createGlyph(svg, draw, index) {
+function createGlyph(svg, { draw, adaptiveSpacing }, index) {
   const measurements = appendSvg(svg, 'g', { visibility: 'hidden' })
   const dots = appendSvg(svg, 'g', {})
   const samples = [draw(0), draw(.5), draw(1)]
@@ -29,14 +29,17 @@ function createGlyph(svg, draw, index) {
     const nominalLength = activeLengths.length
       ? activeLengths.reduce((sum, length) => sum + length, 0) / activeLengths.length
       : Math.max(...lengths)
-    const count = fixedCount ?? Math.max(2, Math.round(nominalLength / dotSpacing) + 1)
+    const startAdjustment = Math.round(lengths[0] / dotSpacing) - lengths[0] / dotSpacing
+    const endAdjustment = Math.round(lengths[2] / dotSpacing) - lengths[2] / dotSpacing
+    const capacity = Math.ceil(Math.max(...lengths) / dotSpacing + .5) + 1
+    const count = adaptiveSpacing ? capacity : fixedCount ?? Math.max(2, Math.round(nominalLength / dotSpacing) + 1)
     const particles = Array.from({ length: count }, (_, dotIndex) => ({
       circle: appendSvg(dots, 'circle', { r: radius, fill: 'currentColor' }),
       accent: (dotIndex + trackIndex * 3 + index) % 4 === 0
         ? (index + Math.floor(dotIndex / 5) + trackIndex) % 4
         : null,
     }))
-    return { path, particles }
+    return { path, particles, startAdjustment, endAdjustment }
   })
 
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
@@ -52,15 +55,20 @@ function createGlyph(svg, draw, index) {
       : 'currentColor')
     const visible = []
 
-    tracks.forEach(({ path, particles }, trackIndex) => {
+    tracks.forEach(({ path, particles, startAdjustment, endAdjustment }, trackIndex) => {
       const [definition, alpha] = paths[trackIndex]
       path.setAttribute('d', definition)
       const length = path.getTotalLength()
+      // Track the current path length so longer hover paths never crowd the resting segments.
+      const intervals = adaptiveSpacing
+        ? Math.max(1, length / dotSpacing + mix(startAdjustment, endAdjustment, value))
+        : particles.length - 1
       particles.forEach(({ circle, accent }, dotIndex) => {
-        const { x, y } = path.getPointAtLength(particles.length === 1 ? 0 : length * dotIndex / (particles.length - 1))
-        let opacity = alpha
+        const { x, y } = path.getPointAtLength(intervals ? length * Math.min(1, dotIndex / intervals) : 0)
+        const visibility = adaptiveSpacing ? ease(intervals - dotIndex + 1) : 1
+        let opacity = alpha * visibility
         // Suppress doubled dots at intersections without reassigning particles.
-        if (alpha > .001) {
+        if (opacity > .001) {
           let overlap = 0
           for (const previous of visible) {
             const distance = Math.hypot(x - previous.x, y - previous.y)
@@ -129,7 +137,7 @@ export default function CapabilityIcon({ definition, index }) {
   const [pressed, setPressed] = useState(false)
 
   useLayoutEffect(() => {
-    const instance = createGlyph(svg.current, definition.draw, index)
+    const instance = createGlyph(svg.current, definition, index)
     glyph.current = instance
     return () => {
       instance.destroy()

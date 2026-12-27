@@ -28,7 +28,7 @@ const integrationSparkle=quadraticControls([32,14],[
 const smallSparkle=quadraticControls([52,4],[
   [[50,10],[44,12]],[[50,14],[52,20]],[[54,14],[60,12]],[[54,10],[52,4]]
 ]);
-const integrationLine=lineControls([5,32],[59,32],4);
+const integrationLine=lineControls([12,32],[44,32],4);
 const codeSlash=lineControls([37,5],[27,59],4);
 const arc=(x,y,r)=>`M${x} ${y-r} A${r} ${r} 0 1 1 ${x} ${y+r} A${r} ${r} 0 1 1 ${x} ${y-r}`;
 export const capabilityGlyphs = [
@@ -50,10 +50,13 @@ export const capabilityGlyphs = [
   {
     id: 'integration',
     name: 'AI Integration',
+    adaptiveSpacing: true,
     draw: (t) => [
-      [morph([[5,10],[18.5,10],[45.5,10],[59,10]],[[4,32],[4,4],[60,4],[60,32]],t),1],
+      [morph([[5,12],[13,12],[21,12]],[[4,32],[4,4],[32,4]],t),1],
+      [morph([[29,12],[43,12],[57,12]],[[32,4],[60,4],[60,32]],t),1],
       [cubicMorph(integrationLine,integrationSparkle,t),1],
-      [morph([[5,54],[18.5,54],[45.5,54],[59,54]],[[4,32],[4,60],[60,60],[60,32]],t),1],
+      [morph([[5,52],[19,52],[33,52]],[[4,32],[4,60],[32,60]],t),1],
+      [morph([[41,52],[49,52],[57,52]],[[32,60],[60,60],[60,32]],t),1],
     ],
   },
   {id:'motion',name:'Motion Design',draw:t=>{
