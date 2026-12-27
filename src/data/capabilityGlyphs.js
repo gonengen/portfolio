@@ -7,7 +7,29 @@ const point=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 const poly=pts=>pts.map((v,i)=>(i?'L':'M')+v.join(' ')).join(' ');
 const morph=(a,b,t)=>poly(a.map((v,i)=>point(v,b[i],t)));
 const line=(a,b)=>poly([a,b]);
-const bez=q=>`M${q[0]} C${q[1]} ${q[2]} ${q[3]} C${q[4]} ${q[5]} ${q[6]}`;
+const cubicMorph=(a,b,t)=>{
+  const points=a.map((v,i)=>point(v,b[i],t));
+  let path=`M${points[0]}`;
+  for(let i=1;i<points.length;i+=3) path+=` C${points[i]} ${points[i+1]} ${points[i+2]}`;
+  return path;
+};
+const lineControls=(a,b,segments)=>Array.from({length:segments*3+1},(_,i)=>point(a,b,i/(segments*3)));
+const quadraticControls=(start,segments)=>{
+  const points=[start];
+  for(const [control,end] of segments){
+    points.push(point(start,control,2/3),point(end,control,2/3),end);
+    start=end;
+  }
+  return points;
+};
+const integrationSparkle=quadraticControls([32,14],[
+  [[36,28],[50,32]],[[36,36],[32,50]],[[28,36],[14,32]],[[28,28],[32,14]]
+]);
+const smallSparkle=quadraticControls([52,4],[
+  [[50,10],[44,12]],[[50,14],[52,20]],[[54,14],[60,12]],[[54,10],[52,4]]
+]);
+const integrationLine=lineControls([5,32],[59,32],4);
+const codeSlash=lineControls([37,5],[27,59],4);
 const arc=(x,y,r)=>`M${x} ${y-r} A${r} ${r} 0 1 1 ${x} ${y+r} A${r} ${r} 0 1 1 ${x} ${y-r}`;
 export const capabilityGlyphs = [
   {id:'product',name:'Product Design',draw:t=>{
@@ -22,32 +44,17 @@ export const capabilityGlyphs = [
   }},
   {id:'brand',name:'Brand Identity',draw:t=>{
     const a=[[32,4],[32,32],[56.25,18],[32,32],[56.25,46],[32,32],[32,60],[32,32],[7.75,46],[32,32],[7.75,18],[32,32],[32,4]];
-    const b=[[32,4],[36,18],[40,24],[60,32],[40,40],[36,46],[32,60],[28,46],[24,40],[4,32],[24,24],[28,18],[32,4]];
+    const b=[[56.25,18],[44.125,11],[32,4],[19.875,11],[7.75,18],[7.75,32],[7.75,46],[19.875,53],[32,60],[44.125,53],[56.25,46],[56.25,32],[32,32]];
     return [[morph(a,b,t),1]];
   }},
   {
     id: 'integration',
     name: 'AI Integration',
-    draw: (t) => {
-      const hub = [32, 34]
-      const nodes = [
-        point([32, 13], [32, 10], t),
-        point([14, 46], [11, 49], t),
-        point([50, 46], [53, 49], t),
-      ]
-      const connection = stage(t, .15, .85)
-      const hubVisibility = stage(t, .48, .95)
-      return [
-        ...nodes.map(([x, y]) => [arc(x, y, 7), 1]),
-        ...nodes.map((node) => {
-          const length = Math.hypot(hub[0] - node[0], hub[1] - node[1])
-          const start = point(node, hub, 7 / length)
-          const end = point(node, hub, 1 - 7 / length)
-          return [line(start, point(start, end, connection)), connection]
-        }),
-        [poly([[32, 27], [39, 34], [32, 41], [25, 34], [32, 27]]), hubVisibility],
-      ]
-    },
+    draw: (t) => [
+      [morph([[5,10],[18.5,10],[45.5,10],[59,10]],[[4,32],[4,4],[60,4],[60,32]],t),1],
+      [cubicMorph(integrationLine,integrationSparkle,t),1],
+      [morph([[5,54],[18.5,54],[45.5,54],[59,54]],[[4,32],[4,60],[60,60],[60,32]],t),1],
+    ],
   },
   {id:'motion',name:'Motion Design',draw:t=>{
     const a=[[32,4],[41.33,13.33],[50.66,22.66],[60,32],[50.66,41.33],[41.33,50.66],[32,60],[22.66,50.66],[13.33,41.33],[4,32],[13.33,22.66],[22.66,13.33],[32,4]];
@@ -57,11 +64,10 @@ export const capabilityGlyphs = [
   }},
   {id:'code',name:'Design Engineering',draw:t=>{
     const a1=[[21,14],[15.33,20],[9.66,26],[4,32],[9.66,38],[15.33,44],[21,50]];
-    const b1=[[32,4],[29,20],[20,29],[4,32],[20,35],[29,44],[32,60]];
+    const b1=[[27,13],[24,27],[18,33],[4,36],[18,39],[24,45],[27,59]];
     const a2=[[43,14],[48.66,20],[54.33,26],[60,32],[54.33,38],[48.66,44],[43,50]];
-    const b2=[[32,4],[35,20],[44,29],[60,32],[44,35],[35,44],[32,60]];
-    return [[bez(a1.map((v,i)=>point(v,b1[i],t))),1],[bez(a2.map((v,i)=>point(v,b2[i],t))),1],
-      [line(point([37,5],[32,32],t),point([27,59],[32,32],t)),1-stage(t,.85,1)]];
+    const b2=[[27,13],[30,27],[36,33],[50,36],[36,39],[30,45],[27,59]];
+    return [[cubicMorph(a1,b1,t),1],[cubicMorph(a2,b2,t),1],[cubicMorph(codeSlash,smallSparkle,t),1]];
   }},
   {id:'system',name:'Design Systems',draw:t=>{
     // Approved Direction A: square's bottom becomes A's crossbar.
