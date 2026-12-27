@@ -3,7 +3,7 @@ import { createField, drawReveal } from './hiddenGalleryField'
 
 const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
 const desktopReveal = {
-  radius: 240,
+  radius: 260,
   magnification: .60,
   ripple: .22,
   dotLimit: .82,

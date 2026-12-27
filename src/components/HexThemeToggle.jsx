@@ -92,7 +92,7 @@ export default function HexThemeToggle() {
       type="button"
       onClick={handleClick}
       aria-label={isDark ? 'Switch to bright mode' : 'Switch to dark mode'}
-      className="site-nav-action hex-theme-toggle inline-flex min-w-[7ch] cursor-pointer items-center justify-center px-4 py-3 type-caption text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="site-nav-action hex-theme-toggle inline-flex min-w-[7ch] cursor-pointer items-center justify-end py-3 type-caption text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span aria-hidden="true" className="site-nav-label">
         {displayText}

@@ -57,7 +57,7 @@ export function drawReveal(context, field, maps, order, x, y, reveal, phase, ene
   const right = Math.min(field.columns, Math.ceil((x + radius) / dotStep - .5))
   const top = Math.max(0, Math.ceil((y - radius) / dotStep - .5))
   const bottom = Math.min(field.rows, Math.ceil((y + radius) / dotStep - .5))
-  const drift = reduced ? 0 : phase * .8
+  const drift = reduced ? 0 : phase
 
   for (let row = top; row < bottom; row++) {
     for (let column = left; column < right; column++) {
@@ -68,11 +68,15 @@ export function drawReveal(context, field, maps, order, x, y, reveal, phase, ene
       const distance = Math.hypot(dx, dy) / radius
       if (distance >= 1) continue
 
-      // Feather almost the entire reveal, with a gently irregular silhouette.
+      // Lobes drift at different speeds, so the outline changes shape as it moves.
       const angle = Math.atan2(dy, dx)
-      const reach = .96 + .105 * Math.cos(angle * 3 + drift) + .075 * Math.sin(angle * 2 - drift * .75)
-      const feather = 1 - smooth((distance / reach - .09) / .91)
-      const edge = 1 - smooth((distance - .58) / .42)
+      const reach = .94
+        + .19 * Math.cos(angle * 2 - drift * 1.05)
+        + .15 * Math.sin(angle * 3 + drift * 1.4)
+        + .075 * Math.cos(angle * 5 - drift * .7)
+      // Fade dot opacity across the whole mask while keeping the dots sharp.
+      const feather = (1 - smooth(distance / reach)) ** 1.65
+      const edge = 1 - smooth((distance - .52) / .48)
       const level = Math.round(feather * edge * levels)
       if (!level) continue
 
