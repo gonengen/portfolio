@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CapabilityIcon from '../components/CapabilityIcon'
 import '../components/DisciplineTile.css'
 import ProjectSection from '../components/ProjectSection'
@@ -13,17 +13,99 @@ import '../components/case-study/EditorialCaseStudy.css'
 import '../components/case-study/SharedEditorial.css'
 import './Home.css'
 
-function HomeAbout() {
+const homepageEngineeringProjects = engineeringProjects.map((project) =>
+  project.id === 'design-system' ? { ...project, name: 'g/one/n' } : project,
+)
+
+const processCopy = {
+  desktop: [
+    'I design by choice.',
+    'Everything starts with the right question.',
+    'I research user needs, business goals, and product opportunities.',
+    'I prototype and validate ideas, bringing them to life with Claude Code.',
+    'I own the work from discovery to delivery, with a slight obsession for tiny details.',
+  ],
+  mobile: [
+    'Everything starts with the right question.',
+    'I research needs, goals, and opportunities.',
+    'I prototype, test, and build with Claude Code.',
+    'I own discovery to delivery, down to the tiny details.',
+  ],
+}
+
+const processVersions = Object.entries(processCopy).map(([screen, sentences]) => {
+  let wordIndex = 0
+  const words = sentences.map((sentence) => sentence.split(' ').map((word) => ({
+    word,
+    index: wordIndex++,
+  })))
+  return { screen, words, count: wordIndex }
+})
+
+function HomeProcess() {
+  const textRef = useRef(null)
+
+  useEffect(() => {
+    const text = textRef.current
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+    let frame = 0
+
+    function paint() {
+      frame = 0
+      const { top, height } = text.getBoundingClientRect()
+      const viewport = window.innerHeight
+      const progress = Math.min(1, Math.max(0, (viewport * .94 - top) / (height + viewport * .19)))
+      text.style.setProperty('--process-progress', progress)
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+
+    const resize = new ResizeObserver(schedule)
+
+    function syncMotion() {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+      frame = 0
+      if (motion.matches) {
+        paint()
+        resize.observe(text)
+        window.addEventListener('scroll', schedule, { passive: true })
+        window.addEventListener('resize', schedule)
+      }
+    }
+
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+    return () => {
+      motion.removeEventListener('change', syncMotion)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <section className="v4-section editorial-section v4-about" aria-labelledby="home-about-title">
-      <EditorialSectionHeading id="home-about-title" title="About Me" caption="Autobiography" />
-      <p className="type-h1 w-full text-left">
-        <span className="md:hidden">
-          I&apos;m curious by nature and a product designer by choice. I combine research, design, code, and AI to simplify complex products and create value for people and businesses.
-        </span>
-        <span className="max-md:hidden">
-          I&apos;m curious by nature and a product designer by choice. I turn complex problems into intuitive, beautifully crafted experiences that serve both people and businesses. By combining research, design, code, and AI, I help teams make better decisions and build better products, faster.
-        </span>
+    <section className="v4-section editorial-section v4-process" aria-labelledby="home-process-title">
+      <EditorialSectionHeading id="home-process-title" title="My Process" caption="Methodology" />
+      <p className="v4-process-text type-h1 w-full text-left" ref={textRef}>
+        {processVersions.map(({ screen, words, count }) => (
+          <span key={screen} className={screen === 'mobile' ? 'md:hidden' : 'max-md:hidden'} style={{ '--process-words': count }}>
+            {words.map((sentence) => (
+              <span key={sentence[0].index} data-process-sentence>
+                {sentence.map(({ word, index }) => (
+                  <span key={index} className="v4-process-word" style={{ '--process-word-index': index }}>
+                    {index > 0 && ' '}{word}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </span>
+        ))}
       </p>
     </section>
   )
@@ -55,8 +137,8 @@ export default function Home() {
         <main>
           <HomeHero galleryPaused={workOpen} />
           <ProjectSection id="selected-work" title="Selected Work" caption="The Anthology" items={projects} className="v4-section" sharedPreviousColor={previousColor} cta="Case study" />
-          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={engineeringProjects} className="v4-section" sharedPreviousColor={previousColor} cta="Project" />
-          <HomeAbout />
+          <ProjectSection id="design-engineering" title="Design Engineering" caption="The Laboratory" items={homepageEngineeringProjects} compact className="v4-section" sharedPreviousColor={previousColor} cta="Project" />
+          <HomeProcess />
           <WhatIDo />
         </main>
         <Footer />

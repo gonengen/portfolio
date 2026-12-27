@@ -51,6 +51,7 @@
 @layer base {
   :root {
     --type-display-size: 48px;
+    --type-display-small-size: 32px;
     --type-h1-size: 32px;
     --type-body-size: 18px;
     --type-caption-size: 16px;
@@ -59,6 +60,7 @@
   @media (width >= 768px) {
     :root {
       --type-display-size: 72px;
+      --type-display-small-size: 48px;
       --type-h1-size: 48px;
       --type-body-size: 22px;
       --type-caption-size: 18px;
@@ -68,6 +70,7 @@
   @media (width >= 1024px) {
     :root {
       --type-display-size: 96px;
+      --type-display-small-size: 56px;
       --type-h1-size: 56px;
       --type-body-size: 24px;
       --type-caption-size: 20px;
@@ -88,6 +91,11 @@
 
   .type-display {
     font: 400 var(--type-display-size) / 1 'Raleway Dots', sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .type-display-small {
+    font: 400 var(--type-display-small-size) / 1 'Raleway Dots', sans-serif;
     overflow-wrap: anywhere;
   }
 

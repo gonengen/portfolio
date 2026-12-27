@@ -117,3 +117,32 @@
     transform: none;
   }
 }
+
+.v4-projects-compact .v4-project-row {
+  row-gap: var(--spacing-inner);
+}
+
+.v4-projects-compact .v4-project-copy {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding-block-start: 0;
+  text-align: start;
+}
+
+@media (width >= 768px) {
+  .v4-projects-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-element-x);
+  }
+
+  .v4-projects-compact .v4-project-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v4-projects-compact .v4-project {
+    border-top: 0;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+  }
+}
