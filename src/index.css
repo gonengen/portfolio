@@ -114,5 +114,5 @@
 }
 
 @media (width < 768px) {
-  :root { --media-corner-radius: 12px; }
+  :root { --media-corner-radius: 16px; }
 }
