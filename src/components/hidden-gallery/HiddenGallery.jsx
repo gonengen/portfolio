@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { createField, drawReveal } from './hiddenGalleryField'
+import { getGalleryArtwork } from './galleryArtwork'
 
 const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
 const desktopReveal = {
-  radius: 260,
+  radius: 240,
   magnification: .60,
   ripple: .22,
   dotLimit: .82,
@@ -20,19 +21,10 @@ const mobileReveal = {
 }
 const idleReveal = { ...mobileReveal, magnification: .12, ripple: 0 }
 const idleDelay = 2000
-let artworkRequest
-
-function getArtworkMaps() {
-  artworkRequest ??= import('./artworkDensity.json').then(({ default: artwork }) =>
-    artwork.map(({ density }) => Uint8Array.from(atob(density), (character) => character.charCodeAt(0)))
-  )
-  return artworkRequest
-}
-
 export default function HiddenGallery({ paused }) {
   const canvasRef = useRef(null)
   const lastColor = useRef(-1)
-  const orderRef = useRef(null)
+  const compositionIndex = useRef(-1)
 
   useEffect(() => {
     if (paused) return
@@ -47,8 +39,8 @@ export default function HiddenGallery({ paused }) {
     const root = document.documentElement
     const events = new AbortController()
     const options = { passive: true, signal: events.signal }
-    let order
-    let maps
+    let compositions
+    let artwork
     let field
     let width = 0
     let height = 0
@@ -118,10 +110,8 @@ export default function HiddenGallery({ paused }) {
     }
 
     function readInk() {
-      const token = accentTokens[lastColor.current]
-      ink = token
-        ? getComputedStyle(hero).getPropertyValue(token).trim()
-        : root.dataset.theme === 'dark' ? '#FFFFFF' : '#000000'
+      const token = accentTokens[lastColor.current] ?? '--theme-content-main'
+      ink = getComputedStyle(hero).getPropertyValue(token).trim()
       if (active || opacity > 0 || canIdle()) schedule()
     }
 
@@ -146,7 +136,7 @@ export default function HiddenGallery({ paused }) {
       const dt = lastFrame ? Math.min(48, now - lastFrame) : 16
       lastFrame = now
       const reduced = reducedMotion.matches
-      const idle = Boolean(maps && width && height && canIdle())
+      const idle = Boolean(artwork && width && height && canIdle())
       if (idle) {
         if (lastColor.current < 0) selectGallery()
         wander(dt)
@@ -163,11 +153,11 @@ export default function HiddenGallery({ paused }) {
       energy += (targetEnergy - energy) * (1 - Math.exp(-dt / (targetEnergy > energy ? reveal.energyRise : 230)))
       phase += dt / 1000
       clear()
-      if (opacity > .003 && width && height && maps) {
-        field ??= createField(width, height, order.length)
+      if (opacity > .003 && width && height && artwork) {
+        field ??= createField(width, height, artwork, compact.matches ? artwork.mobileFocus : .5)
         context.setTransform(dpr, 0, 0, dpr, 0, 0)
         context.fillStyle = ink
-        drawReveal(context, field, maps, order, x, y, idle ? idleReveal : reveal, phase, energy, opacity, reduced)
+        drawReveal(context, field, x, y, idle ? idleReveal : reveal, phase, energy, opacity, reduced)
       }
       if (idle || Math.abs(x - targetX) + Math.abs(y - targetY) > .12 ||
         Math.abs(opacity - targetOpacity) > .003 || (!reduced && active && energy > .015)) {
@@ -184,22 +174,19 @@ export default function HiddenGallery({ paused }) {
       schedule()
     }
 
-    function shuffle() {
-      // Sattolo shuffle: every artwork moves away from its previous tile.
-      for (let i = order.length - 1; i > 0; i--) {
-        const other = Math.floor(Math.random() * i)
-        const previous = order[i]
-        order[i] = order[other]
-        order[other] = previous
-      }
+    function selectArtwork(advance) {
+      if (!compositions) return
+      const count = compositions.length
+      let index = Math.max(0, compositionIndex.current + Number(advance))
+      while (compact.matches && compositions[index % count].mobileFocus === null) index++
+      compositionIndex.current = index % count
+      artwork = compositions[compositionIndex.current]
+      field = undefined
     }
 
     function selectGallery() {
-      if (order) shuffle()
-      const colorCount = accentTokens.length + 1
-      lastColor.current = lastColor.current < 0
-        ? Math.floor(Math.random() * colorCount)
-        : (lastColor.current + 1 + Math.floor(Math.random() * (colorCount - 1))) % colorCount
+      selectArtwork(true)
+      lastColor.current = (lastColor.current + 1) % (accentTokens.length + 1)
       readInk()
     }
 
@@ -290,7 +277,7 @@ export default function HiddenGallery({ paused }) {
     viewportObserver.observe(hero)
     document.addEventListener('visibilitychange', updateVisibility, options)
     reducedMotion.addEventListener('change', schedule, options)
-    compact.addEventListener('change', schedule, options)
+    compact.addEventListener('change', () => { selectArtwork(false); schedule() }, options)
     coarse.addEventListener('change', schedule, options)
     const observer = new ResizeObserver(measure)
     observer.observe(hero)
@@ -298,11 +285,10 @@ export default function HiddenGallery({ paused }) {
     themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
     measure()
     readInk()
-    getArtworkMaps().then((loaded) => {
+    getGalleryArtwork().then((loaded) => {
       if (events.signal.aborted) return
-      maps = loaded
-      order = orderRef.current ??= Array.from({ length: maps.length }, (_, index) => index)
-      if (active) shuffle()
+      compositions = loaded
+      selectArtwork(false)
       schedule()
     }).catch((error) => {
       if (!events.signal.aborted) console.error('Unable to load the hidden gallery.', error)

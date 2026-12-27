@@ -1,47 +1,33 @@
 export const dotStep = 2.5
 
-const sampleSize = 72
-const baseDensity = .26
+const minSourceOpacity = .3
 const radii = Float32Array.from({ length: 256 }, (_, density) =>
-  dotStep * .47 * (baseDensity + (1 - baseDensity) * density / 255) ** .64
+  dotStep * (.22 + .22 * density / 255)
 )
 
-export function createField(width, height, count) {
+export function createField(width, height, artwork, focus) {
   const columns = Math.max(0, Math.ceil(width / dotStep - .5))
   const rows = Math.max(0, Math.ceil(height / dotStep - .5))
-  const tiles = new Uint8Array(columns * rows)
-  const samples = new Int16Array(tiles.length).fill(-1)
-  if (!width || !height) return { columns, rows, tiles, samples }
-
-  // Distribute all works across edge-to-edge rows of nearly square tiles.
-  const rowCount = Math.max(1, Math.min(count, Math.round(Math.sqrt(count * height / width))))
-  const tileHeight = height / rowCount
-  const sampleEdge = (position) => Math.ceil(position / dotStep - .5)
-  let tile = 0
-
-  for (let row = 0; row < rowCount; row++) {
-    const tileColumns = Math.floor(count / rowCount) + Number(row < count % rowCount)
-    const tileWidth = width / tileColumns
-    const side = Math.min(tileWidth, tileHeight)
-    const top = row * tileHeight
-    const sourceY = top + (tileHeight - side) / 2
-    for (let column = 0; column < tileColumns; column++, tile++) {
-      const left = column * tileWidth
-      const sourceX = left + (tileWidth - side) / 2
-      for (let y = sampleEdge(top); y < sampleEdge((row + 1) * tileHeight); y++) {
-        const v = ((y + .5) * dotStep - sourceY) / side
-        for (let x = sampleEdge(left); x < sampleEdge((column + 1) * tileWidth); x++) {
-          const u = ((x + .5) * dotStep - sourceX) / side
-          const index = y * columns + x
-          tiles[index] = tile
-          if (u >= 0 && u < 1 && v >= 0 && v < 1) {
-            samples[index] = Math.floor(v * sampleSize) * sampleSize + Math.floor(u * sampleSize)
-          }
-        }
-      }
+  const samples = new Uint8Array(columns * rows)
+  // The quarter points identify the left or right square of a paired composition.
+  const paired = focus === .25 || focus === .75
+  const sourceWidth = paired ? Math.floor(artwork.width / 2) : artwork.width
+  const sourceLeft = focus === .75 ? artwork.width - sourceWidth : 0
+  const scale = Math.max(width / sourceWidth, height / artwork.height)
+  const drawnWidth = sourceWidth * scale
+  const drawnHeight = artwork.height * scale
+  const left = (width - drawnWidth) / 2
+  const top = (height - drawnHeight) / 2
+  const sourceColumns = Array.from({ length: columns }, (_, x) =>
+    sourceLeft + Math.min(sourceWidth - 1, Math.floor(((x + .5) * dotStep - left) / scale))
+  )
+  for (let y = 0; y < rows; y++) {
+    const sourceY = Math.min(artwork.height - 1, Math.floor(((y + .5) * dotStep - top) / scale))
+    for (let x = 0; x < columns; x++) {
+      samples[y * columns + x] = artwork.density[sourceY * artwork.width + sourceColumns[x]]
     }
   }
-  return { columns, rows, tiles, samples }
+  return { columns, rows, samples }
 }
 
 function smooth(t) {
@@ -49,7 +35,7 @@ function smooth(t) {
   return value * value * (3 - 2 * value)
 }
 
-export function drawReveal(context, field, maps, order, x, y, reveal, phase, energy, opacity, reduced) {
+export function drawReveal(context, field, x, y, reveal, phase, energy, opacity, reduced) {
   const { radius, magnification, ripple: rippleAmplitude, dotLimit } = reveal
   const levels = 32
   const paths = Array.from({ length: levels + 1 }, () => new Path2D())
@@ -77,11 +63,13 @@ export function drawReveal(context, field, maps, order, x, y, reveal, phase, ene
       // Fade dot opacity across the whole mask while keeping the dots sharp.
       const feather = (1 - smooth(distance / reach)) ** 1.65
       const edge = 1 - smooth((distance - .52) / .48)
-      const level = Math.round(feather * edge * levels)
+      const index = row * field.columns + column
+      const density = field.samples[index]
+      const sourceOpacity = minSourceOpacity + (1 - minSourceOpacity) * density / 255
+      const level = Math.round(feather * edge * sourceOpacity * levels)
       if (!level) continue
 
-      const index = row * field.columns + column
-      const base = radii[maps[order[field.tiles[index]]][field.samples[index]] ?? 0]
+      const base = radii[density]
       const ripple = reduced ? 0 : Math.sin((distance * 1.42 - phase * 2.15) * Math.PI * 2)
       const enlargement = reduced ? 1 : 1 + magnification * (1 - smooth(distance)) + rippleAmplitude * energy * Math.sin(Math.PI * distance) * ripple
       const dot = Math.min(dotStep * dotLimit, base * enlargement)
