@@ -136,3 +136,17 @@
 .v4-capability-trigger:focus-visible {
   outline-offset: -2px;
 }
+
+@media (width < 768px) {
+  .v4-home {
+    --v4-fold-space: calc(var(--spacing-element-y) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .v4-home #selected-work {
+    gap: var(--v4-fold-space);
+  }
+
+  .v4-home .v4-hero-canvas {
+    min-height: calc(100svh - var(--mobile-hero-offset, 100svh) - var(--v4-fold-space));
+  }
+}

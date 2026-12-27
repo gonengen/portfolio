@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import CapabilityIcon from '../components/CapabilityIcon'
 import '../components/DisciplineTile.css'
 import ProjectSection from '../components/ProjectSection'
@@ -143,9 +143,36 @@ function WhatIDo() {
 export default function Home() {
   const [workOpen, setWorkOpen] = useState(false)
   const previousColor = useRef(null)
+  const homeRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const home = homeRef.current
+    const mobile = matchMedia('(width < 768px)')
+    const header = home.querySelector('#site-nav')
+    const selectedWork = home.querySelector('#selected-work')
+    const heading = selectedWork.firstElementChild
+
+    function measure() {
+      if (!mobile.matches) return
+      const spacing = parseFloat(getComputedStyle(selectedWork).marginBlockStart)
+      const offset = header.getBoundingClientRect().height + spacing + heading.getBoundingClientRect().height
+      home.style.setProperty('--mobile-hero-offset', `${offset}px`)
+    }
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    observer.observe(heading)
+    mobile.addEventListener('change', measure)
+    measure()
+
+    return () => {
+      observer.disconnect()
+      mobile.removeEventListener('change', measure)
+    }
+  }, [])
 
   return (
-    <div className="v4-home" data-shared-editorial="">
+    <div className="v4-home" data-shared-editorial="" ref={homeRef}>
       <Navbar onWorkChange={setWorkOpen} />
       <div className="v4-wrap">
         <main>
