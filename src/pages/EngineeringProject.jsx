@@ -61,7 +61,7 @@ export default function EngineeringProject() {
           <div className="editorial-divider pt-[var(--spacing-element-y)]">
             {project.id === 'design-system' && (
               <img
-                className="block h-auto w-full rounded-xl"
+                className="block h-auto w-full rounded-media"
                 src={designSystemHero}
                 alt="g{one}n design system artwork"
                 width={3584}

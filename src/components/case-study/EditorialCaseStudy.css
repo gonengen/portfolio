@@ -44,7 +44,7 @@
 }
 
 [data-media-id] > :first-child {
-  border-radius: var(--radius-xl);
+  border-radius: var(--media-corner-radius);
   overflow: hidden;
 }
 

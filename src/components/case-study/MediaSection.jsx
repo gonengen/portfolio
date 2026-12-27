@@ -66,13 +66,13 @@ export default function MediaSection({
     const mockups = images.slice(0, 3)
 
     return (
-      <section className="rounded-xl bg-[#1a1c1e] p-12 max-md:p-6">
+      <section className="rounded-media bg-[#1a1c1e] p-12 max-md:p-6">
         {mockups.length > 0 && (
           <div className="flex flex-row flex-wrap items-end justify-center gap-12 max-lg:flex-col max-lg:items-center">
             {mockups.map((image) => (
               <div
                 key={image.src}
-                className="shrink-0 overflow-hidden rounded-xl shadow-[0_26px_27px_rgba(0,0,0,0.16)]"
+                className="shrink-0 overflow-hidden rounded-media shadow-[0_26px_27px_rgba(0,0,0,0.16)]"
               >
                 <img
                   src={image.src}
@@ -128,7 +128,7 @@ export default function MediaSection({
 
     const renderSquareUnit = (image, sectionCaption = null) => (
       <div key={image.src} className="flex w-full flex-col gap-[var(--spacing-element-x)]">
-        <div className="w-full overflow-hidden rounded-xl">
+        <div className="w-full overflow-hidden rounded-media">
           <img
             src={image.src}
             alt={image.alt}
@@ -172,7 +172,7 @@ export default function MediaSection({
         }
       >
         {images.map((image) => (
-          <div key={image.src} className="w-full overflow-hidden rounded-xl">
+          <div key={image.src} className="w-full overflow-hidden rounded-media">
             <img
               src={image.src}
               alt={image.alt}
