@@ -119,7 +119,7 @@
 }
 
 .v4-projects-compact .v4-project-row {
-  row-gap: var(--spacing-inner);
+  row-gap: var(--spacing-element-y);
 }
 
 .v4-projects-compact .v4-project-copy {
@@ -144,5 +144,11 @@
     border-top: 0;
     border-bottom-width: 1px;
     border-bottom-style: solid;
+  }
+}
+
+@media (width >= 1024px) {
+  .v4-projects-compact .v4-project-row {
+    row-gap: var(--spacing-element-x);
   }
 }
