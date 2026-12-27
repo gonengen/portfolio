@@ -7,7 +7,7 @@ import Icon from './Icon'
 import outwardArrow from '@assets/Icons/Property 1=call_made.svg'
 import './ProjectSection.css'
 
-function ProjectRow({ project, cta, nextColor, useHeadline, compact }) {
+function ProjectRow({ project, cta, nextColor, useHeadline }) {
   return (
     <li id={project.id} className="v4-project editorial-divider">
       <Link
@@ -27,8 +27,6 @@ function ProjectRow({ project, cta, nextColor, useHeadline, compact }) {
       >
         {useHeadline ? (
           <span className="editorial-project-name type-h1 text-primary">{project.name}</span>
-        ) : compact ? (
-          <span className="editorial-project-name type-display-small text-primary">{project.name}</span>
         ) : (
           <EditorialProjectName as="span">{project.name}</EditorialProjectName>
         )}
@@ -56,7 +54,7 @@ export default function ProjectSection({ id, title, caption, items, cta, classNa
     <section id={id} className={`editorial-section flex flex-col ${className}`.trim()} aria-labelledby={`${id}-title`}>
       <EditorialSectionHeading id={`${id}-title`} title={title} caption={caption} />
       <ul className={compact ? 'v4-projects v4-projects-compact' : 'v4-projects'} role="list">
-        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} useHeadline={useHeadline} compact={compact} />)}
+        {items.map((project) => <ProjectRow key={project.id} project={project} cta={cta} nextColor={nextColor} useHeadline={useHeadline} />)}
       </ul>
     </section>
   )
