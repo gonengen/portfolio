@@ -80,7 +80,7 @@ export const easyData = {
       ] },
     ]),
     chapter("confidence", "Confidence", "Chapter 03", [
-      editorialHeadline("Customers needed to know exactly what they were buying."),
+      editorialHeadline("Offer details became part of the purchase decision."),
       prose(["I introduced a dedicated offer details step with pricing, availability, terms, and frequently asked questions. Popularity and remaining availability provided additional context for the purchase decision."]),
       { type: 'gallery', caption: "Offer details through payment and purchase confirmation.", mode: 'carousel',
         assets: [

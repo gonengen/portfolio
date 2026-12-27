@@ -46,7 +46,7 @@ export const robonoteData = {
   scrollTriggeredContents: true,
   sections: [
     chapter("prologue", "Overview", "Prologue", [
-      editorialHeadline("Robonote helped managers investigate customer conversations. The challenge was giving them a reason to open it in the first place."),
+      editorialHeadline("Robonote could investigate customer problems. It struggled to help users discover them."),
       prose(["Robonote was a powerful analytics product, yet customer engagement was declining. Management assumed customers had purchased the product and left it unused. I suspected they had tried it and struggled to find value. Understanding why became the starting point for the redesign."]),
       { type: 'gallery', mode: 'wide', caption: "Original reports, filters, and conversation detail.", assets: [
           image("robonote-legacy-dashboard-wide", "Original dashboard"),
@@ -73,7 +73,7 @@ export const robonoteData = {
         ] },
     ]),
     chapter("the-turning-point", "Turning Point", "Chapter 03", [
-      editorialHeadline("A new entry point could make Robonote useful every day."),
+      editorialHeadline("The dashboard could give users a reason to open Robonote."),
       prose(["Improving the existing investigation tools would make known problems easier to explore. I chose to introduce dashboards that used existing capabilities to surface business signals and gave managers a reason to initiate an investigation themselves."]),
       { type: 'comparison', caption: "Before vs. After. Search-led reports and a discovery dashboard.", assets: [
           image("robonote-comparison-slider-before-wide", "Original search-driven reports experience"),
@@ -90,7 +90,7 @@ export const robonoteData = {
         ] },
     ]),
     chapter("the-anatomy", "Anatomy", "Chapter 05", [
-      editorialHeadline("The dashboard follows the way managers make decisions."),
+      editorialHeadline("One dashboard structure. Three different management perspectives."),
       { type: 'gallery', mode: "wide", caption: "Shared dashboard structure across three roles.", assets: [
           video("robonote-ceo-dashboard-wide", "CEO dashboard"),
           video("robonote-vp-dashboard-wide", "VP dashboard"),
@@ -122,8 +122,8 @@ export const robonoteData = {
         ] },
     ]),
     chapter("epilogue", "A new reason to return", "Epilogue", [
-      highlight("Changing the entry point gave users a new reason to return."),
-      prose(["After launch, dashboard-first entry rose 22%. Over two quarters, churn fell 8% and post-demo drop-off fell 6%."]),
+      highlight("Dashboard-first entry rose 22%. Churn fell 8%."),
+      prose(["The rise in dashboard-first entry followed launch. Over two quarters, post-demo drop-off fell 6% alongside the decline in churn."]),
     ]),
   ],
   metadata: [
