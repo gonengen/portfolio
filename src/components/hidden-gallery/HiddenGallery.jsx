@@ -3,7 +3,7 @@ import { createField, drawReveal } from './hiddenGalleryField'
 
 const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
 const desktopReveal = {
-  radius: 120,
+  radius: 240,
   magnification: .60,
   ripple: .22,
   dotLimit: .82,
@@ -18,6 +18,8 @@ const mobileReveal = {
   energyGain: 1.8,
   energyRise: 45,
 }
+const idleReveal = { ...mobileReveal, magnification: .12, ripple: 0 }
+const idleDelay = 2000
 let artworkRequest
 
 function getArtworkMaps() {
@@ -41,6 +43,7 @@ export default function HiddenGallery({ paused }) {
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
     const compact = matchMedia('(width < 768px)')
+    const coarse = matchMedia('(pointer: coarse)')
     const root = document.documentElement
     const events = new AbortController()
     const options = { passive: true, signal: events.signal }
@@ -63,9 +66,50 @@ export default function HiddenGallery({ paused }) {
     let targetX = 0
     let targetY = 0
     let touch = null
+    let inView = false
+    let hasPosition = false
+    let idleSegment
+    let resumeAt = 0
+    let resumeTimer = 0
+
+    function canIdle() {
+      return inView && !document.hidden && (compact.matches || coarse.matches) &&
+        !reducedMotion.matches && !active && !touch && performance.now() >= resumeAt
+    }
+
+    function wander(dt) {
+      if (!hasPosition) {
+        x = targetX = width * .25
+        y = targetY = height * .32
+        hasPosition = true
+      }
+      if (!idleSegment) {
+        const inset = mobileReveal.radius
+        const angle = Math.random() * Math.PI * 2
+        const distance = 55 + Math.random() * 65
+        const nextX = Math.max(inset, Math.min(width - inset, x + Math.cos(angle) * distance))
+        const nextY = Math.max(inset, Math.min(height - inset, y + Math.sin(angle) * distance))
+        idleSegment = {
+          x, y, nextX, nextY, elapsed: 0,
+          duration: 2800 + Math.hypot(nextX - x, nextY - y) * 45,
+        }
+      }
+      idleSegment.elapsed = Math.min(idleSegment.elapsed + dt, idleSegment.duration)
+      const progress = idleSegment.elapsed / idleSegment.duration
+      const eased = progress * progress * (3 - 2 * progress)
+      targetX = idleSegment.x + (idleSegment.nextX - idleSegment.x) * eased
+      targetY = idleSegment.y + (idleSegment.nextY - idleSegment.y) * eased
+      if (progress === 1) idleSegment = undefined
+    }
+
+    function resumeIdleAfterTouch() {
+      resumeAt = performance.now() + idleDelay
+      clearTimeout(resumeTimer)
+      resumeTimer = window.setTimeout(schedule, idleDelay)
+    }
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(render)
+      if (inView && !document.hidden && !frame) frame = requestAnimationFrame(render)
     }
 
     function clear() {
@@ -78,7 +122,7 @@ export default function HiddenGallery({ paused }) {
       ink = token
         ? getComputedStyle(hero).getPropertyValue(token).trim()
         : root.dataset.theme === 'dark' ? '#FFFFFF' : '#000000'
-      if (active || opacity > 0) schedule()
+      if (active || opacity > 0 || canIdle()) schedule()
     }
 
     function measure() {
@@ -87,13 +131,14 @@ export default function HiddenGallery({ paused }) {
         width = bounds.width
         height = bounds.height
         field = undefined
+        idleSegment = undefined
       }
       dpr = Math.min(2, window.devicePixelRatio || 1)
       const pixelWidth = Math.round(width * dpr)
       const pixelHeight = Math.round(height * dpr)
       if (canvas.width !== pixelWidth) canvas.width = pixelWidth
       if (canvas.height !== pixelHeight) canvas.height = pixelHeight
-      if (active || opacity > 0) schedule()
+      if (active || opacity > 0 || canIdle()) schedule()
     }
 
     function render(now) {
@@ -101,13 +146,18 @@ export default function HiddenGallery({ paused }) {
       const dt = lastFrame ? Math.min(48, now - lastFrame) : 16
       lastFrame = now
       const reduced = reducedMotion.matches
+      const idle = Boolean(maps && width && height && canIdle())
+      if (idle) {
+        if (lastColor.current < 0) selectGallery()
+        wander(dt)
+      }
       const follow = reduced ? 1 : 1 - Math.exp(-dt / 38)
       const fade = reduced ? 1 : 1 - Math.exp(-dt / (active ? 80 : 125))
       const dx = (targetX - x) * follow
       const dy = (targetY - y) * follow
       x += dx
       y += dy
-      const targetOpacity = Number(active)
+      const targetOpacity = active ? 1 : idle ? .48 : 0
       opacity += (targetOpacity - opacity) * fade
       const targetEnergy = active && !reduced ? Math.min(1, Math.hypot(dx, dy) / Math.max(dt, 1) * reveal.energyGain) : 0
       energy += (targetEnergy - energy) * (1 - Math.exp(-dt / (targetEnergy > energy ? reveal.energyRise : 230)))
@@ -117,9 +167,9 @@ export default function HiddenGallery({ paused }) {
         field ??= createField(width, height, order.length)
         context.setTransform(dpr, 0, 0, dpr, 0, 0)
         context.fillStyle = ink
-        drawReveal(context, field, maps, order, x, y, reveal, phase, energy, opacity, reduced)
+        drawReveal(context, field, maps, order, x, y, idle ? idleReveal : reveal, phase, energy, opacity, reduced)
       }
-      if (Math.abs(x - targetX) + Math.abs(y - targetY) > .12 ||
+      if (idle || Math.abs(x - targetX) + Math.abs(y - targetY) > .12 ||
         Math.abs(opacity - targetOpacity) > .003 || (!reduced && active && energy > .015)) {
         schedule()
       } else {
@@ -144,18 +194,27 @@ export default function HiddenGallery({ paused }) {
       }
     }
 
-    function begin(point, isTouch) {
-      reveal = isTouch || compact.matches ? mobileReveal : desktopReveal
+    function selectGallery() {
       if (order) shuffle()
       const colorCount = accentTokens.length + 1
       lastColor.current = lastColor.current < 0
         ? Math.floor(Math.random() * colorCount)
         : (lastColor.current + 1 + Math.floor(Math.random() * (colorCount - 1))) % colorCount
+      readInk()
+    }
+
+    function begin(point, isTouch) {
+      reveal = isTouch || compact.matches ? mobileReveal : desktopReveal
+      clearTimeout(resumeTimer)
+      resumeAt = 0
+      idleSegment = undefined
+      selectGallery()
       active = true
       readInk()
       move(point)
       x = targetX
       y = targetY
+      hasPosition = true
       energy = reducedMotion.matches ? 0 : 1
       phase = 0
     }
@@ -187,6 +246,7 @@ export default function HiddenGallery({ paused }) {
     hero.addEventListener('touchstart', (event) => {
       if (event.touches.length !== 1) {
         touch = null
+        resumeIdleAfterTouch()
         stop()
         return
       }
@@ -204,6 +264,7 @@ export default function HiddenGallery({ paused }) {
     function finishTouch(event) {
       if (!touch || !Array.from(event.changedTouches).some(({ identifier }) => identifier === touch.identifier)) return
       touch = null
+      resumeIdleAfterTouch()
       stop()
     }
     hero.addEventListener('touchend', finishTouch, options)
@@ -211,20 +272,38 @@ export default function HiddenGallery({ paused }) {
     window.addEventListener('scroll', () => { if (touch) moveTouch(touch) }, options)
     window.addEventListener('resize', measure, options)
     window.addEventListener('blur', () => { touch = null; stop() }, options)
+    function updateVisibility() {
+      if (inView && !document.hidden) {
+        schedule()
+      } else {
+        cancelAnimationFrame(frame)
+        frame = 0
+        lastFrame = 0
+        opacity = 0
+        clear()
+      }
+    }
+    const viewportObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      updateVisibility()
+    })
+    viewportObserver.observe(hero)
+    document.addEventListener('visibilitychange', updateVisibility, options)
     reducedMotion.addEventListener('change', schedule, options)
+    compact.addEventListener('change', schedule, options)
+    coarse.addEventListener('change', schedule, options)
     const observer = new ResizeObserver(measure)
     observer.observe(hero)
     const themeObserver = new MutationObserver(readInk)
     themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
     measure()
+    readInk()
     getArtworkMaps().then((loaded) => {
       if (events.signal.aborted) return
       maps = loaded
       order = orderRef.current ??= Array.from({ length: maps.length }, (_, index) => index)
-      if (active) {
-        shuffle()
-        schedule()
-      }
+      if (active) shuffle()
+      schedule()
     }).catch((error) => {
       if (!events.signal.aborted) console.error('Unable to load the hidden gallery.', error)
     })
@@ -232,6 +311,8 @@ export default function HiddenGallery({ paused }) {
     return () => {
       events.abort()
       observer.disconnect()
+      viewportObserver.disconnect()
+      clearTimeout(resumeTimer)
       themeObserver.disconnect()
       cancelAnimationFrame(frame)
       clear()
