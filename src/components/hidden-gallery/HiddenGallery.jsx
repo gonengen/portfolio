@@ -4,7 +4,7 @@ import { getGalleryArtwork } from './galleryArtwork'
 
 const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
 const desktopReveal = {
-  radius: 240,
+  radius: 360,
   magnification: .60,
   ripple: .22,
   dotLimit: .82,
@@ -12,13 +12,18 @@ const desktopReveal = {
   energyRise: 30,
 }
 const mobileReveal = {
-  radius: 32,
+  radius: 64,
   magnification: .30,
   ripple: .11,
   dotLimit: .55,
   energyGain: 1.8,
   energyRise: 45,
 }
+const tabletRadius = 212
+const tabletReveal = { ...desktopReveal, radius: tabletRadius }
+const tabletTouchReveal = { ...mobileReveal, radius: tabletRadius }
+const tabletIdleReveal = { ...mobileReveal, radius: 80, magnification: .12, ripple: 0 }
+const tablet = '(768px <= width < 1024px)'
 const idleReveal = { ...mobileReveal, magnification: .12, ripple: 0 }
 const idleDelay = 2000
 export default function HiddenGallery({ paused }) {
@@ -35,6 +40,7 @@ export default function HiddenGallery({ paused }) {
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
     const compact = matchMedia('(width < 768px)')
+    const tabletWidth = matchMedia(tablet)
     const coarse = matchMedia('(pointer: coarse)')
     const root = document.documentElement
     const events = new AbortController()
@@ -45,7 +51,7 @@ export default function HiddenGallery({ paused }) {
     let width = 0
     let height = 0
     let dpr = 1
-    let reveal = desktopReveal
+    let touchReveal = false
     let ink = ''
     let frame = 0
     let lastFrame = 0
@@ -76,7 +82,7 @@ export default function HiddenGallery({ paused }) {
         hasPosition = true
       }
       if (!idleSegment) {
-        const inset = mobileReveal.radius
+        const inset = tabletWidth.matches ? tabletIdleReveal.radius : mobileReveal.radius
         const angle = Math.random() * Math.PI * 2
         const distance = 55 + Math.random() * 65
         const nextX = Math.max(inset, Math.min(width - inset, x + Math.cos(angle) * distance))
@@ -136,6 +142,10 @@ export default function HiddenGallery({ paused }) {
       const dt = lastFrame ? Math.min(48, now - lastFrame) : 16
       lastFrame = now
       const reduced = reducedMotion.matches
+      const useTouchSize = touchReveal || compact.matches
+      const reveal = tabletWidth.matches
+        ? (useTouchSize ? tabletTouchReveal : tabletReveal)
+        : (useTouchSize ? mobileReveal : desktopReveal)
       const idle = Boolean(artwork && width && height && canIdle())
       if (idle) {
         if (lastColor.current < 0) selectGallery()
@@ -157,7 +167,7 @@ export default function HiddenGallery({ paused }) {
         field ??= createField(width, height, artwork, compact.matches ? artwork.mobileFocus : .5)
         context.setTransform(dpr, 0, 0, dpr, 0, 0)
         context.fillStyle = ink
-        drawReveal(context, field, x, y, idle ? idleReveal : reveal, phase, energy, opacity, reduced)
+        drawReveal(context, field, x, y, idle ? (tabletWidth.matches ? tabletIdleReveal : idleReveal) : reveal, phase, energy, opacity, reduced)
       }
       if (idle || Math.abs(x - targetX) + Math.abs(y - targetY) > .12 ||
         Math.abs(opacity - targetOpacity) > .003 || (!reduced && active && energy > .015)) {
@@ -191,7 +201,7 @@ export default function HiddenGallery({ paused }) {
     }
 
     function begin(point, isTouch) {
-      reveal = isTouch || compact.matches ? mobileReveal : desktopReveal
+      touchReveal = isTouch
       clearTimeout(resumeTimer)
       resumeAt = 0
       idleSegment = undefined

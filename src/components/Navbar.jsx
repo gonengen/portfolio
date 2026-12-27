@@ -155,7 +155,8 @@ export default function Navbar({ onWorkChange }) {
                   if (event.currentTarget.matches(':focus-visible')) colorProject(event)
                 }}
               >
-                {project.name}
+                <span>{project.name}</span>
+                <span className="site-work-description v4-project-description type-caption">{project.description}</span>
               </Link>
             </li>
           ))}

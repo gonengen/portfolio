@@ -47,15 +47,24 @@ function HomeProcess() {
 
   useEffect(() => {
     const text = textRef.current
+    const track = text.parentElement
+    const browserViewport = window.visualViewport
     const motion = matchMedia('(prefers-reduced-motion: no-preference)')
     let frame = 0
 
     function paint() {
       frame = 0
-      const { top, height } = text.getBoundingClientRect()
-      const viewport = window.innerHeight
-      const progress = Math.min(1, Math.max(0, (viewport * .94 - top) / (height + viewport * .19)))
-      text.style.setProperty('--process-progress', progress)
+      const height = text.offsetHeight
+      const viewport = browserViewport?.height ?? window.innerHeight
+      const inset = (document.getElementById('site-nav')?.offsetHeight ?? 0) + 24
+      const fits = height + inset + 24 <= viewport
+      const distance = Math.round(Math.max(240, Math.min(520, viewport * .55)))
+      track.toggleAttribute('data-process-sticky', fits)
+      track.style.setProperty('--process-inset', `${inset}px`)
+      track.style.setProperty('--process-distance', `${distance}px`)
+      const top = track.getBoundingClientRect().top
+      const amount = fits ? (inset - top) / distance : (viewport * .94 - top) / (height + viewport * .19)
+      text.style.setProperty('--process-progress', Math.min(1, Math.max(0, amount)))
     }
 
     function schedule() {
@@ -67,6 +76,7 @@ function HomeProcess() {
     function syncMotion() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      browserViewport?.removeEventListener('resize', schedule)
       resize.disconnect()
       cancelAnimationFrame(frame)
       frame = 0
@@ -75,6 +85,7 @@ function HomeProcess() {
         resize.observe(text)
         window.addEventListener('scroll', schedule, { passive: true })
         window.addEventListener('resize', schedule)
+        browserViewport?.addEventListener('resize', schedule)
       }
     }
 
@@ -84,6 +95,7 @@ function HomeProcess() {
       motion.removeEventListener('change', syncMotion)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      browserViewport?.removeEventListener('resize', schedule)
       resize.disconnect()
       cancelAnimationFrame(frame)
     }
@@ -92,21 +104,23 @@ function HomeProcess() {
   return (
     <section className="v4-section editorial-section v4-process" aria-labelledby="home-process-title">
       <EditorialSectionHeading id="home-process-title" title="My Process" caption="Methodology" />
-      <p className="v4-process-text type-h1 w-full text-left" ref={textRef}>
-        {processVersions.map(({ screen, words, count }) => (
-          <span key={screen} className={screen === 'mobile' ? 'md:hidden' : 'max-md:hidden'} style={{ '--process-words': count }}>
-            {words.map((sentence) => (
-              <span key={sentence[0].index} data-process-sentence>
-                {sentence.map(({ word, index }) => (
-                  <span key={index} className="v4-process-word" style={{ '--process-word-index': index }}>
-                    {index > 0 && ' '}{word}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </span>
-        ))}
-      </p>
+      <div className="v4-process-track">
+        <p className="v4-process-text type-h1 w-full text-left" ref={textRef}>
+          {processVersions.map(({ screen, words, count }) => (
+            <span key={screen} className={screen === 'mobile' ? 'md:hidden' : 'max-md:hidden'} style={{ '--process-words': count }}>
+              {words.map((sentence) => (
+                <span key={sentence[0].index} data-process-sentence>
+                  {sentence.map(({ word, index }) => (
+                    <span key={index} className="v4-process-word" style={{ '--process-word-index': index }}>
+                      {index > 0 && ' '}{word}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          ))}
+        </p>
+      </div>
     </section>
   )
 }

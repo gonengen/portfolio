@@ -18,6 +18,14 @@
   font-size: min(var(--type-display-size), 7cqi);
 }
 
+@media (width < 768px) {
+  .case-study-headline,
+  .case-study-headline--legacy {
+    font-size: var(--type-h1-size);
+    overflow-wrap: anywhere;
+  }
+}
+
 .page-transition:has(.case-study-editorial) {
   animation: none;
 }
