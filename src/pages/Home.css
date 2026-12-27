@@ -64,7 +64,7 @@
   }
 
   .v4-process-word {
-    opacity: clamp(.15, calc(.15 + .85 * (var(--process-progress, 1) * (var(--process-words) + 3) - var(--process-word-index)) / 4), 1);
+    opacity: clamp(.15, calc(.15 + .85 * (var(--process-progress, 1) * (var(--process-words) + 1) - var(--process-word-index)) / 2), 1);
   }
 }
 

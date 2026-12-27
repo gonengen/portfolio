@@ -27,9 +27,9 @@ const processCopy = {
   ],
   mobile: [
     'Everything starts with the right question.',
-    'I research needs, goals, and opportunities.',
-    'I prototype, test, and build with Claude Code.',
-    'I own discovery to delivery, down to the tiny details.',
+    'Research, prototyping, building with Claude Code.',
+    'Full ownership from discovery to delivery.',
+    'Slightly obsessed with details.',
   ],
 }
 
@@ -50,6 +50,7 @@ function HomeProcess() {
     const track = text.parentElement
     const browserViewport = window.visualViewport
     const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+    const mobile = matchMedia('(width < 768px)')
     let frame = 0
 
     function paint() {
@@ -58,7 +59,8 @@ function HomeProcess() {
       const viewport = browserViewport?.height ?? window.innerHeight
       const inset = (document.getElementById('site-nav')?.offsetHeight ?? 0) + 24
       const fits = height + inset + 24 <= viewport
-      const distance = Math.round(Math.max(240, Math.min(520, viewport * .55)))
+      const baseDistance = Math.round(Math.max(240, Math.min(520, viewport * .55)))
+      const distance = Math.round(baseDistance * (mobile.matches ? 3 : 2.5))
       track.toggleAttribute('data-process-sticky', fits)
       track.style.setProperty('--process-inset', `${inset}px`)
       track.style.setProperty('--process-distance', `${distance}px`)
