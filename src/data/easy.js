@@ -39,18 +39,8 @@ export const easyData = {
   ],
   hero: video("easy-hero-desktop-motion", "Easy Coupons desktop hero animation", "8 / 5"),
   mobileHero: video("easy-hero-mobile-motion", "Easy Coupons mobile hero animation", "1 / 1"),
-  synopsis: {
-    anchor: 'synopsis',
-    heading: 'Synopsis',
-    caption: 'Overview',
-    blocks: [
-      editorialHeadline("I turned unreliable discounts into measurable commerce."),
-      prose(["I led the design of Easy's first in-app coupon purchase experience, from payment and verification through redemption and support. Testing fast checkout showed how much customers needed to know before paying."]),
-    ],
-  },
   contents: [
-    ['Overview', 'synopsis'],
-    ['Challenge', 'prologue'],
+    ['Overview', 'prologue'],
     ['Commerce', 'premise'],
     ['Confidence', 'turning-point', 'confidence'],
     ['Tradeoff', 'dilemma', 'resolution'],
@@ -60,10 +50,10 @@ export const easyData = {
   scrollTriggeredContents: true,
   smoothContents: true,
   sections: [
-    chapter("prologue", "A matter of trust", "Prologue", [
-      editorialHeadline("Easy's coupon feature had a trust problem."),
-      prose(["Businesses could leave discounts up indefinitely, so customers couldn't tell if an offer would be honored. Owners reported low usage to Customer Success, but offline redemption made it impossible to verify."]),
-      { type: 'gallery', caption: "Before vs. After. Offline discounts and in-app purchases.", mode: 'carousel', assets: [
+    chapter("prologue", "Overview", "Prologue", [
+      editorialHeadline("Easy's discounts came with a problem: customers couldn't be sure businesses would honor them."),
+      prose(["Businesses could publish discounts indefinitely, leaving customers unsure whether offers were still valid. Business owners reported low coupon usage to Customer Success, but offline redemption made those reports difficult to verify. I led the design of Easy's first in-app coupon purchase experience to create a stronger commitment between customers and businesses."]),
+      { type: 'gallery', caption: "Before vs. After. From informal discounts to in-app purchases.", mode: 'carousel', assets: [
         video("easy-discovery-gallery-01-coupon-card-before-after-motion", "The coupon card before and after adding in-app purchases", "1 / 1"),
         image("easy-discovery-gallery-02-business-profile-before-png", "Business profile with the original offline discount", "1 / 1"),
         image("easy-discovery-gallery-03-business-profile-after-png", "Redesigned business profile with purchasable coupons", "1 / 1"),
@@ -72,8 +62,8 @@ export const easyData = {
       ] },
     ]),
     chapter("premise", "Premise", "Chapter 01", [
-      editorialHeadline("I brought coupon purchases into the app."),
-      prose(["I worked with Product, Customer Success, and Engineering to make offers more reliable for both sides and measure the digital purchase journey for the first time."]),
+      editorialHeadline("In-app purchases created a commitment on both sides."),
+      prose(["Together with Product, Customer Success, and Engineering, I designed the journey from offer discovery to payment, verification, coupon delivery, redemption, and support. It also made the digital purchase journey measurable for the first time."]),
       { type: 'gallery', caption: "Coupon selection, offer details, and purchase confirmation.", mode: 'grid', assets: [
         productGridVideo("easy-product-grid-01-coupon-selection-png", "Coupon selection"),
         productGridVideo("easy-product-grid-02-offer-details-png", "Offer details and purchase terms"),
@@ -82,16 +72,16 @@ export const easyData = {
       ] },
     ]),
     chapter("turning-point", "Turning Point", "Chapter 02", [
-      editorialHeadline("Usability testing changed my approach to checkout."),
-      prose(["My first flow went straight to checkout. In sessions with 15 users, customers asked what was included, when the offer expired, and what happened after payment."]),
+      editorialHeadline("Usability testing revealed what customers needed before paying."),
+      prose(["My initial proposal focused on a shorter checkout journey. During usability sessions with 15 users, customers wanted to understand what was included, how long the offer was valid, and what would happen after payment."]),
       { type: 'gallery', caption: "Before vs. After. Adding offer details before checkout.", mode: 'grid', assets: [
         image("easy-confidence-grid-01-direct-checkout-flow-png", "Direct-to-checkout flow", "9 / 11"),
         image("easy-confidence-grid-02-offer-details-flow-png", "Purchase flow with an offer details step", "9 / 11"),
       ] },
     ]),
     chapter("confidence", "Confidence", "Chapter 03", [
-      editorialHeadline("I made offer details part of the purchase journey."),
-      prose(["The new step surfaced price, inclusions, terms, and FAQs. Popularity and remaining availability helped customers decide."]),
+      editorialHeadline("Customers needed to know exactly what they were buying."),
+      prose(["I introduced a dedicated offer details step with pricing, availability, terms, and frequently asked questions. Popularity and remaining availability provided additional context for the purchase decision."]),
       { type: 'gallery', caption: "Offer details through payment and purchase confirmation.", mode: 'carousel',
         assets: [
           image("easy-confidence-scroll-01-coupon-selection-png", "Coupon selection", "9 / 13"),
@@ -102,17 +92,17 @@ export const easyData = {
       },
     ]),
     chapter("dilemma", "Dilemma", "Chapter 04", [
-      editorialHeadline("I prioritized reliable delivery over conversion."),
-      prose(["Easy had phone numbers and emails on file, but they were unverified. Adoption was 8% with verification after payment and 6% before. I chose earlier verification to reduce missed deliveries."]),
-      { type: 'gallery', caption: "Before vs. After. Adoption was 8% after payment, 6% before.", mode: 'grid', assets: [
+      editorialHeadline("I chose 6% adoption over 8% to prioritize reliable delivery."),
+      prose(["Customers' existing contact details had not been verified. Verification after payment achieved 8% adoption, compared with 6% before payment. I chose earlier verification to reduce the risk of customers paying for coupons they might not receive."]),
+      { type: 'gallery', caption: "8% vs. 6%. Earlier verification prioritized reliable coupon delivery.", mode: 'grid', assets: [
         image("easy-verification-grid-01-after-checkout-8-percent-png", "Verification after checkout, 8% adoption, not selected", "9 / 11"),
         image("easy-verification-grid-02-before-checkout-6-percent-png", "Verification before checkout, 6% adoption, selected", "9 / 11"),
       ] },
     ]),
     chapter("resolution", "Resolution", "Chapter 05", [
-      editorialHeadline("I kept verification connected to the purchase."),
-      prose(["I kept the business name and coupon preview visible while customers confirmed their phone number or email."]),
-      { type: 'gallery', caption: "Verification within the context of the purchase.", mode: 'carousel',
+      editorialHeadline("Contact verification stayed connected to the purchase."),
+      prose(["The selected business and coupon remained visible throughout phone or email verification, preserving the context of the purchase."]),
+      { type: 'gallery', caption: "Contact verification within the purchase context.", mode: 'carousel',
         assets: [
           image("easy-verification-scroll-01-coupon-selection-png", "Coupon selection before verification", "9 / 13"),
           image("easy-verification-scroll-02-offer-details-png", "Offer details before verification", "9 / 13"),
@@ -122,15 +112,15 @@ export const easyData = {
       },
     ]),
     chapter("responsibility", "Responsibility", "Chapter 06", [
-      editorialHeadline("I designed redemption and support beyond checkout."),
-      prose(["At the business, customers could redeem with a QR code or a manual code. We also gave them a clear way to get help."]),
+      editorialHeadline("The purchase experience continued beyond checkout."),
+      prose(["Customers needed to redeem their coupons at physical businesses. I designed QR and manual redemption options, with customer support accessible when something went wrong."]),
       { type: 'gallery', caption: "Coupon redemption and post-purchase support.", mode: 'grid', assets: [
         image("easy-responsibility-grid-01-coupon-redemption", "Coupon redemption screen with redemption code", "1 / 1"),
         image("easy-responsibility-grid-02-customer-support", "Customer support options for a purchased coupon", "1 / 1"),
       ] },
     ]),
     chapter("epilogue", "Beyond the transaction", "Epilogue", [
-      highlight("Commerce became something we could measure and improve."),
+      highlight("An overlooked discount feature became a measurable commerce experience."),
       prose(["In month one, 6% of active users bought a coupon and about 75% of purchased coupons were redeemed. We recorded 5,400 claims in a quarter and onboarded 850 businesses.", "I left before we could assess long-term redemption or how earlier verification affected retention."]),
     ]),
   ],
