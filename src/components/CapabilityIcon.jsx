@@ -42,6 +42,7 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
     return { path, particles, startAdjustment, endAdjustment }
   })
 
+  const overlapDistance = radius * (adaptiveSpacing ? 2.5 : 2.1)
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   let value = 0
   let target = 0
@@ -72,8 +73,8 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
           let overlap = 0
           for (const previous of visible) {
             const distance = Math.hypot(x - previous.x, y - previous.y)
-            if (distance < radius * 2.1) {
-              overlap = Math.max(overlap, previous.alpha * (1 - stage(distance, radius * .55, radius * 2.1)))
+            if (distance < overlapDistance) {
+              overlap = Math.max(overlap, previous.alpha * (1 - stage(distance, radius * .55, overlapDistance)))
             }
           }
           opacity *= 1 - overlap
