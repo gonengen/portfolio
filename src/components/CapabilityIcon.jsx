@@ -1,12 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { clamp, ease, mix, stage } from '../data/capabilityGlyphs'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { capabilityTiming, clamp, ease, mix, stage } from '../data/capabilityGlyphs'
 
 const svgNamespace = 'http://www.w3.org/2000/svg'
 const palette = ['blue', 'lilac', 'red', 'green']
 const radius = 1.1
 const dotSpacing = 3.7
-const enterDuration = 650
-const exitDuration = 520
 
 function appendSvg(parent, tag, attributes) {
   const element = document.createElementNS(svgNamespace, tag)
@@ -111,7 +109,7 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
         settle()
         return
       }
-      const duration = (next ? enterDuration : exitDuration) * Math.max(.32, Math.abs(next - from))
+      const duration = (next ? capabilityTiming.enter : capabilityTiming.exit) * Math.max(.32, Math.abs(next - from))
       const started = performance.now()
       function tick(now) {
         const progress = clamp((now - started) / duration)
@@ -130,11 +128,12 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
   }
 }
 
-export default function CapabilityIcon({ definition, index }) {
+export default function CapabilityIcon({ definition, index, automatic = false }) {
   const svg = useRef(null)
   const glyph = useRef(null)
   const hovered = useRef(false)
   const focused = useRef(false)
+  const replayTimer = useRef(0)
   const [pressed, setPressed] = useState(false)
 
   useLayoutEffect(() => {
@@ -146,10 +145,16 @@ export default function CapabilityIcon({ definition, index }) {
     }
   }, [definition, index])
 
+  useLayoutEffect(() => {
+    glyph.current?.set(hovered.current || focused.current || pressed || automatic)
+  }, [automatic, pressed])
+
+  useEffect(() => () => clearTimeout(replayTimer.current), [])
+
   function update({ hover = hovered.current, focus = focused.current, touch = pressed } = {}) {
     hovered.current = hover
     focused.current = focus
-    glyph.current?.set(hover || focus || touch)
+    glyph.current?.set(hover || focus || touch || automatic)
   }
 
   return (
@@ -160,9 +165,20 @@ export default function CapabilityIcon({ definition, index }) {
       onPointerEnter={(event) => { if (event.pointerType !== 'touch') update({ hover: true }) }}
       onPointerLeave={(event) => { if (event.pointerType !== 'touch') update({ hover: false }) }}
       onFocus={(event) => update({ focus: event.currentTarget.matches(':focus-visible') })}
-      onBlur={() => { setPressed(false); update({ focus: false, touch: false }) }}
+      onBlur={() => {
+        clearTimeout(replayTimer.current)
+        setPressed(false)
+        update({ focus: false, touch: false })
+      }}
       onClick={(event) => {
-        if (event.nativeEvent.pointerType === 'touch' || event.detail === 0 || matchMedia('(hover: none)').matches) {
+        const touch = event.nativeEvent.pointerType === 'touch' ||
+          (event.detail !== 0 && matchMedia('(hover: none)').matches)
+        if (touch && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          clearTimeout(replayTimer.current)
+          setPressed(true)
+          update({ touch: true, focus: false })
+          replayTimer.current = setTimeout(() => setPressed(false), capabilityTiming.showcase)
+        } else if (touch || event.detail === 0) {
           setPressed(!pressed)
           update({ touch: !pressed, focus: false })
         }

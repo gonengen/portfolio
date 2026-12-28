@@ -6,7 +6,7 @@ import Navbar from '../components/Navbar'
 import HomeHero from '../components/HomeHero'
 import EditorialSectionHeading from '../components/EditorialSectionHeading'
 import Footer from '../components/Footer'
-import { capabilityGlyphs } from '../data/capabilityGlyphs'
+import { capabilityGlyphs, capabilityTiming } from '../data/capabilityGlyphs'
 import { projects } from '../data/home'
 import { engineeringProjects } from '../data/engineeringProjects'
 import '../components/case-study/EditorialCaseStudy.css'
@@ -127,14 +127,56 @@ function HomeProcess() {
   )
 }
 
+let capabilitySequencePlayed = false
+
 function WhatIDo() {
+  const sectionRef = useRef(null)
+  const [activeIcon, setActiveIcon] = useState(-1)
+
+  useEffect(() => {
+    if (capabilitySequencePlayed) return
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let timer
+
+    function show(index) {
+      if (index === capabilityGlyphs.length) return
+      setActiveIcon(index)
+      timer = setTimeout(() => {
+        setActiveIcon(-1)
+        timer = setTimeout(() => show(index + 1), capabilityTiming.exit + capabilityTiming.rest)
+      }, capabilityTiming.showcase)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .1 || motion.matches) return
+      capabilitySequencePlayed = true
+      observer.disconnect()
+      show(0)
+    }, { threshold: .1 })
+
+    function handleMotionChange() {
+      if (motion.matches) {
+        clearTimeout(timer)
+        setActiveIcon(-1)
+      }
+    }
+
+    observer.observe(sectionRef.current)
+    motion.addEventListener('change', handleMotionChange)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', handleMotionChange)
+      clearTimeout(timer)
+    }
+  }, [])
+
   return (
-    <section className="v4-section editorial-section" aria-labelledby="what-i-do-title">
+    <section className="v4-section editorial-section" aria-labelledby="what-i-do-title" ref={sectionRef}>
       <EditorialSectionHeading id="what-i-do-title" title="What I Do" caption="The Craft" />
       <ul className="v4-capability-list type-caption" role="list">
         {capabilityGlyphs.map((definition, index) => (
           <li className="discipline-tile" key={definition.id}>
-            <CapabilityIcon definition={definition} index={index} />
+            <CapabilityIcon definition={definition} index={index} automatic={index === activeIcon} />
           </li>
         ))}
       </ul>
