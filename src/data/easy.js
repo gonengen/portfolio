@@ -62,7 +62,7 @@ export const easyData = {
       ] },
     ]),
     chapter("premise", "Premise", "Chapter 01", [
-      editorialHeadline("In-app purchases created a commitment on both sides."),
+      editorialHeadline("I introduced in-app purchases to create mutual commitment."),
       prose(["Together with Product, Customer Success, and Engineering, I designed the journey from offer discovery to payment, verification, coupon delivery, redemption, and support. It also made the digital purchase journey measurable for the first time."]),
       { type: 'gallery', caption: "Coupon selection, offer details, and purchase confirmation.", mode: 'grid', assets: [
         productGridVideo("easy-product-grid-01-coupon-selection-png", "Coupon selection"),
@@ -72,16 +72,16 @@ export const easyData = {
       ] },
     ]),
     chapter("turning-point", "Turning Point", "Chapter 02", [
-      editorialHeadline("Usability testing revealed what customers needed before paying."),
-      prose(["My initial proposal focused on a shorter checkout journey. During usability sessions with 15 users, customers wanted to understand what was included, how long the offer was valid, and what would happen after payment."]),
+      editorialHeadline("Usability testing challenged my assumption that shorter checkout was better."),
+      prose(["In usability sessions with 15 users, customers wanted to know what was included, how long the offer was valid, and what would happen after payment."]),
       { type: 'gallery', caption: "Before vs. After. Adding offer details before checkout.", mode: 'grid', assets: [
         image("easy-confidence-grid-01-direct-checkout-flow-png", "Direct-to-checkout flow", "9 / 11"),
         image("easy-confidence-grid-02-offer-details-flow-png", "Purchase flow with an offer details step", "9 / 11"),
       ] },
     ]),
     chapter("confidence", "Confidence", "Chapter 03", [
-      editorialHeadline("Offer details became part of the purchase decision."),
-      prose(["I introduced a dedicated offer details step with pricing, availability, terms, and frequently asked questions. Popularity and remaining availability provided additional context for the purchase decision."]),
+      editorialHeadline("I added an offer details step to build purchase confidence."),
+      prose(["I brought pricing, terms, and frequently asked questions together before checkout. Popularity and remaining availability provided additional context for the purchase decision."]),
       { type: 'gallery', caption: "Offer details through payment and purchase confirmation.", mode: 'carousel',
         assets: [
           image("easy-confidence-scroll-01-coupon-selection-png", "Coupon selection", "9 / 13"),
@@ -100,8 +100,8 @@ export const easyData = {
       ] },
     ]),
     chapter("resolution", "Resolution", "Chapter 05", [
-      editorialHeadline("Contact verification stayed connected to the purchase."),
-      prose(["The selected business and coupon remained visible throughout phone or email verification, preserving the context of the purchase."]),
+      editorialHeadline("I kept the selected coupon visible throughout verification."),
+      prose(["I kept the business identity visible alongside the coupon as customers verified their phone number or email."]),
       { type: 'gallery', caption: "Contact verification within the purchase context.", mode: 'carousel',
         assets: [
           image("easy-verification-scroll-01-coupon-selection-png", "Coupon selection before verification", "9 / 13"),
@@ -112,7 +112,7 @@ export const easyData = {
       },
     ]),
     chapter("responsibility", "Responsibility", "Chapter 06", [
-      editorialHeadline("The purchase experience continued beyond checkout."),
+      editorialHeadline("I extended my design responsibility beyond checkout."),
       prose(["Customers needed to redeem their coupons at physical businesses. I designed QR and manual redemption options, with customer support accessible when something went wrong."]),
       { type: 'gallery', caption: "Coupon redemption and post-purchase support.", mode: 'grid', assets: [
         image("easy-responsibility-grid-01-coupon-redemption", "Coupon redemption screen with redemption code", "1 / 1"),
