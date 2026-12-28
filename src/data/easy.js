@@ -82,7 +82,7 @@ export const easyData = {
     chapter("confidence", "Confidence", "Chapter 03", [
       editorialHeadline("I added an offer details step to build purchase confidence."),
       prose(["I brought pricing, terms, and frequently asked questions together before checkout. Popularity and remaining availability provided additional context for the purchase decision."]),
-      { type: 'gallery', caption: "Offer details through payment and purchase confirmation.", mode: 'carousel',
+      { type: 'gallery', caption: "Offer details through payment and purchase confirmation.", mode: 'scroll', cardAspectRatio: 9 / 13,
         assets: [
           image("easy-confidence-scroll-01-coupon-selection-png", "Coupon selection", "9 / 13"),
           video("easy-confidence-scroll-02-offer-details-motion", "Offer details scroll until the purchase button is enabled", "9 / 13"),
@@ -102,7 +102,7 @@ export const easyData = {
     chapter("resolution", "Resolution", "Chapter 05", [
       editorialHeadline("I kept the selected coupon visible throughout verification."),
       prose(["I kept the business identity visible alongside the coupon as customers verified their phone number or email."]),
-      { type: 'gallery', caption: "Contact verification within the purchase context.", mode: 'carousel',
+      { type: 'gallery', caption: "Contact verification within the purchase context.", mode: 'scroll', cardAspectRatio: 9 / 13,
         assets: [
           image("easy-verification-scroll-01-coupon-selection-png", "Coupon selection before verification", "9 / 13"),
           image("easy-verification-scroll-02-offer-details-png", "Offer details before verification", "9 / 13"),
