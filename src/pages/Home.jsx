@@ -132,40 +132,52 @@ let capabilitySequencePlayed = false
 function WhatIDo() {
   const sectionRef = useRef(null)
   const [activeIcon, setActiveIcon] = useState(-1)
+  const [playingSequence, setPlayingSequence] = useState(false)
 
   useEffect(() => {
     if (capabilitySequencePlayed) return
+    const mobile = matchMedia('(width < 768px)')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let timer
 
     function show(index) {
-      if (index === capabilityGlyphs.length) return
       setActiveIcon(index)
       timer = setTimeout(() => {
         setActiveIcon(-1)
-        timer = setTimeout(() => show(index + 1), capabilityTiming.exit + capabilityTiming.rest)
-      }, capabilityTiming.showcase)
+        const last = index === capabilityGlyphs.length - 1
+        timer = setTimeout(() => {
+          if (last) setPlayingSequence(false)
+          else show(index + 1)
+        }, capabilityTiming.exit + (last ? 0 : capabilityTiming.rest))
+      }, capabilityTiming.enter + capabilityTiming.hold)
     }
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .1 || motion.matches) return
+      if (entry.intersectionRatio < .1 || !mobile.matches || motion.matches || capabilitySequencePlayed) return
       capabilitySequencePlayed = true
       observer.disconnect()
+      setPlayingSequence(true)
       show(0)
     }, { threshold: .1 })
 
-    function handleMotionChange() {
-      if (motion.matches) {
+    function syncPreferences() {
+      observer.disconnect()
+      if (!mobile.matches || motion.matches) {
         clearTimeout(timer)
         setActiveIcon(-1)
+        setPlayingSequence(false)
+      } else if (!capabilitySequencePlayed) {
+        observer.observe(sectionRef.current)
       }
     }
 
-    observer.observe(sectionRef.current)
-    motion.addEventListener('change', handleMotionChange)
+    if (mobile.matches && !motion.matches) observer.observe(sectionRef.current)
+    mobile.addEventListener('change', syncPreferences)
+    motion.addEventListener('change', syncPreferences)
     return () => {
       observer.disconnect()
-      motion.removeEventListener('change', handleMotionChange)
+      mobile.removeEventListener('change', syncPreferences)
+      motion.removeEventListener('change', syncPreferences)
       clearTimeout(timer)
     }
   }, [])
@@ -176,7 +188,7 @@ function WhatIDo() {
       <ul className="v4-capability-list type-caption" role="list">
         {capabilityGlyphs.map((definition, index) => (
           <li className="discipline-tile" key={definition.id}>
-            <CapabilityIcon definition={definition} index={index} automatic={index === activeIcon} />
+            <CapabilityIcon definition={definition} index={index} automatic={index === activeIcon} replayEnabled={!playingSequence} />
           </li>
         ))}
       </ul>

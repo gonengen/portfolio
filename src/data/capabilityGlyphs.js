@@ -1,4 +1,4 @@
-export const capabilityTiming = { enter: 650, exit: 520, showcase: 1050, rest: 2000 };
+export const capabilityTiming = { enter: 650, exit: 520, hold: 1000, rest: 2000 };
 
 // Path geometry and choreography from the approved capability morph prototype.
 export const clamp = t=>Math.max(0,Math.min(1,t));

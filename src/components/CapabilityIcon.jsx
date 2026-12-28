@@ -128,7 +128,7 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
   }
 }
 
-export default function CapabilityIcon({ definition, index, automatic = false }) {
+export default function CapabilityIcon({ definition, index, automatic = false, replayEnabled = true }) {
   const svg = useRef(null)
   const glyph = useRef(null)
   const hovered = useRef(false)
@@ -173,11 +173,12 @@ export default function CapabilityIcon({ definition, index, automatic = false })
       onClick={(event) => {
         const touch = event.nativeEvent.pointerType === 'touch' ||
           (event.detail !== 0 && matchMedia('(hover: none)').matches)
+        if (touch && (!replayEnabled || !matchMedia('(width < 768px)').matches)) return
         if (touch && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           clearTimeout(replayTimer.current)
           setPressed(true)
           update({ touch: true, focus: false })
-          replayTimer.current = setTimeout(() => setPressed(false), capabilityTiming.showcase)
+          replayTimer.current = setTimeout(() => setPressed(false), capabilityTiming.enter + capabilityTiming.hold)
         } else if (touch || event.detail === 0) {
           setPressed(!pressed)
           update({ touch: !pressed, focus: false })
