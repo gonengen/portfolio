@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { capabilityTiming, clamp, ease, mix, stage } from '../data/capabilityGlyphs'
 
 const svgNamespace = 'http://www.w3.org/2000/svg'
-const palette = ['blue', 'lilac', 'red', 'green']
+const palette = ['blue', 'lilac', 'red', 'gold']
 const radius = 1.1
 const dotSpacing = 3.7
 

@@ -60,4 +60,4 @@ Branding case studies lead with the work. Keep descriptive section titles and th
 
 ## Interaction colors
 
-The source palette in `src/index.css` defines Blue `#4492FF`, Green `#79DF46`, Red `#EB614C`, Lilac `#EB9BFF`, and Espresso `#33251F`. The interactive text variants mix the four active colors with the current theme’s foreground to improve contrast against the page surface. Espresso is reserved for future use.
+The source palette in `src/index.css` defines Blue `#4492FF`, Gold `#C2931F`, Coral Red `#F7584D`, Lilac `#E58EF0`, and Espresso `#33251F`. The interactive text variants mix the four active colors with the current theme’s foreground to improve contrast against the page surface. Espresso is reserved for future use.

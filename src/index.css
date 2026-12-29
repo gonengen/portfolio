@@ -34,9 +34,9 @@
 :root {
   --media-corner-radius: var(--radius-xl);
   --palette-blue: #4492FF;
-  --palette-green: #79DF46;
-  --palette-red: #EB614C;
-  --palette-lilac: #EB9BFF;
+  --palette-gold: #C2931F;
+  --palette-red: #F7584D;
+  --palette-lilac: #E58EF0;
 }
 
 :root,

@@ -1,4 +1,4 @@
-const interactionColors = ['blue', 'green', 'red', 'lilac']
+const interactionColors = ['blue', 'gold', 'red', 'lilac']
 
 export function pickInteractionColor(previous) {
   const available = interactionColors.filter((color) => color !== previous)

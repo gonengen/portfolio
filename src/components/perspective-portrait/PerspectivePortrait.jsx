@@ -56,7 +56,7 @@ export default function PerspectivePortrait({ insights }) {
 
     function readColors() {
       const style = getComputedStyle(track)
-      return ['--theme-content-main', '--palette-red', '--palette-blue', '--palette-lilac', '--palette-green']
+      return ['--theme-content-main', '--palette-red', '--palette-blue', '--palette-lilac', '--palette-gold']
         .map((token) => style.getPropertyValue(token).trim())
     }
 

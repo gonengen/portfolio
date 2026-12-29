@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createField, drawReveal } from './hiddenGalleryField'
 import { getGalleryArtwork } from './galleryArtwork'
 
-const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-green']
+const accentTokens = ['--palette-blue', '--palette-lilac', '--palette-red', '--palette-gold']
 const desktopReveal = {
   radius: 360,
   magnification: .60,
