@@ -145,10 +145,11 @@ function WhatIDo() {
       timer = setTimeout(() => {
         setActiveIcon(-1)
         const last = index === capabilityGlyphs.length - 1
+        const exitDuration = capabilityGlyphs[index].exitDuration ?? capabilityTiming.exit
         timer = setTimeout(() => {
           if (last) setPlayingSequence(false)
           else show(index + 1)
-        }, capabilityTiming.exit + (last ? 0 : capabilityTiming.rest))
+        }, exitDuration + (last ? 0 : capabilityTiming.rest))
       }, capabilityTiming.enter + capabilityTiming.hold)
     }
 

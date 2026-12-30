@@ -13,7 +13,7 @@ function appendSvg(parent, tag, attributes) {
   return element
 }
 
-function createGlyph(svg, { draw, adaptiveSpacing }, index) {
+function createGlyph(svg, { draw, adaptiveSpacing, exitDuration = capabilityTiming.exit }, index) {
   const measurements = appendSvg(svg, 'g', { visibility: 'hidden' })
   const dots = appendSvg(svg, 'g', {})
   const samples = [draw(0), draw(.5), draw(1)]
@@ -109,7 +109,7 @@ function createGlyph(svg, { draw, adaptiveSpacing }, index) {
         settle()
         return
       }
-      const duration = (next ? capabilityTiming.enter : capabilityTiming.exit) * Math.max(.32, Math.abs(next - from))
+      const duration = (next ? capabilityTiming.enter : exitDuration) * Math.max(.32, Math.abs(next - from))
       const started = performance.now()
       function tick(now) {
         const progress = clamp((now - started) / duration)

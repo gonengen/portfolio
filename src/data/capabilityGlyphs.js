@@ -74,7 +74,7 @@ export const capabilityGlyphs = [
     const b2=[[27,13],[30,27],[36,33],[50,36],[36,39],[30,45],[27,59]];
     return [[cubicMorph(a1,b1,t),1],[cubicMorph(a2,b2,t),1],[cubicMorph(codeSlash,smallSparkle,t),1]];
   }},
-  {id:'system',name:'Design Systems',draw:t=>{
+  {id:'system',name:'Design Systems',exitDuration:680,draw:t=>{
     // Approved Direction A: square's bottom becomes A's crossbar.
     const m=stage(t,.08,1);
     return [
