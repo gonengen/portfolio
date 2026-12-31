@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/sportydonuts",
+      "destination": "/sportydonuts/index.html"
+    },
+    {
+      "source": "/sportydonuts/",
+      "destination": "/sportydonuts/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
