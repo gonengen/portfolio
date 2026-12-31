@@ -5,16 +5,17 @@
 <title>Sporty Donuts — The Signature Three</title>
 <meta name="description" content="Explore three fictional signature doughnuts, meet the athletes and build a demo bag.">
 <link rel="icon" href="/sportydonuts/mini0.webp">
-  <script type="module" crossorigin src="/sportydonuts/assets/index-D7UcA6gW.js"></script>
-  <link rel="stylesheet" crossorigin href="/sportydonuts/assets/index-DxA6kSqG.css">
+  <script type="module" crossorigin src="/sportydonuts/assets/index-BmtWwI6_.js"></script>
+  <link rel="stylesheet" crossorigin href="/sportydonuts/assets/index-B1YhJm0C.css">
 </head>
 <body>
 <header>
  <a class="home" href="#top" aria-label="Sporty Donuts home"><svg class="mark" role="img" aria-label="Sporty Donuts" width="84" height="56" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
 <g class="speed-lines" stroke-width="3.25"><path pathLength="1" d="M38 19H13"/><path pathLength="1" d="M32 29H4"/><path pathLength="1" d="M36 39H16"/></g><g transform="rotate(-24 54 30)"><ellipse cx="54" cy="30" rx="28" ry="22" fill="#F8EBD5"/><ellipse cx="54" cy="27" rx="28" ry="20" fill="#F7574D"/><ellipse cx="54" cy="27" rx="9" ry="6" fill="#E8A6D1"/><path d="m38 18 4 2m10-6 4 1m11 4 3-2M37 31l-3 2m15 6 3-1m13-3 3 2" stroke-width="3"/></g></svg></a>
- <nav><a href="#lineup">Shop all</a><a href="#club">Our story</a></nav>
+ <nav><a href="#lineup">Shop</a><a href="#club-edition">Club Edition</a><a href="#our-story">Our story</a></nav>
  <div id="switcher" role="group" aria-label="Select athlete"><button data-product="0">Dance</button> / <button data-product="1">Long Shot</button> / <button data-product="2">Slam Dunk</button></div>
  <button id="pause" aria-label="Pause motion" title="Pause motion"><span></span></button>
+ <button id="clubWallet" title="Sporty Club Wallet" aria-label="Sporty Club Wallet" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 26 26" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M2 8Q2 5 5 5L20 2V7M2 7H23V23H2Z"/><path d="M24 12H16V18H24Z"/><circle cx="19" cy="15" r=".65"/></svg></button>
  <button id="bag"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16l2 15H2z"/><path d="M8 11V6a4 4 0 0 1 8 0v5"/></svg> Bag (<span id="count">0</span>)</button>
 </header>
 <main>
@@ -80,10 +81,20 @@
 </section>
 </main>
 <footer><a href="#top">Sporty Donuts ↑</a><p>Concept store · USD · Fictional products and prices. No real orders or verified dietary information.</p><button id="footerBag">View bag ↗</button></footer>
+<section id="our-story" hidden aria-label="Our story" tabindex="-1">
+ <div class="tour"></div>
+</section>
 <dialog aria-labelledby="bagTitle">
  <div class="bagHead"><h2 id="bagTitle">Your bag</h2><button id="close" aria-label="Close bag">×</button></div>
+ <section id="clubPanel" hidden aria-label="Sporty Club Wallet"></section>
  <div id="items"></div>
- <div class="total"><div><span>Subtotal</span><b></b></div><p class="fine">Demo store only. No payments, orders or deliveries.</p><button id="review" class="cta">Review demo order →</button><button id="continue">Keep shopping</button></div>
+ <div class="total">
+ <section id="clubSummary" hidden>
+  <button id="chooseCoupon" aria-expanded="false" aria-controls="clubPanel">Sporty Club Wallet +</button>
+  <div class="figures"><span>Subtotal</span><output id="beforeDiscount"></output></div>
+  <div class="figures"><span id="savingLabel">Club discount</span><button id="undoCoupon" hidden>Remove</button><output id="saving"></output></div>
+ </section>
+ <div id="net" aria-live="polite"><span>Total</span><b></b></div><p class="fine">Demo store only. No payments, orders or deliveries.</p><button id="review" class="cta">Review demo order →</button><button id="continue">Keep shopping</button></div>
 </dialog>
 <div class="sr" role="status" id="announce"></div>
 </body></html>
